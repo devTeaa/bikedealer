@@ -1,23 +1,30 @@
 import React from 'react';
-import './App.css';
+import { BrowserRouter, Route, Switch } from 'react-router-dom';
+
+import 'bulma/css/bulma.min.css';
+
+import Header from './components/Header';
+import routes from './routes';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <BrowserRouter>
+      <div className="App">
+        <Header />
+        <div className="container is-fluid">
+          <Switch>
+            {routes.map(item => (
+              <Route
+                key={item.url}
+                path={item.url}
+                exact
+                component={item.component}
+              />
+            ))}
+          </Switch>
+        </div>
+      </div>
+    </BrowserRouter>
   );
 }
 
