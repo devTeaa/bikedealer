@@ -3,8 +3,16 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
+    "@fortawesome/fontawesome-free": "^5.8.2",
+    "bulma": "^0.7.5",
+    "bulma-extensions": "^6.2.7",
+    "graphql-request": "^1.8.2",
     "husky": "^2.3.0",
+    "jspdf": "^1.5.3",
+    "jspdf-autotable": "^3.1.1",
     "lint-staged": "^8.1.7",
+    "moment": "^2.24.0",
+    "numeral": "^2.0.6",
     "prettier": "^1.17.1",
     "react": "^16.8.6",
     "react-dom": "^16.8.6",
@@ -41,5 +49,8 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
+  },
+  "devDependencies": {
+    "node-sass": "^4.12.0"
   }
 }
