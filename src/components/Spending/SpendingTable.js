@@ -1,23 +1,20 @@
 import React from 'react';
-import moment from 'moment';
+import Loading from '../Loading';
 
-const SpendingTable = () => {
-  const spendingList = [
-    {
-      id: 1,
-      description: '',
-      value: 2000,
-      createdDate: moment().format('DD/MM/YYYY')
-    },
-    {
-      id: 2,
-      description: '',
-      value: 3000,
-      createdDate: moment()
-        .add(1, 'day')
-        .format('DD/MM/YYYY')
-    }
-  ];
+const SpendingTable = props => {
+  const {
+    // Base
+    isLoading,
+    // ==========================================
+    // State
+    spendingList,
+    // ==========================================
+    // Function
+    bindSpending,
+    handleDelete
+  } = props;
+
+  if (isLoading) return <Loading />;
 
   return (
     <table className="table is-fullwidth">
@@ -30,12 +27,30 @@ const SpendingTable = () => {
         </tr>
       </thead>
       <tbody>
-        {spendingList.map(({ id, description, value, createdDate }) => (
-          <tr key={id}>
-            <td>{createdDate}</td>
-            <td>{description}</td>
-            <td>{value}</td>
-            <td />
+        {spendingList.map(item => (
+          <tr key={item.spendingId}>
+            <td>{item.spendingCreatedDate}</td>
+            <td>{item.spendingDescription}</td>
+            <td>{item.spendingValue}</td>
+            <td>
+              <div className="flex flex-g-1">
+                <button
+                  type="button"
+                  className="button is-info"
+                  onClick={() => bindSpending(item)}
+                >
+                  <i className="fas fa-pencil-alt" />
+                </button>
+
+                <button
+                  type="button"
+                  className="button is-danger"
+                  onClick={() => handleDelete(item)}
+                >
+                  <i className="fas fa-times" />
+                </button>
+              </div>
+            </td>
           </tr>
         ))}
       </tbody>
