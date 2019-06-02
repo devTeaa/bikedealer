@@ -1,7 +1,7 @@
 import React from 'react';
 
 const CustomerTable = props => {
-  const { customerList, bindCustomer } = props;
+  const { customerList, bindCustomer, handleDelete } = props;
 
   return (
     <table className="table is-fullwidth">
@@ -23,13 +23,23 @@ const CustomerTable = props => {
               <td>{item.customerAddress}</td>
               <td>{item.customerPhone}</td>
               <td>
-                <button
-                  type="button"
-                  className="button is-info"
-                  onClick={() => bindCustomer(item)}
-                >
-                  <i className="fas fa-pencil-alt" />
-                </button>
+                <div className="flex flex-g-1">
+                  <button
+                    type="button"
+                    className="button is-info"
+                    onClick={() => bindCustomer(item)}
+                  >
+                    <i className="fas fa-pencil-alt" />
+                  </button>
+
+                  <button
+                    type="button"
+                    className="button is-danger"
+                    onClick={() => handleDelete(item)}
+                  >
+                    <i className="fas fa-times" />
+                  </button>
+                </div>
               </td>
             </tr>
           );

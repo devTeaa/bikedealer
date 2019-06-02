@@ -46,7 +46,8 @@ class Customer extends Component {
     this.handleChange = this.handleChange.bind(this);
     this.handleSubmit = this.handleSubmit.bind(this);
     this.bindCustomer = this.bindCustomer.bind(this);
-    this.clearCustomer = this.clearCustomer.bind(this);
+    this.handleClear = this.handleClear.bind(this);
+    this.handleDelete = this.handleDelete.bind(this);
   }
 
   handleChange(e) {
@@ -104,7 +105,7 @@ class Customer extends Component {
     this.setState({ ...data });
   }
 
-  clearCustomer() {
+  handleClear() {
     this.setState({
       customerId: '',
       customerName: '',
@@ -112,6 +113,10 @@ class Customer extends Component {
       customerAddress: '',
       customerPhone: ''
     });
+  }
+
+  handleDelete(data) {
+    this.setState({ ...data });
   }
 
   render() {
@@ -140,13 +145,15 @@ class Customer extends Component {
             // Function
             handleChange={this.handleChange}
             handleSubmit={this.handleSubmit}
-            clearCustomer={this.clearCustomer}
+            handleClear={this.handleClear}
+            handleDelete={this.handleDelete}
           />
         </div>
         <div className="column is-offset-1">
           <CustomerTable
             customerList={customerList}
             bindCustomer={this.bindCustomer}
+            handleDelete={this.handleDelete}
           />
         </div>
       </div>

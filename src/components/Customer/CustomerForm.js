@@ -10,7 +10,7 @@ const CustomerForm = props => {
     customerPhone,
     handleChange,
     handleSubmit,
-    clearCustomer
+    handleClear
   } = props;
 
   return (
@@ -123,7 +123,7 @@ const CustomerForm = props => {
               <button
                 type="button"
                 className={customerId ? 'button' : 'none'}
-                onClick={clearCustomer}
+                onClick={handleClear}
               >
                 Clear
               </button>
