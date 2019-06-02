@@ -15,7 +15,7 @@ const BrandForm = props => {
         <div className="field-body">
           <div className="field">
             <div className="control">
-              <div className="select is-is-fullwidth">
+              <div className="select is-fullwidth">
                 <select
                   name="brandVendor"
                   value={brandVendor}

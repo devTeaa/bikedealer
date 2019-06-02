@@ -1,8 +1,8 @@
-import Home from '../Views/Home';
-import BikeStock from '../Views/BikeStock';
-import Customer from '../Views/Customer';
-import Spending from '../Views/Spending';
-import VendorBrand from '../Views/VendorBrand';
+import Home from '../views/Home';
+import BikeStock from '../views/BikeStock';
+import Customer from '../views/Customer';
+import Spending from '../views/Spending';
+import VendorBrand from '../views/VendorBrand';
 
 const routes = [
   {
