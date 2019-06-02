@@ -1,7 +1,13 @@
 import React from 'react';
 
+import Loading from '../Loading';
+
 const CustomerTable = props => {
-  const { customerList, bindCustomer, handleDelete } = props;
+  const { isLoading, customerList, bindCustomer, handleDelete } = props;
+
+  if (isLoading) {
+    return <Loading />;
+  }
 
   return (
     <table className="table is-fullwidth">

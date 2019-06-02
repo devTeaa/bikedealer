@@ -12,7 +12,10 @@ class Customer extends Component {
     super();
 
     this.state = {
+      // Base
       isLoading: false,
+      // ==========================================
+      // State
       customerId: 0,
       customerName: '',
       customerIdentityNumber: '',
@@ -126,6 +129,7 @@ class Customer extends Component {
   render() {
     const {
       isLoading,
+      // ==========================================
       customerId,
       customerName,
       customerIdentityNumber,
@@ -138,8 +142,10 @@ class Customer extends Component {
       <div className="columns">
         <div className="column is-4">
           <CustomerForm
-            // State
+            // Base
             isLoading={isLoading}
+            // ==========================================
+            // State
             customerId={customerId}
             customerName={customerName}
             customerIdentityNumber={customerIdentityNumber}
@@ -155,7 +161,13 @@ class Customer extends Component {
         </div>
         <div className="column is-offset-1">
           <CustomerTable
+            // Base
+            isLoading={isLoading}
+            // ==========================================
+            // State
             customerList={customerList}
+            // ==========================================
+            // Function
             bindCustomer={this.bindCustomer}
             handleDelete={this.handleDelete}
           />

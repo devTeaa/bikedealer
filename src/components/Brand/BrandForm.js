@@ -3,12 +3,25 @@ import DropdownSearch from '../DropdownSearch';
 
 const BrandForm = props => {
   const {
+    // Base
+    isLoading,
+    // ==========================================
     vendorList,
-    selectedVendor,
+    brandId,
+    brandVendor,
     brandName,
+    // ==========================================
+    // State
     handleChange,
-    handleDropdownSearch
+    handleDropdownSearch,
+    handleSubmit,
+    handleClear
   } = props;
+
+  const dropdownVendorList = vendorList.map(item => ({
+    name: item.vendorName,
+    value: item.vendorId
+  }));
 
   return (
     <form autoComplete="off">
@@ -23,9 +36,9 @@ const BrandForm = props => {
           <div className="field">
             <div className="control">
               <DropdownSearch
-                options={vendorList}
-                stateName="selectedVendor"
-                stateValue={selectedVendor}
+                options={dropdownVendorList}
+                stateName="brandVendorId"
+                stateValue={brandVendor}
                 handleChangeProps={handleDropdownSearch}
               />
             </div>
@@ -51,6 +64,35 @@ const BrandForm = props => {
                 value={brandName}
                 onChange={handleChange}
               />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="field is-horizontal">
+        <div className="field-label" />
+        <div className="field-body">
+          <div className="field">
+            <div className="flex flex-g-1">
+              <button
+                type="submit"
+                disabled={isLoading}
+                className={
+                  isLoading
+                    ? 'button is-primary is-loading'
+                    : 'button is-primary'
+                }
+                onClick={handleSubmit}
+              >
+                {brandId ? 'Update' : 'Submit'}
+              </button>
+              <button
+                type="button"
+                className={brandId ? 'button' : 'none'}
+                onClick={handleClear}
+              >
+                Clear
+              </button>
             </div>
           </div>
         </div>

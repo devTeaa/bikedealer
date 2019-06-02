@@ -1,12 +1,26 @@
 import React from 'react';
 
+import DropdownSearch from '../DropdownSearch';
+
 const BikeStockForm = props => {
   const {
-    selectedVendor,
-    bikeStockBrand,
-    bikeStockValue,
-    handleChange
+    // Base
+    isLoading,
+    // ==========================================
+    // State
+    vendorList,
+    bikeStockVendor,
+    bikeStockSell,
+    // ==========================================
+    // Function
+    handleChange,
+    handleDropdownSearch
   } = props;
+
+  const dropdownVendorList = vendorList.map(item => ({
+    name: item.vendorName,
+    value: item.vendorName
+  }));
 
   return (
     <form autoComplete="off">
@@ -20,16 +34,12 @@ const BikeStockForm = props => {
         <div className="field-body">
           <div className="field">
             <div className="control">
-              <div className="select is-fullwidth">
-                <select
-                  name="selectedVendor"
-                  value={selectedVendor}
-                  onChange={handleChange}
-                >
-                  <option value="-">Select Dropdown</option>
-                  <option value="1">With options</option>
-                </select>
-              </div>
+              <DropdownSearch
+                options={dropdownVendorList}
+                stateName="bikeStockVendor"
+                stateValue={bikeStockVendor}
+                handleChangeProps={handleDropdownSearch}
+              />
             </div>
           </div>
         </div>
@@ -44,25 +54,14 @@ const BikeStockForm = props => {
 
         <div className="field-body">
           <div className="field">
-            <div className="control">
-              <div className="select is-fullwidth">
-                <select
-                  name="bikeStockBrand"
-                  value={bikeStockBrand}
-                  onChange={handleChange}
-                >
-                  <option value="-">Select Dropdown</option>
-                  <option value="1">With options</option>
-                </select>
-              </div>
-            </div>
+            <div className="control" />
           </div>
         </div>
       </div>
 
       <div className="field is-horizontal">
         <div className="field-label is-normal">
-          <label htmlFor="bikeStockValue" className="label">
+          <label htmlFor="bikeStockSell" className="label">
             Value
           </label>
         </div>
@@ -71,11 +70,12 @@ const BikeStockForm = props => {
           <div className="field">
             <div className="control">
               <input
-                name="bikeStockValue"
+                name="bikeStockSell"
                 className="input"
                 type="text"
                 placeholder="Rupiah"
-                value={bikeStockValue}
+                disabled={isLoading}
+                value={bikeStockSell}
                 onChange={handleChange}
               />
             </div>

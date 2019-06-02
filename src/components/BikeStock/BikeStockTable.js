@@ -1,43 +1,53 @@
 import React from 'react';
-import moment from 'moment';
 
-const BikeStockTable = () => {
-  const customerList = [
-    {
-      id: 1,
-      description: '',
-      value: 2000,
-      createdDate: moment().format('DD/MM/YYYY')
-    },
-    {
-      id: 2,
-      description: '',
-      value: 3000,
-      createdDate: moment()
-        .add(1, 'day')
-        .format('DD/MM/YYYY')
-    }
-  ];
+import Loading from '../Loading';
+
+const BikeStockTable = props => {
+  const {
+    // Base
+    isLoading,
+    // ==========================================
+    // State
+    bikeStockList
+  } = props;
+
+  if (isLoading) return <Loading />;
 
   return (
     <table className="table is-fullwidth">
       <thead>
         <tr>
-          <th>Tanggal</th>
-          <th>Deskripsi</th>
-          <th>Value</th>
+          <th>Nomor Plat</th>
+          <th>Merk Motor</th>
+          <th>Nilai Jual</th>
+          <th>Sumber</th>
           <th>Action</th>
         </tr>
       </thead>
       <tbody>
-        {customerList.map(({ id, description, value, createdDate }) => (
-          <tr key={id}>
-            <td>{createdDate}</td>
-            <td>{description}</td>
-            <td>{value}</td>
-            <td />
+        {bikeStockList.length > 0 ? (
+          bikeStockList.map(item => (
+            <tr key={item.bikeStockId}>
+              <td>{item.bikeStockPlateNumber}</td>
+              <td>{`(${item.bikeStockVendor}) ${item.bikeStockBrand}`}</td>
+              <td>{item.bikeStockSell}</td>
+              <td>
+                {item.bikeStockSourceId === 1 ? (
+                  <span className="tag is-warning">Second</span>
+                ) : item.bikeStockSourceId === 2 ? (
+                  <span className="tag is-success">Baru</span>
+                ) : (
+                  <span className="tag is-dark">BPKB</span>
+                )}
+              </td>
+              <td />
+            </tr>
+          ))
+        ) : (
+          <tr>
+            <td colSpan="5">No Data</td>
           </tr>
-        ))}
+        )}
       </tbody>
     </table>
   );

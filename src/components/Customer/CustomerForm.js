@@ -2,12 +2,17 @@ import React from 'react';
 
 const CustomerForm = props => {
   const {
+    // Base
     isLoading,
+    // ==========================================
+    // State
     customerId,
     customerName,
     customerIdentityNumber,
     customerAddress,
     customerPhone,
+    // ==========================================
+    // Function
     handleChange,
     handleSubmit,
     handleClear
@@ -29,6 +34,7 @@ const CustomerForm = props => {
                 className="input"
                 type="text"
                 placeholder="Nama Pelanggan"
+                disabled={isLoading}
                 value={customerName}
                 onChange={handleChange}
               />
@@ -51,6 +57,7 @@ const CustomerForm = props => {
                 className="input"
                 type="text"
                 placeholder="No KTP"
+                disabled={isLoading}
                 value={customerIdentityNumber}
                 onChange={handleChange}
               />
@@ -73,6 +80,7 @@ const CustomerForm = props => {
                 className="input"
                 type="text"
                 placeholder="Alamat Pelanggan"
+                disabled={isLoading}
                 value={customerAddress}
                 onChange={handleChange}
               />
@@ -95,6 +103,7 @@ const CustomerForm = props => {
                 className="input"
                 type="text"
                 placeholder="customerPhone"
+                disabled={isLoading}
                 value={customerPhone}
                 onChange={handleChange}
               />
