@@ -2,11 +2,13 @@ import React from 'react';
 
 const CustomerForm = props => {
   const {
+    isLoading,
     customerName,
     customerIdentityNumber,
     customerAddress,
     customerPhone,
-    handleChange
+    handleChange,
+    handleSubmit
   } = props;
 
   return (
@@ -65,7 +67,7 @@ const CustomerForm = props => {
           <div className="field">
             <div className="control">
               <input
-                name="customerAlamat"
+                name="customerAddress"
                 className="input"
                 type="text"
                 placeholder="Alamat Pelanggan"
@@ -87,13 +89,35 @@ const CustomerForm = props => {
           <div className="field">
             <div className="control">
               <input
-                name="No Handphone"
+                name="customerPhone"
                 className="input"
                 type="text"
                 placeholder="customerPhone"
                 value={customerPhone}
                 onChange={handleChange}
               />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="field is-horizontal">
+        <div className="field-label" />
+        <div className="field-body">
+          <div className="field">
+            <div className="control">
+              <button
+                type="button"
+                disabled={isLoading}
+                className={
+                  isLoading
+                    ? 'button is-primary is-loading'
+                    : 'button is-primary'
+                }
+                onClick={handleSubmit}
+              >
+                Submit
+              </button>
             </div>
           </div>
         </div>
