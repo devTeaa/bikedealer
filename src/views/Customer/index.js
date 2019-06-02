@@ -3,7 +3,7 @@ import React, { Component } from 'react';
 import CustomerTable from '../../components/Customer/CustomerTable';
 import CustomerForm from '../../components/Customer/CustomerForm';
 
-import { ShowSuccess, ShowError } from '../../components/Message';
+import { ShowSuccess, ShowError, ShowConfirm } from '../../components/Message';
 import { ValidationError, HandleError } from '../../components/Error';
 import * as Regex from '../../components/Regex';
 
@@ -115,8 +115,12 @@ class Customer extends Component {
     });
   }
 
-  handleDelete(data) {
-    this.setState({ ...data });
+  async handleDelete(data) {
+    const isConfirm = await ShowConfirm('Apakah anda yakin ingin menghapus?');
+    if (isConfirm) {
+      ShowSuccess('Berhasil menghapus data');
+      this.setState({ ...data });
+    }
   }
 
   render() {

@@ -1,7 +1,7 @@
 .message {
   max-height: 0px;
   overflow: hidden;
-  transition: 1s all ease-in-out;
+  transition: 0.5s all ease-in-out;
   margin-left: 2rem;
   margin-right: 2rem;
   margin-top: 1rem;
@@ -9,4 +9,5 @@
 
 .message.message-open {
   max-height: 100vh;
+  transition: 1s all ease-in-out;
 }
