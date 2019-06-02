@@ -4,15 +4,19 @@ import { BrowserRouter, Route, Switch } from 'react-router-dom';
 import 'bulma/css/bulma.min.css';
 
 import Header from './components/Header';
+import Message from './components/Message';
 import routes from './routes';
 
-import './styles/base-flex.css';
+import './assets/css/base-flex.css';
+import './assets/css/base-margin.css';
+import './assets/css/modifier-bulma.css';
 
 function App() {
   return (
     <BrowserRouter>
       <div className="App">
         <Header />
+        <Message />
         <div className="container is-fluid">
           <Switch>
             {routes.map(item => (

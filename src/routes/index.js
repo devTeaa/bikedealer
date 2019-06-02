@@ -1,6 +1,7 @@
 import Home from '../Views/Home';
 import Customer from '../Views/Customer';
 import VendorBrand from '../Views/VendorBrand';
+import Spending from '../Views/Spending';
 
 const routes = [
   {
@@ -17,6 +18,11 @@ const routes = [
     url: '/vendorbrand',
     name: 'Vendor & Brand',
     component: VendorBrand
+  },
+  {
+    url: '/spending',
+    name: 'Spending',
+    component: Spending
   }
 ];
 

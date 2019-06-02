@@ -1,0 +1,6 @@
+/* Help horionztal form label width scaling */
+@media screen and (min-width: 769px), print {
+  .field.is-horizontal .field-label {
+    flex-grow: 2; /* overwrites previous value of 1 */
+  }
+}
