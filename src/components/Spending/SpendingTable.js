@@ -2,7 +2,7 @@ import React from 'react';
 import moment from 'moment';
 
 const SpendingTable = () => {
-  const customerList = [
+  const spendingList = [
     {
       id: 1,
       description: '',
@@ -30,7 +30,7 @@ const SpendingTable = () => {
         </tr>
       </thead>
       <tbody>
-        {customerList.map(({ id, description, value, createdDate }) => (
+        {spendingList.map(({ id, description, value, createdDate }) => (
           <tr key={id}>
             <td>{createdDate}</td>
             <td>{description}</td>
