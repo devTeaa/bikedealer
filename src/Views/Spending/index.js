@@ -1,5 +1,7 @@
 import React, { Component } from 'react';
+
 import SpendingForm from '../../components/Spending/SpendingForm';
+import SpendingTable from '../../components/Spending/SpendingTable';
 
 class Spending extends Component {
   constructor() {
@@ -32,7 +34,9 @@ class Spending extends Component {
             handleChange={this.handleChange}
           />
         </div>
-        <div className="column is-offset-1" />
+        <div className="column is-offset-1">
+          <SpendingTable />
+        </div>
       </div>
     );
   }
