@@ -26,9 +26,9 @@ function ShowMessage(mode = 'is-success', content) {
 
   globalMessage.classList = `message ${mode}`;
 
-  globalMessage.classList.toggle('message-open');
+  globalMessage.classList.add('message-open');
   setTimeout(() => {
-    globalMessage.classList.toggle('message-open');
+    globalMessage.classList.remove('message-open');
   }, 2000);
 }
 

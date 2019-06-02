@@ -3,12 +3,14 @@ import React from 'react';
 const CustomerForm = props => {
   const {
     isLoading,
+    customerId,
     customerName,
     customerIdentityNumber,
     customerAddress,
     customerPhone,
     handleChange,
-    handleSubmit
+    handleSubmit,
+    clearCustomer
   } = props;
 
   return (
@@ -105,7 +107,7 @@ const CustomerForm = props => {
         <div className="field-label" />
         <div className="field-body">
           <div className="field">
-            <div className="control">
+            <div className="flex flex-g-1">
               <button
                 type="button"
                 disabled={isLoading}
@@ -116,7 +118,14 @@ const CustomerForm = props => {
                 }
                 onClick={handleSubmit}
               >
-                Submit
+                {customerId ? 'Update' : 'Submit'}
+              </button>
+              <button
+                type="button"
+                className={customerId ? 'button' : 'none'}
+                onClick={clearCustomer}
+              >
+                Clear
               </button>
             </div>
           </div>

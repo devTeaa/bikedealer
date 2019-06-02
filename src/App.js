@@ -10,6 +10,7 @@ import routes from './routes';
 
 import './assets/css/base-flex.css';
 import './assets/css/base-margin.css';
+import './assets/css/base-style.css';
 import './assets/css/modifier-bulma.css';
 
 function App() {

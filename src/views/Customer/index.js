@@ -13,14 +13,40 @@ class Customer extends Component {
 
     this.state = {
       isLoading: false,
+      customerId: 0,
       customerName: '',
       customerIdentityNumber: '',
       customerAddress: '',
-      customerPhone: ''
+      customerPhone: '',
+      customerList: [
+        {
+          customerId: 1,
+          customerName: 'Steve',
+          customerIdentityNumber: '98712312123',
+          customerAddress: 'Jln U44',
+          customerPhone: '08988899888'
+        },
+        {
+          customerId: 2,
+          customerName: 'Bob',
+          customerIdentityNumber: '888888888',
+          customerAddress: 'Jln Pemuda',
+          customerPhone: '085766886600'
+        },
+        {
+          customerId: 3,
+          customerName: 'John',
+          customerIdentityNumber: '98712312123',
+          customerAddress: 'Jln Situ',
+          customerPhone: '02112201203'
+        }
+      ]
     };
 
     this.handleChange = this.handleChange.bind(this);
     this.handleSubmit = this.handleSubmit.bind(this);
+    this.bindCustomer = this.bindCustomer.bind(this);
+    this.clearCustomer = this.clearCustomer.bind(this);
   }
 
   handleChange(e) {
@@ -34,6 +60,7 @@ class Customer extends Component {
 
     try {
       const {
+        customerId,
         customerName,
         customerIdentityNumber,
         customerAddress,
@@ -56,6 +83,7 @@ class Customer extends Component {
       if (errorList.length > 0) throw new ValidationError(errorList);
 
       const customerData = {
+        id: customerId,
         name: customerName,
         identityNumber: customerIdentityNumber,
         address: customerAddress,
@@ -64,7 +92,7 @@ class Customer extends Component {
 
       console.log(customerData);
 
-      ShowSuccess('Berhasil tambah customer');
+      ShowSuccess(`Berhasil ${customerId ? 'update' : 'tambah'} customer`);
     } catch (ex) {
       ShowError(HandleError(ex));
     }
@@ -72,13 +100,29 @@ class Customer extends Component {
     this.setState({ isLoading: false });
   }
 
+  bindCustomer(data) {
+    this.setState({ ...data });
+  }
+
+  clearCustomer() {
+    this.setState({
+      customerId: '',
+      customerName: '',
+      customerIdentityNumber: '',
+      customerAddress: '',
+      customerPhone: ''
+    });
+  }
+
   render() {
     const {
       isLoading,
+      customerId,
       customerName,
       customerIdentityNumber,
       customerAddress,
-      customerPhone
+      customerPhone,
+      customerList
     } = this.state;
 
     return (
@@ -87,6 +131,7 @@ class Customer extends Component {
           <CustomerForm
             // State
             isLoading={isLoading}
+            customerId={customerId}
             customerName={customerName}
             customerIdentityNumber={customerIdentityNumber}
             customerAddress={customerAddress}
@@ -95,10 +140,14 @@ class Customer extends Component {
             // Function
             handleChange={this.handleChange}
             handleSubmit={this.handleSubmit}
+            clearCustomer={this.clearCustomer}
           />
         </div>
         <div className="column is-offset-1">
-          <CustomerTable />
+          <CustomerTable
+            customerList={customerList}
+            bindCustomer={this.bindCustomer}
+          />
         </div>
       </div>
     );

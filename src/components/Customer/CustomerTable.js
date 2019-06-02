@@ -1,15 +1,7 @@
 import React from 'react';
 
-const CustomerTable = () => {
-  const customerList = [
-    {
-      id: 1,
-      identityNumber: '1234567890',
-      name: 'Bob',
-      address: 'Jalan KH Syahdan No 9',
-      phone: '081235676123'
-    }
-  ];
+const CustomerTable = props => {
+  const { customerList, bindCustomer } = props;
 
   return (
     <table className="table is-fullwidth">
@@ -23,14 +15,25 @@ const CustomerTable = () => {
         </tr>
       </thead>
       <tbody>
-        {customerList.map(({ id, identityNumber, name, address, phone }) => (
-          <tr key={id}>
-            <td>{identityNumber}</td>
-            <td>{name}</td>
-            <td>{address}</td>
-            <td>{phone}</td>
-          </tr>
-        ))}
+        {customerList.map(item => {
+          return (
+            <tr key={item.customerId}>
+              <td>{item.customerName}</td>
+              <td>{item.customerIdentityNumber}</td>
+              <td>{item.customerAddress}</td>
+              <td>{item.customerPhone}</td>
+              <td>
+                <button
+                  type="button"
+                  className="button is-info"
+                  onClick={() => bindCustomer(item)}
+                >
+                  <i className="fas fa-pencil-alt" />
+                </button>
+              </td>
+            </tr>
+          );
+        })}
       </tbody>
     </table>
   );
