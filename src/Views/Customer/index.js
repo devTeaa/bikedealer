@@ -43,7 +43,7 @@ class Customer extends Component {
             handleChange={this.handleChange}
           />
         </div>
-        <div className="column">
+        <div className="column is-offset-1">
           <CustomerTable />
         </div>
       </div>

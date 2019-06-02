@@ -6,6 +6,8 @@ import 'bulma/css/bulma.min.css';
 import Header from './components/Header';
 import routes from './routes';
 
+import './styles/base-flex.css';
+
 function App() {
   return (
     <BrowserRouter>

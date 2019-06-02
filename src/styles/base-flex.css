@@ -1,0 +1,25 @@
+.flex {
+  display: flex;
+}
+
+.flex-as-column {
+  flex-direction: column;
+}
+
+.flex-g-1 > *:not(:first-child) {
+  margin-left: 1rem;
+}
+
+.flex-as-column.flex-g-1 > *:not(:first-child) {
+  margin-left: 0;
+  margin-top: 1rem;
+}
+
+.flex-g-2 > *:not(:first-child) {
+  margin-left: 2rem;
+}
+
+.flex-as-column.flex-g-2 > *:not(:first-child) {
+  margin-left: 0;
+  margin-top: 2rem;
+}
