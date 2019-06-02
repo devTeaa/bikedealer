@@ -10,18 +10,35 @@ class VendorBrand extends Component {
     super();
 
     this.state = {
-      vendorName: ''
+      // State
+      vendorList: [
+        { id: 1, name: 'Honda', value: 'Honda' },
+        { id: 2, name: 'Yamaha', value: 'Yamaha' },
+        { id: 3, name: 'Kawasaki', value: 'Kawasaki' }
+      ],
+      // ==========================================
+      // Vendor State
+      vendorName: '',
+      // ==========================================
+      // Brand State
+      selectedVendor: '',
+      brandName: ''
     };
 
     this.handleChange = this.handleChange.bind(this);
+    this.handleDropdownSearch = this.handleDropdownSearch.bind(this);
   }
 
   handleChange(e) {
     this.setState({ [e.target.name]: e.target.value });
   }
 
+  handleDropdownSearch(e) {
+    this.setState({ [e.dataset.name]: e.dataset.value });
+  }
+
   render() {
-    const { vendorName } = this.state;
+    const { vendorList, vendorName, selectedVendor, brandName } = this.state;
 
     return (
       <div className="columns">
@@ -37,9 +54,12 @@ class VendorBrand extends Component {
         <div className="column is-offset-1 flex flex-as-column flex-g-1">
           <BrandForm
             // State
-            vendorName={vendorName}
+            vendorList={vendorList}
+            selectedVendor={selectedVendor}
+            brandName={brandName}
             // ==========================================
             handleChange={this.handleChange}
+            handleDropdownSearch={this.handleDropdownSearch}
           />
           <BrandTable />
         </div>

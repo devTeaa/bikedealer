@@ -1,7 +1,14 @@
 import React from 'react';
+import DropdownSearch from '../DropdownSearch';
 
 const BrandForm = props => {
-  const { brandVendor, brandName, handleChange } = props;
+  const {
+    vendorList,
+    selectedVendor,
+    brandName,
+    handleChange,
+    handleDropdownSearch
+  } = props;
 
   return (
     <form autoComplete="off">
@@ -15,16 +22,12 @@ const BrandForm = props => {
         <div className="field-body">
           <div className="field">
             <div className="control">
-              <div className="select is-fullwidth">
-                <select
-                  name="brandVendor"
-                  value={brandVendor}
-                  onChange={handleChange}
-                >
-                  <option value="-">Select Dropdown</option>
-                  <option value="1">With options</option>
-                </select>
-              </div>
+              <DropdownSearch
+                options={vendorList}
+                stateName="selectedVendor"
+                stateValue={selectedVendor}
+                handleChangeProps={handleDropdownSearch}
+              />
             </div>
           </div>
         </div>

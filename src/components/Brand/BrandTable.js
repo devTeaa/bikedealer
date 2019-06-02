@@ -17,12 +17,14 @@ const BrandTable = () => {
       <thead>
         <tr>
           <th>Nama Vendor</th>
+          <th>Action</th>
         </tr>
       </thead>
       <tbody>
         {brandList.map(({ id, name }) => (
           <tr key={id}>
             <td>{name}</td>
+            <td />
           </tr>
         ))}
       </tbody>
