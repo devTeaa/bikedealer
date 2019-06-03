@@ -9,7 +9,10 @@ const BikeStockForm = props => {
     // ==========================================
     // State
     vendorList,
+    brandList,
+    bikeStockVendorId,
     bikeStockVendor,
+    bikeStockBrand,
     bikeStockSell,
     // ==========================================
     // Function
@@ -19,8 +22,15 @@ const BikeStockForm = props => {
 
   const dropdownVendorList = vendorList.map(item => ({
     name: item.vendorName,
-    value: item.vendorName
+    value: item.vendorId
   }));
+
+  const dropdownBrandList = brandList
+    .filter(x => x.vendorId === parseInt(bikeStockVendorId, 10))
+    .map(item => ({
+      name: item.brandName,
+      value: item.brandId
+    }));
 
   return (
     <form autoComplete="off">
@@ -36,7 +46,7 @@ const BikeStockForm = props => {
             <div className="control">
               <DropdownSearch
                 options={dropdownVendorList}
-                stateName="bikeStockVendor"
+                stateName="bikeStockVendorId"
                 stateValue={bikeStockVendor}
                 handleChangeProps={handleDropdownSearch}
               />
@@ -54,7 +64,14 @@ const BikeStockForm = props => {
 
         <div className="field-body">
           <div className="field">
-            <div className="control" />
+            <div className="control">
+              <DropdownSearch
+                options={dropdownBrandList}
+                stateName="bikeStockBrandId"
+                stateValue={bikeStockBrand}
+                handleChangeProps={handleDropdownSearch}
+              />
+            </div>
           </div>
         </div>
       </div>

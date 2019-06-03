@@ -14,12 +14,15 @@ class DropdownSearch extends Component {
 
     this.handleChange = this.handleChange.bind(this);
     this.handleClick = this.handleClick.bind(this);
+    this.toggleMenu = this.toggleMenu.bind(this);
   }
 
   componentDidMount() {
     document.addEventListener('click', this.toggleMenu);
 
-    const dropdownInput = document.getElementById('dropdownInput');
+    const { stateName } = this.props;
+
+    const dropdownInput = document.getElementById(`dropdownInput-${stateName}`);
 
     dropdownInput.addEventListener(
       'keydown',
@@ -33,7 +36,7 @@ class DropdownSearch extends Component {
             const firstSpan = document.querySelectorAll('.dropdown-item')[0];
             handleChangeProps(firstSpan);
             document
-              .getElementById('dropdown-menu')
+              .getElementById(`dropdown-menu-${stateName}`)
               .classList.toggle('hide-dropdown');
             this.setState({
               [firstSpan.dataset.state]: firstSpan.dataset.value
@@ -57,7 +60,11 @@ class DropdownSearch extends Component {
   }
 
   handleClick(e) {
-    document.getElementById('dropdown-menu').classList.toggle('hide-dropdown');
+    const { stateName } = this.props;
+
+    document
+      .getElementById(`dropdown-menu-${stateName}`)
+      .classList.toggle('hide-dropdown');
     this.setState({ [e.target.dataset.state]: e.target.dataset.value });
   }
 
@@ -65,22 +72,31 @@ class DropdownSearch extends Component {
   toggleMenu(e) {
     const { componentid } = e.target.dataset;
 
-    if (componentid === 'DropdownSearch') {
-      if (document.querySelectorAll('.dropdown-menu').length !== 0)
+    const { stateName } = this.props;
+
+    if (componentid === `DropdownSearch-${stateName}`) {
+      if (document.querySelectorAll('.dropdown-menu').length !== 0) {
         document
-          .getElementById('dropdown-menu')
+          .getElementById(`dropdown-menu-${stateName}`)
           .classList.toggle('hide-dropdown');
-      if (document.querySelectorAll('#dropdownInput').length !== 0)
-        document.getElementById('dropdownInput').focus();
+      }
+
+      if (
+        document.querySelectorAll(`#dropdownInput-${stateName}`).length !== 0
+      ) {
+        document.getElementById(`dropdownInput-${stateName}`).focus();
+      }
     } else {
       if (document.querySelectorAll('.dropdown-menu').length !== 0) {
         document
-          .getElementById('dropdown-menu')
+          .getElementById(`dropdown-menu-${stateName}`)
           .classList.remove('hide-dropdown');
-        document.getElementById('dropdown-menu').classList.add('hide-dropdown');
+        document
+          .getElementById(`dropdown-menu-${stateName}`)
+          .classList.add('hide-dropdown');
       }
-      if (document.querySelectorAll('#dropdownInput').length !== 0)
-        document.getElementById('dropdownInput').focus();
+      if (document.querySelectorAll(`#dropdownInput-${stateName}`).length !== 0)
+        document.getElementById(`dropdownInput-${stateName}`).focus();
     }
   }
 
@@ -102,20 +118,29 @@ class DropdownSearch extends Component {
     dropdownItems = dropdownItems.filter(item => filterRegex.test(item.name));
 
     return (
-      <div data-componentid="DropdownSearch" className="dropdown is-active">
-        <div data-componentid="DropdownSearch" className="dropdown-trigger">
+      <div
+        data-componentid={`DropdownSearch-${stateName}`}
+        className="dropdown is-active"
+      >
+        <div
+          data-componentid={`DropdownSearch-${stateName}`}
+          className="dropdown-trigger"
+        >
           <span
-            data-componentid="DropdownSearch"
+            data-componentid={`DropdownSearch-${stateName}`}
             className="button is-fullwidth has-text-left"
             aria-haspopup="false"
             aria-controls="dropdown-menu"
           >
-            <span data-componentid="DropdownSearch">
+            <span data-componentid={`DropdownSearch-${stateName}`}>
               {stateValue || 'Silakan pilih'}
             </span>
-            <span data-componentid="DropdownSearch" className="icon is-small">
+            <span
+              data-componentid={`DropdownSearch-${stateName}`}
+              className="icon is-small"
+            >
               <i
-                data-componentid="DropdownSearch"
+                data-componentid={`DropdownSearch-${stateName}`}
                 className="fas fa-angle-down"
                 aria-hidden="true"
               />
@@ -123,14 +148,17 @@ class DropdownSearch extends Component {
           </span>
         </div>
         <div
-          data-componentid="DropdownSearch"
+          data-componentid={`DropdownSearch-${stateName}`}
           className="dropdown-menu hide-dropdown"
-          id="dropdown-menu"
+          id={`dropdown-menu-${stateName}`}
           role="menu"
         >
-          <div data-componentid="DropdownSearch" className="dropdown-content">
+          <div
+            data-componentid={`DropdownSearch-${stateName}`}
+            className="dropdown-content"
+          >
             <input
-              id="dropdownInput"
+              id={`dropdownInput-${stateName}`}
               data-componentid="DropdownInput"
               type="text"
               name="filterText"
