@@ -1,4 +1,7 @@
 import React from 'react';
+import numeral from 'numeral';
+
+import BulmaCalendar from '../BulmaCalendar';
 
 const SpendingForm = props => {
   const {
@@ -18,6 +21,25 @@ const SpendingForm = props => {
 
   return (
     <form autoComplete="off">
+      <div className="field is-horizontal">
+        <div className="field-label is-normal">
+          <label htmlFor="spendingDescription" className="label">
+            Tanggal
+          </label>
+        </div>
+
+        <div className="field-body">
+          <div className="field">
+            <div className="control">
+              <BulmaCalendar
+                stateName="spendingDate"
+                handleChangeProps={handleChange}
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div className="field is-horizontal">
         <div className="field-label is-normal">
           <label htmlFor="spendingDescription" className="label">
@@ -58,7 +80,9 @@ const SpendingForm = props => {
                 disabled={isLoading}
                 type="text"
                 placeholder="Rupiah"
-                value={spendingValue}
+                value={
+                  spendingValue ? numeral(spendingValue).format('0,0') : ''
+                }
                 onChange={handleChange}
               />
             </div>

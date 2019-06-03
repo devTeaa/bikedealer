@@ -7,7 +7,6 @@ import '@fortawesome/fontawesome-free/css/all.css';
 import Header from './components/Header';
 import Message from './components/Message';
 import routes from './routes';
-
 import './assets/css/base-flex.css';
 import './assets/css/base-margin.css';
 import './assets/css/base-style.css';

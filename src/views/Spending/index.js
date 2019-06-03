@@ -1,5 +1,6 @@
 import React, { Component } from 'react';
 import moment from 'moment';
+import numeral from 'numeral';
 
 import SpendingForm from '../../components/Spending/SpendingForm';
 import SpendingTable from '../../components/Spending/SpendingTable';
@@ -34,6 +35,7 @@ class Spending extends Component {
         }
       ],
       spendingId: '',
+      spendingDate: '',
       spendingDescription: '',
       spendingValue: ''
     };
@@ -58,7 +60,12 @@ class Spending extends Component {
     this.setState({ isLoading: true });
 
     try {
-      const { spendingId, spendingDescription, spendingValue } = this.state;
+      const {
+        spendingId,
+        spendingDate,
+        spendingDescription,
+        spendingValue
+      } = this.state;
 
       const errorList = [];
       if (Regex.ValidateString(spendingDescription))
@@ -68,8 +75,9 @@ class Spending extends Component {
 
       const spendingData = {
         id: spendingId,
+        date: moment(spendingDate, 'DD MMM YYYY').format('x'),
         description: spendingDescription,
-        value: spendingValue
+        value: numeral(spendingValue).value()
       };
 
       console.log(spendingData);

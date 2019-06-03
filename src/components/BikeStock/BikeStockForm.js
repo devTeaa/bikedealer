@@ -1,4 +1,5 @@
 import React from 'react';
+import numeral from 'numeral';
 
 import DropdownSearch from '../DropdownSearch';
 
@@ -125,7 +126,7 @@ const BikeStockForm = props => {
                 name="bikeStockPlateNumber"
                 className="input"
                 type="text"
-                placeholder="Rupiah"
+                placeholder="BP 1234 WA"
                 disabled={isLoading}
                 value={bikeStockPlateNumber}
                 onChange={handleChange}
@@ -151,7 +152,7 @@ const BikeStockForm = props => {
                 type="text"
                 placeholder="Rupiah"
                 disabled={isLoading}
-                value={bikeStockBuy}
+                value={bikeStockBuy ? numeral(bikeStockBuy).format('0,0') : ''}
                 onChange={handleChange}
               />
             </div>
@@ -175,7 +176,9 @@ const BikeStockForm = props => {
                 type="text"
                 placeholder="Rupiah"
                 disabled={isLoading}
-                value={bikeStockSell}
+                value={
+                  bikeStockSell ? numeral(bikeStockSell).format('0,0') : ''
+                }
                 onChange={handleChange}
               />
             </div>
