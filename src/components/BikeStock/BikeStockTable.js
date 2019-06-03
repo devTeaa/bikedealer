@@ -1,4 +1,5 @@
 import React from 'react';
+import numeral from 'numeral';
 
 import Loading from '../Loading';
 
@@ -8,7 +9,11 @@ const BikeStockTable = props => {
     isLoading,
     // ==========================================
     // State
-    bikeStockList
+    bikeStockList,
+    // ==========================================
+    // Function
+    bindBikeStock,
+    handleDelete
   } = props;
 
   if (isLoading) return <Loading />;
@@ -30,7 +35,7 @@ const BikeStockTable = props => {
             <tr key={item.bikeStockId}>
               <td>{item.bikeStockPlateNumber}</td>
               <td>{`(${item.bikeStockVendor}) ${item.bikeStockBrand}`}</td>
-              <td>{item.bikeStockSell}</td>
+              <td>{numeral(item.bikeStockSell).format('0,0')}</td>
               <td>
                 {item.bikeStockSourceId === 1 ? (
                   <span className="tag is-warning">Second</span>
@@ -40,7 +45,25 @@ const BikeStockTable = props => {
                   <span className="tag is-dark">BPKB</span>
                 )}
               </td>
-              <td />
+              <td>
+                <div className="flex flex-g-1">
+                  <button
+                    type="button"
+                    className="button is-info"
+                    onClick={() => bindBikeStock(item)}
+                  >
+                    <i className="fas fa-pencil-alt" />
+                  </button>
+
+                  <button
+                    type="button"
+                    className="button is-danger"
+                    onClick={() => handleDelete(item)}
+                  >
+                    <i className="fas fa-times" />
+                  </button>
+                </div>
+              </td>
             </tr>
           ))
         ) : (

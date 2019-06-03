@@ -18,6 +18,8 @@ class DropdownSearch extends Component {
   }
 
   componentDidMount() {
+    this.mounted = true;
+
     document.addEventListener('click', this.toggleMenu);
 
     const { stateName } = this.props;
@@ -52,6 +54,8 @@ class DropdownSearch extends Component {
   }
 
   componentWillUnmount() {
+    this.mounted = false;
+
     document.removeEventListener('click', this.toggleMenu, true);
   }
 
@@ -70,33 +74,37 @@ class DropdownSearch extends Component {
 
   // eslint-disable-next-line class-methods-use-this
   toggleMenu(e) {
-    const { componentid } = e.target.dataset;
+    if (this.mounted) {
+      const { componentid } = e.target.dataset;
 
-    const { stateName } = this.props;
+      const { stateName } = this.props;
 
-    if (componentid === `DropdownSearch-${stateName}`) {
-      if (document.querySelectorAll('.dropdown-menu').length !== 0) {
-        document
-          .getElementById(`dropdown-menu-${stateName}`)
-          .classList.toggle('hide-dropdown');
-      }
+      if (componentid === `DropdownSearch-${stateName}`) {
+        if (document.querySelectorAll('.dropdown-menu').length !== 0) {
+          document
+            .getElementById(`dropdown-menu-${stateName}`)
+            .classList.toggle('hide-dropdown');
+        }
 
-      if (
-        document.querySelectorAll(`#dropdownInput-${stateName}`).length !== 0
-      ) {
-        document.getElementById(`dropdownInput-${stateName}`).focus();
+        if (
+          document.querySelectorAll(`#dropdownInput-${stateName}`).length !== 0
+        ) {
+          document.getElementById(`dropdownInput-${stateName}`).focus();
+        }
+      } else {
+        if (document.querySelectorAll('.dropdown-menu').length !== 0) {
+          document
+            .getElementById(`dropdown-menu-${stateName}`)
+            .classList.remove('hide-dropdown');
+          document
+            .getElementById(`dropdown-menu-${stateName}`)
+            .classList.add('hide-dropdown');
+        }
+        if (
+          document.querySelectorAll(`#dropdownInput-${stateName}`).length !== 0
+        )
+          document.getElementById(`dropdownInput-${stateName}`).focus();
       }
-    } else {
-      if (document.querySelectorAll('.dropdown-menu').length !== 0) {
-        document
-          .getElementById(`dropdown-menu-${stateName}`)
-          .classList.remove('hide-dropdown');
-        document
-          .getElementById(`dropdown-menu-${stateName}`)
-          .classList.add('hide-dropdown');
-      }
-      if (document.querySelectorAll(`#dropdownInput-${stateName}`).length !== 0)
-        document.getElementById(`dropdownInput-${stateName}`).focus();
     }
   }
 

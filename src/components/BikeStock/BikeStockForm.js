@@ -10,14 +10,21 @@ const BikeStockForm = props => {
     // State
     vendorList,
     brandList,
+    sourceList,
+    bikeStockId,
+    bikeStockSourceId,
     bikeStockVendorId,
     bikeStockVendor,
     bikeStockBrand,
+    bikeStockPlateNumber,
+    bikeStockBuy,
     bikeStockSell,
     // ==========================================
     // Function
     handleChange,
-    handleDropdownSearch
+    handleDropdownSearch,
+    handleSubmit,
+    handleClear
   } = props;
 
   const dropdownVendorList = vendorList.map(item => ({
@@ -78,8 +85,84 @@ const BikeStockForm = props => {
 
       <div className="field is-horizontal">
         <div className="field-label is-normal">
+          <label htmlFor="bikeStockBrand" className="label">
+            Jenis Stock
+          </label>
+        </div>
+
+        <div className="field-body">
+          <div className="field">
+            <div className="control">
+              <span className="select">
+                <select
+                  name="bikeStockSourceId"
+                  value={bikeStockSourceId}
+                  onChange={handleChange}
+                >
+                  {sourceList.map(item => (
+                    <option key={item.sourceId} value={item.sourceId}>
+                      {item.sourceName}
+                    </option>
+                  ))}
+                </select>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="field is-horizontal">
+        <div className="field-label is-normal">
+          <label htmlFor="bikeStockPlateNumber" className="label">
+            Nomor Plat
+          </label>
+        </div>
+
+        <div className="field-body">
+          <div className="field">
+            <div className="control">
+              <input
+                name="bikeStockPlateNumber"
+                className="input"
+                type="text"
+                placeholder="Rupiah"
+                disabled={isLoading}
+                value={bikeStockPlateNumber}
+                onChange={handleChange}
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="field is-horizontal">
+        <div className="field-label is-normal">
           <label htmlFor="bikeStockSell" className="label">
-            Value
+            Nilai Beli
+          </label>
+        </div>
+
+        <div className="field-body">
+          <div className="field">
+            <div className="control">
+              <input
+                name="bikeStockBuy"
+                className="input"
+                type="text"
+                placeholder="Rupiah"
+                disabled={isLoading}
+                value={bikeStockBuy}
+                onChange={handleChange}
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="field is-horizontal">
+        <div className="field-label is-normal">
+          <label htmlFor="bikeStockSell" className="label">
+            Nilai Jual
           </label>
         </div>
 
@@ -95,6 +178,35 @@ const BikeStockForm = props => {
                 value={bikeStockSell}
                 onChange={handleChange}
               />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="field is-horizontal">
+        <div className="field-label" />
+        <div className="field-body">
+          <div className="field">
+            <div className="flex flex-g-1">
+              <button
+                type="submit"
+                disabled={isLoading}
+                className={
+                  isLoading
+                    ? 'button is-primary is-loading'
+                    : 'button is-primary'
+                }
+                onClick={handleSubmit}
+              >
+                {bikeStockId ? 'Update' : 'Submit'}
+              </button>
+              <button
+                type="button"
+                className={bikeStockId ? 'button' : 'none'}
+                onClick={handleClear}
+              >
+                Clear
+              </button>
             </div>
           </div>
         </div>

@@ -3,6 +3,10 @@ import React, { Component } from 'react';
 import BikeStockForm from '../../components/BikeStock/BikeStockForm';
 import BikeStockTable from '../../components/BikeStock/BikeStockTable';
 
+import { ShowSuccess, ShowError, ShowConfirm } from '../../components/Message';
+import { ValidationError, HandleError } from '../../components/Error';
+import * as Regex from '../../components/Regex';
+
 import { arrayValueWhereInt } from '../../components/_prototype';
 
 class BikeStock extends Component {
@@ -36,6 +40,20 @@ class BikeStock extends Component {
           brandName: 'Supra X'
         }
       ],
+      sourceList: [
+        {
+          sourceId: 1,
+          sourceName: 'Second'
+        },
+        {
+          sourceId: 2,
+          sourceName: 'Baru'
+        },
+        {
+          sourceId: 3,
+          sourceName: 'BPKB'
+        }
+      ],
       bikeStockList: [
         {
           bikeStockId: 1,
@@ -45,7 +63,7 @@ class BikeStock extends Component {
           bikeStockBrandId: 1,
           bikeStockBrand: 'Jupiter MX',
           bikeStockPlateNumber: 'BP 2012 WA',
-          bikeStockBuy: 12000000,
+          bikeStockBuy: 1200000,
           bikeStockSell: 1300000
         },
         {
@@ -56,7 +74,7 @@ class BikeStock extends Component {
           bikeStockBrandId: 2,
           bikeStockBrand: 'Jupiter MX',
           bikeStockPlateNumber: 'BP 2012 WA',
-          bikeStockBuy: 12000000,
+          bikeStockBuy: 1200000,
           bikeStockSell: 1300000
         },
         {
@@ -67,11 +85,12 @@ class BikeStock extends Component {
           bikeStockBrandId: 2,
           bikeStockBrand: 'Jupiter MX',
           bikeStockPlateNumber: 'BP 2012 WA',
-          bikeStockBuy: 12000000,
+          bikeStockBuy: 1200000,
           bikeStockSell: 1300000
         }
       ],
       bikeStockId: '',
+      bikeStockSourceId: '',
       bikeStockVendorId: '',
       bikeStockVendor: '',
       bikeStockBrandId: '',
@@ -83,6 +102,11 @@ class BikeStock extends Component {
 
     this.handleChange = this.handleChange.bind(this);
     this.handleDropdownSearch = this.handleDropdownSearch.bind(this);
+
+    this.handleSubmit = this.handleSubmit.bind(this);
+    this.bindBikeStock = this.bindBikeStock.bind(this);
+    this.handleClear = this.handleClear.bind(this);
+    this.handleDelete = this.handleDelete.bind(this);
   }
 
   handleChange(e) {
@@ -119,6 +143,89 @@ class BikeStock extends Component {
     }
   }
 
+  handleSubmit(e) {
+    e.preventDefault();
+
+    this.setState({ isLoading: true });
+
+    try {
+      const {
+        bikeStockId,
+        bikeStockSourceId,
+        bikeStockVendorId,
+        bikeStockBrandId,
+        bikeStockPlateNumber,
+        bikeStockBuy,
+        bikeStockSell
+      } = this.state;
+
+      const errorList = [];
+
+      if (Regex.ValidateNumber(bikeStockSourceId))
+        errorList.push('Jenis stock tidak boleh kosong');
+
+      if (Regex.ValidateNumber(bikeStockVendorId))
+        errorList.push('Vendor tidak boleh kosong');
+
+      if (Regex.ValidateString(bikeStockBrandId))
+        errorList.push('Brand tidak boleh kosong');
+
+      if (Regex.ValidateString(bikeStockPlateNumber))
+        errorList.push('Nomor plat tidak boleh kosong');
+
+      if (Regex.ValidateString(bikeStockBuy))
+        errorList.push('Nilai jual tidak boleh kosong');
+
+      if (Regex.ValidateString(bikeStockSell))
+        errorList.push('Nilai jual tidak boleh kosong');
+
+      if (errorList.length > 0) throw new ValidationError(errorList);
+
+      const bikeStockData = {
+        id: bikeStockId,
+        source_id: bikeStockSourceId,
+        brand_id: bikeStockBrandId,
+        vendor_id: bikeStockVendorId,
+        plate_number: bikeStockPlateNumber,
+        buy: parseInt(bikeStockBuy, 10),
+        sell: parseInt(bikeStockSell, 10)
+      };
+
+      console.log(bikeStockData);
+
+      ShowSuccess(`Berhasil ${bikeStockId ? 'update' : 'tambah'} vendor`);
+    } catch (ex) {
+      ShowError(HandleError(ex));
+    }
+
+    this.setState({ isLoading: false });
+  }
+
+  bindBikeStock(data) {
+    this.setState({ ...data });
+  }
+
+  handleClear() {
+    this.setState({
+      bikeStockId: '',
+      bikeStockVendorId: '',
+      bikeStockVendor: '',
+      bikeStockBrandId: '',
+      bikeStockBrand: '',
+      bikeStockPlateNumber: '',
+      bikeStockBuy: '',
+      bikeStockSell: ''
+    });
+  }
+
+  async handleDelete(data) {
+    const isConfirm = await ShowConfirm('Apakah anda yakin ingin menghapus?');
+    if (isConfirm) {
+      ShowSuccess('Berhasil menghapus data');
+      this.setState({ ...data });
+    }
+  }
+
   render() {
     const {
       // Base
@@ -127,7 +234,9 @@ class BikeStock extends Component {
       // State
       vendorList,
       brandList,
+      sourceList,
       bikeStockId,
+      bikeStockSourceId,
       bikeStockVendorId,
       bikeStockVendor,
       bikeStockBrandId,
@@ -148,7 +257,9 @@ class BikeStock extends Component {
             // State
             vendorList={vendorList}
             brandList={brandList}
+            sourceList={sourceList}
             bikeStockId={bikeStockId}
+            bikeStockSourceId={bikeStockSourceId}
             bikeStockVendorId={bikeStockVendorId}
             bikeStockVendor={bikeStockVendor}
             bikeStockBrandId={bikeStockBrandId}
@@ -160,6 +271,8 @@ class BikeStock extends Component {
             // Function
             handleChange={this.handleChange}
             handleDropdownSearch={this.handleDropdownSearch}
+            handleSubmit={this.handleSubmit}
+            handleClear={this.handleClear}
           />
         </div>
         <div className="column is-offset-1">
@@ -169,6 +282,10 @@ class BikeStock extends Component {
             // ==========================================
             // State
             bikeStockList={bikeStockList}
+            // ==========================================
+            // Function
+            bindBikeStock={this.bindBikeStock}
+            handleDelete={this.handleDelete}
           />
         </div>
       </div>
