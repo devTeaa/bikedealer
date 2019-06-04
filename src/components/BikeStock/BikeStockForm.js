@@ -2,6 +2,7 @@ import React from 'react';
 import numeral from 'numeral';
 
 import DropdownSearch from '../DropdownSearch';
+import HorizontalInput, { HorizontalButton } from '../Form/HorizontalForm';
 
 const BikeStockForm = props => {
   const {
@@ -42,178 +43,86 @@ const BikeStockForm = props => {
 
   return (
     <form autoComplete="off">
-      <div className="field is-horizontal">
-        <div className="field-label is-normal">
-          <label htmlFor="selectedVendor" className="label">
-            Vendor
-          </label>
-        </div>
+      <HorizontalInput labelText="Vendor" htmlForText="bikeStockVendor">
+        <DropdownSearch
+          options={dropdownVendorList}
+          stateName="bikeStockVendorId"
+          stateValue={bikeStockVendor}
+          handleChangeProps={handleDropdownSearch}
+        />
+      </HorizontalInput>
 
-        <div className="field-body">
-          <div className="field">
-            <div className="control">
-              <DropdownSearch
-                options={dropdownVendorList}
-                stateName="bikeStockVendorId"
-                stateValue={bikeStockVendor}
-                handleChangeProps={handleDropdownSearch}
-              />
-            </div>
-          </div>
-        </div>
-      </div>
+      <HorizontalInput labelText="Brand" htmlForText="bikeStockBrand">
+        <DropdownSearch
+          options={dropdownBrandList}
+          stateName="bikeStockBrandId"
+          stateValue={bikeStockBrand}
+          handleChangeProps={handleDropdownSearch}
+        />
+      </HorizontalInput>
 
-      <div className="field is-horizontal">
-        <div className="field-label is-normal">
-          <label htmlFor="bikeStockBrand" className="label">
-            Brand
-          </label>
-        </div>
+      <HorizontalInput labelText="Jenis Stock" htmlForText="bikeStockSource">
+        <span className="select">
+          <select
+            name="bikeStockSourceId"
+            value={bikeStockSourceId}
+            onChange={handleChange}
+          >
+            <option value="">Silakan Pilih</option>
+            {sourceList.map(item => (
+              <option key={item.sourceId} value={item.sourceId}>
+                {item.sourceName}
+              </option>
+            ))}
+          </select>
+        </span>
+      </HorizontalInput>
 
-        <div className="field-body">
-          <div className="field">
-            <div className="control">
-              <DropdownSearch
-                options={dropdownBrandList}
-                stateName="bikeStockBrandId"
-                stateValue={bikeStockBrand}
-                handleChangeProps={handleDropdownSearch}
-              />
-            </div>
-          </div>
-        </div>
-      </div>
+      <HorizontalInput
+        labelText="Nilai Jual"
+        htmlForText="bikeStockPlateNumber"
+      >
+        <input
+          name="bikeStockPlateNumber"
+          className="input"
+          type="text"
+          placeholder="BP 1234 WA"
+          disabled={isLoading}
+          value={bikeStockPlateNumber}
+          onChange={handleChange}
+        />
+      </HorizontalInput>
 
-      <div className="field is-horizontal">
-        <div className="field-label is-normal">
-          <label htmlFor="bikeStockBrand" className="label">
-            Jenis Stock
-          </label>
-        </div>
+      <HorizontalInput labelText="Nilai Jual" htmlForText="bikeStockBuy">
+        <input
+          name="bikeStockBuy"
+          className="input"
+          type="text"
+          placeholder="Rupiah"
+          disabled={isLoading}
+          value={bikeStockBuy ? numeral(bikeStockBuy).format('0,0') : ''}
+          onChange={handleChange}
+        />
+      </HorizontalInput>
 
-        <div className="field-body">
-          <div className="field">
-            <div className="control">
-              <span className="select">
-                <select
-                  name="bikeStockSourceId"
-                  value={bikeStockSourceId}
-                  onChange={handleChange}
-                >
-                  {sourceList.map(item => (
-                    <option key={item.sourceId} value={item.sourceId}>
-                      {item.sourceName}
-                    </option>
-                  ))}
-                </select>
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
+      <HorizontalInput labelText="Nilai Jual" htmlForText="bikeStockSell">
+        <input
+          name="bikeStockSell"
+          className="input"
+          type="text"
+          placeholder="Rupiah"
+          disabled={isLoading}
+          value={bikeStockSell ? numeral(bikeStockSell).format('0,0') : ''}
+          onChange={handleChange}
+        />
+      </HorizontalInput>
 
-      <div className="field is-horizontal">
-        <div className="field-label is-normal">
-          <label htmlFor="bikeStockPlateNumber" className="label">
-            Nomor Plat
-          </label>
-        </div>
-
-        <div className="field-body">
-          <div className="field">
-            <div className="control">
-              <input
-                name="bikeStockPlateNumber"
-                className="input"
-                type="text"
-                placeholder="BP 1234 WA"
-                disabled={isLoading}
-                value={bikeStockPlateNumber}
-                onChange={handleChange}
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="field is-horizontal">
-        <div className="field-label is-normal">
-          <label htmlFor="bikeStockSell" className="label">
-            Nilai Beli
-          </label>
-        </div>
-
-        <div className="field-body">
-          <div className="field">
-            <div className="control">
-              <input
-                name="bikeStockBuy"
-                className="input"
-                type="text"
-                placeholder="Rupiah"
-                disabled={isLoading}
-                value={bikeStockBuy ? numeral(bikeStockBuy).format('0,0') : ''}
-                onChange={handleChange}
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="field is-horizontal">
-        <div className="field-label is-normal">
-          <label htmlFor="bikeStockSell" className="label">
-            Nilai Jual
-          </label>
-        </div>
-
-        <div className="field-body">
-          <div className="field">
-            <div className="control">
-              <input
-                name="bikeStockSell"
-                className="input"
-                type="text"
-                placeholder="Rupiah"
-                disabled={isLoading}
-                value={
-                  bikeStockSell ? numeral(bikeStockSell).format('0,0') : ''
-                }
-                onChange={handleChange}
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="field is-horizontal">
-        <div className="field-label" />
-        <div className="field-body">
-          <div className="field">
-            <div className="flex flex-g-1">
-              <button
-                type="submit"
-                disabled={isLoading}
-                className={
-                  isLoading
-                    ? 'button is-primary is-loading'
-                    : 'button is-primary'
-                }
-                onClick={handleSubmit}
-              >
-                {bikeStockId ? 'Update' : 'Submit'}
-              </button>
-              <button
-                type="button"
-                className={bikeStockId ? 'button' : 'none'}
-                onClick={handleClear}
-              >
-                Clear
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
+      <HorizontalButton
+        isLoading={isLoading}
+        stateId={bikeStockId}
+        handleSubmit={handleSubmit}
+        handleClear={handleClear}
+      />
     </form>
   );
 };

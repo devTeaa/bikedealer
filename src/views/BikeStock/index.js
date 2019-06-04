@@ -182,10 +182,10 @@ class BikeStock extends Component {
       if (errorList.length > 0) throw new ValidationError(errorList);
 
       const bikeStockData = {
-        id: bikeStockId,
-        source_id: bikeStockSourceId,
-        brand_id: bikeStockBrandId,
-        vendor_id: bikeStockVendorId,
+        id: parseInt(bikeStockId, 10),
+        source_id: parseInt(bikeStockSourceId, 10),
+        brand_id: parseInt(bikeStockBrandId, 10),
+        vendor_id: parseInt(bikeStockVendorId, 10),
         plate_number: bikeStockPlateNumber,
         buy: parseInt(bikeStockBuy, 10),
         sell: parseInt(bikeStockSell, 10)

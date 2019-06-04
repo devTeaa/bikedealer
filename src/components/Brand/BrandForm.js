@@ -1,5 +1,7 @@
 import React from 'react';
+
 import DropdownSearch from '../DropdownSearch';
+import HorizontalInput, { HorizontalButton } from '../Form/HorizontalForm';
 
 const BrandForm = props => {
   const {
@@ -25,78 +27,32 @@ const BrandForm = props => {
 
   return (
     <form autoComplete="off">
-      <div className="field is-horizontal">
-        <div className="field-label is-normal">
-          <label htmlFor="brandVendor" className="label">
-            Brand Vendor
-          </label>
-        </div>
+      <HorizontalInput labelText="Brand Vendor" htmlForText="brandVendor">
+        <DropdownSearch
+          options={dropdownVendorList}
+          stateName="brandVendorId"
+          stateValue={brandVendor}
+          handleChangeProps={handleDropdownSearch}
+        />
+      </HorizontalInput>
 
-        <div className="field-body">
-          <div className="field">
-            <div className="control">
-              <DropdownSearch
-                options={dropdownVendorList}
-                stateName="brandVendorId"
-                stateValue={brandVendor}
-                handleChangeProps={handleDropdownSearch}
-              />
-            </div>
-          </div>
-        </div>
-      </div>
+      <HorizontalInput labelText="Brand" htmlForText="brandName">
+        <input
+          name="brandName"
+          className="input"
+          type="text"
+          placeholder="Nama Brand"
+          value={brandName}
+          onChange={handleChange}
+        />
+      </HorizontalInput>
 
-      <div className="field is-horizontal">
-        <div className="field-label is-normal">
-          <label htmlFor="brandName" className="label">
-            Brand
-          </label>
-        </div>
-
-        <div className="field-body">
-          <div className="field">
-            <div className="control">
-              <input
-                name="brandName"
-                className="input"
-                type="text"
-                placeholder="Nama Brand"
-                value={brandName}
-                onChange={handleChange}
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="field is-horizontal">
-        <div className="field-label" />
-        <div className="field-body">
-          <div className="field">
-            <div className="flex flex-g-1">
-              <button
-                type="submit"
-                disabled={isLoading}
-                className={
-                  isLoading
-                    ? 'button is-primary is-loading'
-                    : 'button is-primary'
-                }
-                onClick={handleSubmit}
-              >
-                {brandId ? 'Update' : 'Submit'}
-              </button>
-              <button
-                type="button"
-                className={brandId ? 'button' : 'none'}
-                onClick={handleClear}
-              >
-                Clear
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
+      <HorizontalButton
+        isLoading={isLoading}
+        stateId={brandId}
+        handleSubmit={handleSubmit}
+        handleClear={handleClear}
+      />
     </form>
   );
 };
