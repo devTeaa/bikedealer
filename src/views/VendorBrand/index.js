@@ -5,10 +5,11 @@ import VendorTable from '../../components/Vendor/VendorTable';
 import BrandForm from '../../components/Brand/BrandForm';
 import BrandTable from '../../components/Brand/BrandTable';
 
+import graphQLClient from '../../config';
 import { ShowSuccess, ShowError, ShowConfirm } from '../../components/Message';
 import { ValidationError, HandleError } from '../../components/Error';
 import * as Regex from '../../components/Regex';
-
+import { handlePaging } from '../../components/Table/TableFootPaging';
 import { arrayValueWhereInt } from '../../components/_prototype';
 
 class VendorBrand extends Component {
@@ -17,27 +18,18 @@ class VendorBrand extends Component {
 
     this.state = {
       // Base
-      isLoading: false,
+      isLoadingVendor: false,
+      totalCountVendor: 0,
+      pagingCountVendor: 5,
+      pagingIndexVendor: 0,
+      isLoadingBrand: false,
+      totalCountBrand: 0,
+      pagingCountBrand: 5,
+      pagingIndexBrand: 0,
       // ==========================================
       // State
-      vendorList: [
-        { vendorId: 1, vendorName: 'Yamaha' },
-        { vendorId: 2, vendorName: 'Honda' }
-      ],
-      brandList: [
-        {
-          brandId: 1,
-          brandVendor: 'Yamaha',
-          brandVendorId: 1,
-          brandName: 'Supra X'
-        },
-        {
-          brandId: 2,
-          brandVendor: 'Honda',
-          brandVendorId: 2,
-          brandName: 'Jupiter MX'
-        }
-      ],
+      vendorList: [],
+      brandList: [],
       // ==========================================
       // Vendor State
       vendorId: '',
@@ -57,11 +49,26 @@ class VendorBrand extends Component {
     this.bindVendor = this.bindVendor.bind(this);
     this.handleClearVendor = this.handleClearVendor.bind(this);
     this.handleDeleteVendor = this.handleDeleteVendor.bind(this);
+    this.handlePagingVendor = this.handlePagingVendor.bind(this);
 
     this.handleSubmitBrand = this.handleSubmitBrand.bind(this);
     this.bindBrand = this.bindBrand.bind(this);
     this.handleClearBrand = this.handleClearBrand.bind(this);
     this.handleDeleteBrand = this.handleDeleteBrand.bind(this);
+    this.handlePagingBrand = this.handlePagingBrand.bind(this);
+  }
+
+  async componentDidMount() {
+    this.setState({ isLoadingVendor: true, isLoadingBrand: true });
+
+    try {
+      await this.populateVendor();
+      await this.populateBrand();
+    } catch (ex) {
+      ShowError(HandleError(ex));
+    }
+
+    this.setState({ isLoadingVendor: false, isLoadingBrand: false });
   }
 
   handleChange(e) {
@@ -87,13 +94,54 @@ class VendorBrand extends Component {
 
   // #region Vendor
 
-  handleSubmitVendor(e) {
+  async populateVendor(pagingIndex = 0) {
+    try {
+      const query = `
+        query VendorsConnection($first: Int!, $offset: Int!) {
+          vendorsConnection(first: $first, offset: $offset, isActive: true) {
+            totalCount,
+            vendors {
+              vendorId: id,
+              vendorName: name,
+            }
+          }
+        }
+      `;
+
+      const { pagingCountVendor } = this.state;
+
+      const {
+        vendorsConnection: { totalCount: totalCountVendor, vendors: vendorList }
+      } = await graphQLClient.request(query, {
+        first: pagingCountVendor,
+        offset: pagingIndex * pagingCountVendor
+      });
+
+      this.setState({ totalCountVendor, vendorList });
+    } catch (ex) {
+      ShowError(HandleError(ex));
+    }
+  }
+
+  async handleSubmitVendor(e) {
     e.preventDefault();
 
-    this.setState({ isLoading: true });
+    this.setState({ isLoadingVendor: true });
 
     try {
       const { vendorId, vendorName } = this.state;
+
+      const query = vendorId
+        ? `
+          mutation UpdateVendor($vendorId: ID!, $vendorName: String!) {
+            updateVendor(id: $vendorId, name: $vendorName) { id }
+          }
+        `
+        : `
+          mutation CreateVendor($vendorName: String!) {
+            createVendor(name: $vendorName) { id }
+          }
+        `;
 
       const errorList = [];
       if (Regex.ValidateString(vendorName))
@@ -101,19 +149,19 @@ class VendorBrand extends Component {
 
       if (errorList.length > 0) throw new ValidationError(errorList);
 
-      const vendorData = {
-        id: vendorId,
-        name: vendorName
-      };
+      await graphQLClient.request(query, {
+        vendorId: parseInt(vendorId, 10),
+        vendorName
+      });
 
-      console.log(vendorData);
+      this.populateVendor();
 
       ShowSuccess(`Berhasil ${vendorId ? 'update' : 'tambah'} vendor`);
     } catch (ex) {
       ShowError(HandleError(ex));
     }
 
-    this.setState({ isLoading: false });
+    this.setState({ isLoadingVendor: false });
   }
 
   bindVendor(data) {
@@ -130,22 +178,118 @@ class VendorBrand extends Component {
   async handleDeleteVendor(data) {
     const isConfirm = await ShowConfirm('Apakah anda yakin ingin menghapus?');
     if (isConfirm) {
-      ShowSuccess('Berhasil menghapus data');
-      this.setState({ ...data });
+      try {
+        const query = `
+          mutation DeleteVendor($vendorId: ID!) {
+            deleteVendor(id: $vendorId)
+          }
+        `;
+
+        const { vendorId } = data;
+
+        await graphQLClient.request(query, {
+          vendorId
+        });
+
+        this.populateVendor();
+
+        ShowSuccess('Berhasil menghapus data');
+        this.setState({ ...data });
+      } catch (ex) {
+        ShowError(HandleError(ex));
+      }
     }
+  }
+
+  async handlePagingVendor(command) {
+    this.setState({ isLoadingVendor: true });
+
+    try {
+      const { pagingCountVendor, totalCountVendor } = this.state;
+      let { pagingIndexVendor } = this.state;
+
+      pagingIndexVendor = handlePaging(
+        command,
+        totalCountVendor,
+        pagingCountVendor,
+        pagingIndexVendor
+      );
+
+      this.setState({
+        pagingIndexVendor
+      });
+
+      await this.populateBrand(pagingIndexVendor);
+    } catch (ex) {
+      ShowError(HandleError(ex));
+    }
+
+    this.setState({ isLoadingVendor: false });
   }
 
   // #endregion
 
   // #region Brand
 
-  handleSubmitBrand(e) {
+  async populateBrand(pagingIndex = 0) {
+    try {
+      const query = `
+        query BrandsConnection($first: Int!, $offset: Int!) {
+          brandsConnection(first: $first, offset: $offset, isActive: true) {
+            totalCount,
+            brands {
+              id
+              vendor {
+                id,
+                name
+              },
+              name
+            }
+          }
+        }
+      `;
+
+      const { pagingCountBrand } = this.state;
+
+      const {
+        brandsConnection: { totalCount: totalCountBrand, brands }
+      } = await graphQLClient.request(query, {
+        first: pagingCountBrand,
+        offset: pagingIndex * pagingCountBrand
+      });
+
+      const brandList = brands.map(item => ({
+        brandId: item.id,
+        brandVendorId: item.vendor.id,
+        brandVendorName: item.vendor.name,
+        brandName: item.name
+      }));
+
+      this.setState({ totalCountBrand, brandList });
+    } catch (ex) {
+      ShowError(HandleError(ex));
+    }
+  }
+
+  async handleSubmitBrand(e) {
     e.preventDefault();
 
-    this.setState({ isLoading: true });
+    this.setState({ isLoadingBrand: true });
 
     try {
       const { brandId, brandVendorId, brandName } = this.state;
+
+      const query = brandId
+        ? `
+          mutation UpdateBrand($brandId: ID!, $brandVendorId: ID!, $brandName: String!) {
+            updateBrand(id: $vendorId, vendorId: $brandVendorId, name: $brandName) { id }
+          }
+        `
+        : `
+          mutation createBrand($brandVendorId: ID!, $brandName: String!) {
+            createBrand(vendorId: $brandVendorId, name: $brandName) { id }
+          }
+        `;
 
       const errorList = [];
 
@@ -154,20 +298,20 @@ class VendorBrand extends Component {
 
       if (errorList.length > 0) throw new ValidationError(errorList);
 
-      const brandData = {
-        id: brandId,
-        vendor_id: brandVendorId,
-        name: brandName
-      };
+      await graphQLClient.request(query, {
+        brandId: parseInt(brandId, 10),
+        brandName,
+        brandVendorId: parseInt(brandVendorId, 10)
+      });
 
-      console.log(brandData);
+      this.populateBrand();
 
       ShowSuccess(`Berhasil ${brandId ? 'update' : 'tambah'} brand`);
     } catch (ex) {
       ShowError(HandleError(ex));
     }
 
-    this.setState({ isLoading: false });
+    this.setState({ isLoadingBrand: false });
   }
 
   bindBrand(data) {
@@ -184,9 +328,55 @@ class VendorBrand extends Component {
   async handleDeleteBrand(data) {
     const isConfirm = await ShowConfirm('Apakah anda yakin ingin menghapus?');
     if (isConfirm) {
-      ShowSuccess('Berhasil menghapus data');
-      this.setState({ ...data });
+      this.setState({ isLoadingBrand: true });
+
+      try {
+        const query = `
+          mutation DeleteBrand($brandId: ID!) {
+            deleteBrand(id: $brandId) { id }
+          }
+        `;
+
+        const { brandId } = data;
+
+        await graphQLClient.request(query, {
+          brandId
+        });
+
+        this.populateBrand();
+
+        ShowSuccess('Berhasil menghapus data');
+        this.setState({ ...data });
+      } catch (ex) {
+        ShowError(HandleError(ex));
+      }
+
+      this.setState({ isLoadingBrand: false });
     }
+  }
+
+  async handlePagingBrand(command) {
+    this.setState({ isLoadingBrand: true });
+
+    try {
+      const { pagingCountBrand, totalCountBrand } = this.state;
+      let { pagingIndexBrand } = this.state;
+
+      pagingIndexBrand = handlePaging(
+        command,
+        totalCountBrand,
+        pagingCountBrand,
+        pagingIndexBrand
+      );
+
+      this.setState({ pagingIndexBrand });
+
+      await this.populateBrand(pagingIndexBrand);
+    } catch (ex) {
+      ShowError(HandleError(ex));
+    }
+
+    this.setState({ isLoadingBrand: false });
   }
 
   // #endregion
@@ -194,7 +384,14 @@ class VendorBrand extends Component {
   render() {
     const {
       // Base
-      isLoading,
+      isLoadingVendor,
+      totalCountVendor,
+      pagingCountVendor,
+      pagingIndexVendor,
+      isLoadingBrand,
+      totalCountBrand,
+      pagingCountBrand,
+      pagingIndexBrand,
       // ==========================================
       // State
       vendorList,
@@ -211,7 +408,7 @@ class VendorBrand extends Component {
         <div className="column is-4 flex flex-as-column flex-g-1">
           <VendorForm
             // Base
-            isLoading={isLoading}
+            isLoading={isLoadingVendor}
             // ==========================================
             // State
             vendorId={vendorId}
@@ -224,7 +421,10 @@ class VendorBrand extends Component {
           />
           <VendorTable
             // Base
-            isLoading={isLoading}
+            isLoading={isLoadingVendor}
+            totalCount={totalCountVendor}
+            pagingCount={pagingCountVendor}
+            pagingIndex={pagingIndexVendor}
             // ==========================================
             // State
             vendorList={vendorList}
@@ -232,12 +432,13 @@ class VendorBrand extends Component {
             // Function
             bindVendor={this.bindVendor}
             handleDelete={this.handleDeleteVendor}
+            handlePaging={this.handlePagingVendor}
           />
         </div>
         <div className="column is-offset-1 flex flex-as-column flex-g-1">
           <BrandForm
             // Base
-            isLoading={isLoading}
+            isLoading={isLoadingBrand}
             // ==========================================
             // State
             vendorList={vendorList}
@@ -253,7 +454,10 @@ class VendorBrand extends Component {
           />
           <BrandTable
             // Base
-            isLoading={isLoading}
+            isLoading={isLoadingBrand}
+            totalCount={totalCountBrand}
+            pagingCount={pagingCountBrand}
+            pagingIndex={pagingIndexBrand}
             // ==========================================
             // State
             brandList={brandList}
@@ -261,6 +465,7 @@ class VendorBrand extends Component {
             // Function
             bindBrand={this.bindBrand}
             handleDelete={this.handleDeleteBrand}
+            handlePaging={this.handlePagingBrand}
           />
         </div>
       </div>

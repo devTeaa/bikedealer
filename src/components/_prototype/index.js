@@ -1,7 +1,5 @@
 function arrayValueWhereInt(propArray, propName, propResult, value) {
-  return propArray[
-    propArray.map(x => x[propName]).indexOf(parseInt(value, 10))
-  ][propResult];
+  return propArray[propArray.map(x => x[propName]).indexOf(value)][propResult];
 }
 
 function getCookie(name) {

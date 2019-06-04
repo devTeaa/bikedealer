@@ -1,18 +1,23 @@
 import React from 'react';
 
 import Loading from '../Loading';
+import TableFootPaging from '../Table/TableFootPaging';
 
 const VendorTable = props => {
   const {
     // Base
     isLoading,
+    totalCount,
+    pagingCount,
+    pagingIndex,
     // ==========================================
     // State
     vendorList,
     // ==========================================
     // Function
     bindVendor,
-    handleDelete
+    handleDelete,
+    handlePaging
   } = props;
 
   if (isLoading) return <Loading />;
@@ -51,6 +56,18 @@ const VendorTable = props => {
           </tr>
         ))}
       </tbody>
+      <tfoot>
+        <tr>
+          <th colSpan="2">
+            <TableFootPaging
+              totalCount={totalCount}
+              pagingCount={pagingCount}
+              pagingIndex={pagingIndex}
+              handlePaging={handlePaging}
+            />
+          </th>
+        </tr>
+      </tfoot>
     </table>
   );
 };

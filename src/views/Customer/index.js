@@ -3,10 +3,12 @@ import React, { Component } from 'react';
 import CustomerTable from '../../components/Customer/CustomerTable';
 import CustomerForm from '../../components/Customer/CustomerForm';
 
+import graphQLClient from '../../config';
 import { ShowSuccess, ShowError, ShowConfirm } from '../../components/Message';
 import { ValidationError, HandleError } from '../../components/Error';
 import * as Regex from '../../components/Regex';
 import LoginContext from '../../context/LoginContext';
+import { handlePaging } from '../../components/Table/TableFootPaging';
 
 class Customer extends Component {
   constructor() {
@@ -15,6 +17,9 @@ class Customer extends Component {
     this.state = {
       // Base
       isLoading: false,
+      pagingIndex: 0,
+      pagingCount: 10,
+      totalCount: 0,
       // ==========================================
       // State
       customerId: 0,
@@ -22,29 +27,7 @@ class Customer extends Component {
       customerIdentityNumber: '',
       customerAddress: '',
       customerPhone: '',
-      customerList: [
-        {
-          customerId: 1,
-          customerName: 'Steve',
-          customerIdentityNumber: '98712312123',
-          customerAddress: 'Jln U44',
-          customerPhone: '08988899888'
-        },
-        {
-          customerId: 2,
-          customerName: 'Bob',
-          customerIdentityNumber: '888888888',
-          customerAddress: 'Jln Pemuda',
-          customerPhone: '085766886600'
-        },
-        {
-          customerId: 3,
-          customerName: 'John',
-          customerIdentityNumber: '98712312123',
-          customerAddress: 'Jln Situ',
-          customerPhone: '02112201203'
-        }
-      ]
+      customerList: []
     };
 
     this.handleChange = this.handleChange.bind(this);
@@ -52,13 +35,58 @@ class Customer extends Component {
     this.bindCustomer = this.bindCustomer.bind(this);
     this.handleClear = this.handleClear.bind(this);
     this.handleDelete = this.handleDelete.bind(this);
+
+    this.handlePaging = this.handlePaging.bind(this);
+  }
+
+  async componentDidMount() {
+    this.setState({ isLoading: true });
+
+    try {
+      await this.populateCustomers();
+    } catch (ex) {
+      ShowError(HandleError(ex));
+    }
+
+    this.setState({ isLoading: false });
+  }
+
+  async populateCustomers(pagingIndex = 0) {
+    try {
+      const query = `
+        query CustomersConnection($first: Int!, $offset: Int!) {
+          customersConnection(first: $first, offset: $offset, isActive: true) {
+            totalCount,
+            customers {
+              customerId: id,
+              customerName: name,
+              customerAddress: address,
+              customerIdentityNumber: identity_number
+            }
+          }
+        }
+      `;
+
+      const { pagingCount } = this.state;
+
+      const {
+        customersConnection: { totalCount, customers: customerList }
+      } = await graphQLClient.request(query, {
+        first: pagingCount,
+        offset: pagingIndex * pagingCount
+      });
+
+      this.setState({ totalCount, customerList });
+    } catch (ex) {
+      ShowError(HandleError(ex));
+    }
   }
 
   handleChange(e) {
     this.setState({ [e.target.name]: e.target.value });
   }
 
-  handleSubmit(e) {
+  async handleSubmit(e) {
     e.preventDefault();
 
     this.setState({ isLoading: true });
@@ -71,6 +99,18 @@ class Customer extends Component {
         customerAddress,
         customerPhone
       } = this.state;
+
+      const query = customerId
+        ? `
+          mutation UpdateCustomer($customerId: ID!, $customerName: String!, $customerAddress: String!, $customerIdentityNumber: Int!) {
+            updateCustomer(id: $customerId, name: $customerName, address: $customerAddress, identityNumber: $customerIdentityNumber) { id }
+          }
+        `
+        : `
+          mutation CreateCustomer($customerName: String!, $customerAddress: String!, $customerIdentityNumber: Int!) {
+            createCustomer(name: $customerName, address: $customerAddress, identityNumber: $customerIdentityNumber) { id }
+          }
+        `;
 
       const errorList = [];
       if (Regex.ValidateString(customerName))
@@ -87,15 +127,14 @@ class Customer extends Component {
 
       if (errorList.length > 0) throw new ValidationError(errorList);
 
-      const customerData = {
-        id: customerId,
-        name: customerName,
-        identityNumber: customerIdentityNumber,
-        address: customerAddress,
-        phone: customerPhone
-      };
+      await graphQLClient.request(query, {
+        customerId: parseInt(customerId, 10),
+        customerName,
+        customerIdentityNumber: parseInt(customerIdentityNumber, 10),
+        customerAddress
+      });
 
-      console.log(customerData);
+      await this.populateCustomers();
 
       ShowSuccess(`Berhasil ${customerId ? 'update' : 'tambah'} customer`);
     } catch (ex) {
@@ -122,14 +161,60 @@ class Customer extends Component {
   async handleDelete(data) {
     const isConfirm = await ShowConfirm('Apakah anda yakin ingin menghapus?');
     if (isConfirm) {
-      ShowSuccess('Berhasil menghapus data');
-      this.setState({ ...data });
+      this.setState({ isLoading: true });
+
+      try {
+        const query = `
+        mutation DeleteCustomer($customerId: ID!) {
+          deleteCustomer(id: $customerId) { id }
+        }
+      `;
+
+        const { customerId } = data;
+
+        await graphQLClient.request(query, {
+          customerId
+        });
+
+        this.populateCustomers();
+
+        ShowSuccess('Berhasil menghapus data');
+        this.setState({ ...data });
+      } catch (ex) {
+        ShowError(HandleError(ex));
+      }
+
+      this.setState({ isLoading: false });
     }
+  }
+
+  async handlePaging(command) {
+    this.setState({ isLoading: true });
+
+    try {
+      const { pagingCount, totalCount } = this.state;
+      let { pagingIndex } = this.state;
+
+      pagingIndex = handlePaging(command, totalCount, pagingCount, pagingIndex);
+
+      this.setState({
+        pagingIndex
+      });
+
+      await this.populateCustomers(pagingIndex);
+    } catch (ex) {
+      ShowError(HandleError(ex));
+    }
+
+    this.setState({ isLoading: false });
   }
 
   render() {
     const {
       isLoading,
+      totalCount,
+      pagingCount,
+      pagingIndex,
       // ==========================================
       customerId,
       customerName,
@@ -164,6 +249,9 @@ class Customer extends Component {
           <CustomerTable
             // Base
             isLoading={isLoading}
+            totalCount={totalCount}
+            pagingIndex={pagingIndex}
+            pagingCount={pagingCount}
             // ==========================================
             // State
             customerList={customerList}
@@ -171,6 +259,7 @@ class Customer extends Component {
             // Function
             bindCustomer={this.bindCustomer}
             handleDelete={this.handleDelete}
+            handlePaging={this.handlePaging}
           />
         </div>
       </div>

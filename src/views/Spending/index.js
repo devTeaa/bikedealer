@@ -2,12 +2,14 @@ import React, { Component } from 'react';
 import moment from 'moment';
 import numeral from 'numeral';
 
+import graphQLClient from '../../config';
 import SpendingForm from '../../components/Spending/SpendingForm';
 import SpendingTable from '../../components/Spending/SpendingTable';
 
 import { ShowSuccess, ShowError, ShowConfirm } from '../../components/Message';
 import { ValidationError, HandleError } from '../../components/Error';
 import * as Regex from '../../components/Regex';
+import { handlePaging } from '../../components/Table/TableFootPaging';
 
 class Spending extends Component {
   constructor() {
@@ -16,24 +18,12 @@ class Spending extends Component {
     this.state = {
       // Base
       isLoading: false,
+      totalCount: 0,
+      pagingCount: 5,
+      pagingIndex: 0,
       // ==========================================
       // State
-      spendingList: [
-        {
-          spendingId: 1,
-          spendingDescription: 'Beli Aqua',
-          spendingValue: 2000,
-          spendingCreatedDate: moment().format('DD/MM/YYYY')
-        },
-        {
-          spendingId: 2,
-          spendingDescription: 'Ban Bocor',
-          spendingValue: 3000,
-          spendingCreatedDate: moment()
-            .add(1, 'day')
-            .format('DD/MM/YYYY')
-        }
-      ],
+      spendingList: [],
       spendingId: '',
       spendingDate: '',
       spendingDescription: '',
@@ -46,15 +36,54 @@ class Spending extends Component {
     this.bindSpending = this.bindSpending.bind(this);
     this.handleClear = this.handleClear.bind(this);
     this.handleDelete = this.handleDelete.bind(this);
+
+    this.handlePaging = this.handlePaging.bind(this);
+  }
+
+  componentDidMount() {
+    this.setState({ isLoading: true });
+
+    try {
+      this.populateSpending();
+    } catch (ex) {
+      ShowError(HandleError(ex));
+    }
+
+    this.setState({ isLoading: false });
+  }
+
+  async populateSpending(pagingIndex = 0) {
+    const query = `
+      query SpendingsConnection($first: Int!, $offset: Int!) {
+        spendingsConnection(first: $first, offset: $offset, isActive: true) {
+          totalCount,
+          spendings {
+            id,
+            date,
+            description,
+            value
+          }
+        }
+      }
+    `;
+
+    const { pagingCount } = this.state;
+
+    const {
+      spendingsConnection: { totalCount, spendings: spendingList }
+    } = await graphQLClient.request(query, {
+      first: pagingCount,
+      offset: pagingIndex * pagingCount
+    });
+
+    this.setState({ totalCount, spendingList });
   }
 
   handleChange(e) {
     this.setState({ [e.target.name]: e.target.value });
   }
 
-  // #region Vendor
-
-  handleSubmit(e) {
+  async handleSubmit(e) {
     e.preventDefault();
 
     this.setState({ isLoading: true });
@@ -67,20 +96,39 @@ class Spending extends Component {
         spendingValue
       } = this.state;
 
+      const query = spendingId
+        ? `
+          mutation UpdateSpending($spendingId: ID!, $spendingDate: String!, $spendingDescription: String!) {
+            updateSpending(id: $spendingId, date: $spendingDate, description: $spendingDescription) { id }
+          }
+        `
+        : `
+          mutation CreateSpending($spendingDate: String!, $spendingDescription: String!) {
+            createSpending(date: $spendingDate, description: $spendingDescription) { id }
+          }
+        `;
+
       const errorList = [];
+
+      if (Regex.ValidateString(spendingDate))
+        errorList.push('Tanggal tidak boleh kosong');
+
       if (Regex.ValidateString(spendingDescription))
         errorList.push('Deskripsi tidak boleh kosong');
 
+      if (Regex.ValidateNumber(spendingValue))
+        errorList.push('Nilai pengeluaran tidak boleh kosong');
+
       if (errorList.length > 0) throw new ValidationError(errorList);
 
-      const spendingData = {
-        id: spendingId,
-        date: moment(spendingDate, 'DD MMM YYYY').format('x'),
-        description: spendingDescription,
-        value: numeral(spendingValue).value()
-      };
+      await graphQLClient.request(query, {
+        spendingId: parseInt(spendingId, 10),
+        spendingDate: moment(spendingDate, 'DD MMM YYYY').format('x'),
+        spendingDescription,
+        spendingValue: numeral(spendingValue).value()
+      });
 
-      console.log(spendingData);
+      await this.populateSpending();
 
       ShowSuccess(`Berhasil ${spendingId ? 'update' : 'tambah'} spending`);
     } catch (ex) {
@@ -110,12 +158,34 @@ class Spending extends Component {
     }
   }
 
-  // #endregion
+  async handlePaging(command) {
+    this.setState({ isLoading: true });
+
+    try {
+      const { pagingCount, totalCount } = this.state;
+      let { pagingIndex } = this.state;
+
+      pagingIndex = handlePaging(command, totalCount, pagingCount, pagingIndex);
+
+      this.setState({
+        pagingIndex
+      });
+
+      await this.populateCustomers(pagingIndex);
+    } catch (ex) {
+      ShowError(HandleError(ex));
+    }
+
+    this.setState({ isLoading: false });
+  }
 
   render() {
     const {
       // Base
       isLoading,
+      totalCount,
+      pagingCount,
+      pagingIndex,
       // ==========================================
       // State
       spendingList,
@@ -130,6 +200,9 @@ class Spending extends Component {
           <SpendingForm
             // Base
             isLoading={isLoading}
+            totalCount={totalCount}
+            pagingCount={pagingCount}
+            pagingIndex={pagingIndex}
             // ==========================================
             // State
             spendingId={spendingId}
@@ -153,6 +226,7 @@ class Spending extends Component {
             // Function
             bindSpending={this.bindSpending}
             handleDelete={this.handleDelete}
+            handlePaging={this.handlePaging}
           />
         </div>
       </div>

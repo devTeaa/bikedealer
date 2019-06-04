@@ -1,17 +1,23 @@
 import React from 'react';
+
 import Loading from '../Loading';
+import TableFootPaging from '../Table/TableFootPaging';
 
 const SpendingTable = props => {
   const {
     // Base
     isLoading,
+    totalCount,
+    pagingCount,
+    pagingIndex,
     // ==========================================
     // State
     spendingList,
     // ==========================================
     // Function
     bindSpending,
-    handleDelete
+    handleDelete,
+    handlePaging
   } = props;
 
   if (isLoading) return <Loading />;
@@ -54,6 +60,18 @@ const SpendingTable = props => {
           </tr>
         ))}
       </tbody>
+      <tfoot>
+        <tr>
+          <th colSpan="4">
+            <TableFootPaging
+              totalCount={totalCount}
+              pagingCount={pagingCount}
+              pagingIndex={pagingIndex}
+              handlePaging={handlePaging}
+            />
+          </th>
+        </tr>
+      </tfoot>
     </table>
   );
 };

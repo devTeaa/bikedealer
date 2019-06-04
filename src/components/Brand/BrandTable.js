@@ -1,18 +1,23 @@
 import React from 'react';
 
 import Loading from '../Loading';
+import TableFootPaging from '../Table/TableFootPaging';
 
 const BrandTable = props => {
   const {
     // Base
     isLoading,
+    totalCount,
+    pagingCount,
+    pagingIndex,
     // ==========================================
     // State
     brandList,
     // ==========================================
     // Function
     bindBrand,
-    handleDelete
+    handleDelete,
+    handlePaging
   } = props;
 
   if (isLoading) return <Loading />;
@@ -21,7 +26,8 @@ const BrandTable = props => {
     <table className="table is-fullwidth">
       <thead>
         <tr>
-          <th>Nama Vendor</th>
+          <th>Nama Brand</th>
+          <th>Vendor</th>
           <th>Action</th>
         </tr>
       </thead>
@@ -29,6 +35,7 @@ const BrandTable = props => {
         {brandList.map(item => (
           <tr key={item.brandId}>
             <td>{item.brandName}</td>
+            <td>{item.brandVendorName}</td>
             <td>
               <div className="flex flex-g-1">
                 <button
@@ -51,6 +58,18 @@ const BrandTable = props => {
           </tr>
         ))}
       </tbody>
+      <tfoot>
+        <tr>
+          <th colSpan="3">
+            <TableFootPaging
+              totalCount={totalCount}
+              pagingCount={pagingCount}
+              pagingIndex={pagingIndex}
+              handlePaging={handlePaging}
+            />
+          </th>
+        </tr>
+      </tfoot>
     </table>
   );
 };

@@ -1,9 +1,24 @@
 import React from 'react';
 
 import Loading from '../Loading';
+import TableFootPaging from '../Table/TableFootPaging';
 
 const CustomerTable = props => {
-  const { isLoading, customerList, bindCustomer, handleDelete } = props;
+  const {
+    // Base
+    isLoading,
+    totalCount,
+    pagingCount,
+    pagingIndex,
+    // ==========================================
+    // State
+    customerList,
+    // ==========================================
+    // Functions
+    bindCustomer,
+    handleDelete,
+    handlePaging
+  } = props;
 
   if (isLoading) {
     return <Loading />;
@@ -24,8 +39,8 @@ const CustomerTable = props => {
         {customerList.map(item => {
           return (
             <tr key={item.customerId}>
-              <td>{item.customerName}</td>
               <td>{item.customerIdentityNumber}</td>
+              <td>{item.customerName}</td>
               <td>{item.customerAddress}</td>
               <td>{item.customerPhone}</td>
               <td>
@@ -51,6 +66,18 @@ const CustomerTable = props => {
           );
         })}
       </tbody>
+      <tfoot>
+        <tr>
+          <th colSpan="5">
+            <TableFootPaging
+              totalCount={totalCount}
+              pagingCount={pagingCount}
+              pagingIndex={pagingIndex}
+              handlePaging={handlePaging}
+            />
+          </th>
+        </tr>
+      </tfoot>
     </table>
   );
 };

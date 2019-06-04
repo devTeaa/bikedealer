@@ -44,8 +44,6 @@ class Login extends Component {
       document.cookie = `user-level=1;max-age=${cookieDuration}`;
       document.cookie = `jwt-token=1;max-age=${cookieDuration}`;
 
-      console.log(document.cookie);
-
       window.location.reload();
     } catch (ex) {
       console.log(ex);
