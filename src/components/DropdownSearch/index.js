@@ -128,7 +128,7 @@ class DropdownSearch extends Component {
     return (
       <div
         data-componentid={`DropdownSearch-${stateName}`}
-        className="dropdown is-active"
+        className="dropdown is-active select"
       >
         <div
           data-componentid={`DropdownSearch-${stateName}`}
@@ -142,16 +142,6 @@ class DropdownSearch extends Component {
           >
             <span data-componentid={`DropdownSearch-${stateName}`}>
               {stateValue || 'Silakan pilih'}
-            </span>
-            <span
-              data-componentid={`DropdownSearch-${stateName}`}
-              className="icon is-small"
-            >
-              <i
-                data-componentid={`DropdownSearch-${stateName}`}
-                className="fas fa-angle-down"
-                aria-hidden="true"
-              />
             </span>
           </span>
         </div>

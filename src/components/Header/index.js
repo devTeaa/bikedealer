@@ -1,9 +1,19 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 
-import routes from '../../routes';
+const Header = props => {
+  const { routesProps } = props;
 
-const Header = () => {
+  const routes = routesProps.filter(x => x.showOnHeader);
+
+  const handleLogout = () => {
+    document.cookie = `login-state=0;expires=Thu, 01 Jan 1970 00:00:01 GMT;`;
+    document.cookie = `user-level=0;expires=Thu, 01 Jan 1970 00:00:01 GMT;`;
+    document.cookie = `jwt-token=0;expires=Thu, 01 Jan 1970 00:00:01 GMT;`;
+
+    window.location.reload();
+  };
+
   return (
     <nav
       className="navbar is-dark"
@@ -49,7 +59,11 @@ const Header = () => {
         <div className="navbar-end">
           <div className="navbar-item">
             <div className="buttons">
-              <button type="button" className="button is-danger">
+              <button
+                type="button"
+                className="button is-danger"
+                onClick={handleLogout}
+              >
                 Log out
               </button>
             </div>

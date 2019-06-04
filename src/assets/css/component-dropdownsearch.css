@@ -1,3 +1,7 @@
+.dropdown-trigger > span.button > span {
+  padding-right: 1.75em;
+}
+
 .dropdown-search {
   box-shadow: none !important;
   border-color: transparent !important;

@@ -6,6 +6,7 @@ import CustomerForm from '../../components/Customer/CustomerForm';
 import { ShowSuccess, ShowError, ShowConfirm } from '../../components/Message';
 import { ValidationError, HandleError } from '../../components/Error';
 import * as Regex from '../../components/Regex';
+import LoginContext from '../../context/LoginContext';
 
 class Customer extends Component {
   constructor() {
@@ -176,5 +177,7 @@ class Customer extends Component {
     );
   }
 }
+
+Customer.contextType = LoginContext;
 
 export default Customer;
