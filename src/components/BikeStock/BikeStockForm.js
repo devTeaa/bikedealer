@@ -35,7 +35,7 @@ const BikeStockForm = props => {
   }));
 
   const dropdownBrandList = brandList
-    .filter(x => x.vendorId === parseInt(bikeStockVendorId, 10))
+    .filter(x => x.brandVendorId === bikeStockVendorId)
     .map(item => ({
       name: item.brandName,
       value: item.brandId

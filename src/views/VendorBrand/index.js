@@ -95,32 +95,39 @@ class VendorBrand extends Component {
   // #region Vendor
 
   async populateVendor(pagingIndex = 0) {
-    try {
-      const query = `
-        query VendorsConnection($first: Int!, $offset: Int!) {
-          vendorsConnection(first: $first, offset: $offset, isActive: true) {
-            totalCount,
-            vendors {
-              vendorId: id,
-              vendorName: name,
+    return new Promise(async (resolve, reject) => {
+      try {
+        const query = `
+          query VendorsConnection($first: Int!, $offset: Int!) {
+            vendorsConnection(first: $first, offset: $offset, isActive: true) {
+              totalCount,
+              vendors {
+                vendorId: id,
+                vendorName: name,
+              }
             }
           }
-        }
-      `;
+        `;
 
-      const { pagingCountVendor } = this.state;
+        const { pagingCountVendor } = this.state;
 
-      const {
-        vendorsConnection: { totalCount: totalCountVendor, vendors: vendorList }
-      } = await graphQLClient.request(query, {
-        first: pagingCountVendor,
-        offset: pagingIndex * pagingCountVendor
-      });
+        const {
+          vendorsConnection: {
+            totalCount: totalCountVendor,
+            vendors: vendorList
+          }
+        } = await graphQLClient.request(query, {
+          first: pagingCountVendor,
+          offset: pagingIndex * pagingCountVendor
+        });
 
-      this.setState({ totalCountVendor, vendorList });
-    } catch (ex) {
-      ShowError(HandleError(ex));
-    }
+        this.setState({ totalCountVendor, vendorList });
+
+        resolve('Completed');
+      } catch (ex) {
+        reject(ex);
+      }
+    });
   }
 
   async handleSubmitVendor(e) {
@@ -232,43 +239,47 @@ class VendorBrand extends Component {
   // #region Brand
 
   async populateBrand(pagingIndex = 0) {
-    try {
-      const query = `
-        query BrandsConnection($first: Int!, $offset: Int!) {
-          brandsConnection(first: $first, offset: $offset, isActive: true) {
-            totalCount,
-            brands {
-              id
-              vendor {
-                id,
+    return new Promise(async (resolve, reject) => {
+      try {
+        const query = `
+          query BrandsConnection($first: Int!, $offset: Int!) {
+            brandsConnection(first: $first, offset: $offset, isActive: true) {
+              totalCount,
+              brands {
+                id
+                vendor {
+                  id,
+                  name
+                },
                 name
-              },
-              name
+              }
             }
           }
-        }
-      `;
+        `;
 
-      const { pagingCountBrand } = this.state;
+        const { pagingCountBrand } = this.state;
 
-      const {
-        brandsConnection: { totalCount: totalCountBrand, brands }
-      } = await graphQLClient.request(query, {
-        first: pagingCountBrand,
-        offset: pagingIndex * pagingCountBrand
-      });
+        const {
+          brandsConnection: { totalCount: totalCountBrand, brands }
+        } = await graphQLClient.request(query, {
+          first: pagingCountBrand,
+          offset: pagingIndex * pagingCountBrand
+        });
 
-      const brandList = brands.map(item => ({
-        brandId: item.id,
-        brandVendorId: item.vendor.id,
-        brandVendorName: item.vendor.name,
-        brandName: item.name
-      }));
+        const brandList = brands.map(item => ({
+          brandId: item.id,
+          brandVendorId: item.vendor.id,
+          brandVendorName: item.vendor.name,
+          brandName: item.name
+        }));
 
-      this.setState({ totalCountBrand, brandList });
-    } catch (ex) {
-      ShowError(HandleError(ex));
-    }
+        this.setState({ totalCountBrand, brandList });
+
+        resolve('Completed');
+      } catch (ex) {
+        reject(ex);
+      }
+    });
   }
 
   async handleSubmitBrand(e) {

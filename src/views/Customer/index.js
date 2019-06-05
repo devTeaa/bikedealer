@@ -52,8 +52,9 @@ class Customer extends Component {
   }
 
   async populateCustomers(pagingIndex = 0) {
-    try {
-      const query = `
+    return new Promise(async (resolve, reject) => {
+      try {
+        const query = `
         query CustomersConnection($first: Int!, $offset: Int!) {
           customersConnection(first: $first, offset: $offset, isActive: true) {
             totalCount,
@@ -67,19 +68,22 @@ class Customer extends Component {
         }
       `;
 
-      const { pagingCount } = this.state;
+        const { pagingCount } = this.state;
 
-      const {
-        customersConnection: { totalCount, customers: customerList }
-      } = await graphQLClient.request(query, {
-        first: pagingCount,
-        offset: pagingIndex * pagingCount
-      });
+        const {
+          customersConnection: { totalCount, customers: customerList }
+        } = await graphQLClient.request(query, {
+          first: pagingCount,
+          offset: pagingIndex * pagingCount
+        });
 
-      this.setState({ totalCount, customerList });
-    } catch (ex) {
-      ShowError(HandleError(ex));
-    }
+        this.setState({ totalCount, customerList });
+
+        resolve('Completed');
+      } catch (ex) {
+        reject(ex);
+      }
+    });
   }
 
   handleChange(e) {

@@ -2,18 +2,23 @@ import React from 'react';
 import numeral from 'numeral';
 
 import Loading from '../Loading';
+import TableFootPaging from '../Table/TableFootPaging';
 
 const BikeStockTable = props => {
   const {
     // Base
     isLoading,
+    totalCount,
+    pagingCount,
+    pagingIndex,
     // ==========================================
     // State
     bikeStockList,
     // ==========================================
     // Function
     bindBikeStock,
-    handleDelete
+    handleDelete,
+    handlePaging
   } = props;
 
   if (isLoading) return <Loading />;
@@ -72,6 +77,18 @@ const BikeStockTable = props => {
           </tr>
         )}
       </tbody>
+      <tfoot>
+        <tr>
+          <th colSpan="5">
+            <TableFootPaging
+              totalCount={totalCount}
+              pagingCount={pagingCount}
+              pagingIndex={pagingIndex}
+              handlePaging={handlePaging}
+            />
+          </th>
+        </tr>
+      </tfoot>
     </table>
   );
 };

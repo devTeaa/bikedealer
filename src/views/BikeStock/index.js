@@ -3,10 +3,11 @@ import React, { Component } from 'react';
 import BikeStockForm from '../../components/BikeStock/BikeStockForm';
 import BikeStockTable from '../../components/BikeStock/BikeStockTable';
 
+import graphQLClient from '../../config';
 import { ShowSuccess, ShowError, ShowConfirm } from '../../components/Message';
 import { ValidationError, HandleError } from '../../components/Error';
 import * as Regex from '../../components/Regex';
-
+import { handlePaging } from '../../components/Table/TableFootPaging';
 import { arrayValueWhereInt } from '../../components/_prototype';
 
 class BikeStock extends Component {
@@ -16,79 +17,15 @@ class BikeStock extends Component {
     this.state = {
       // Base
       isLoading: false,
+      totalCount: 0,
+      pagingCount: 5,
+      pagingIndex: 0,
       // ==========================================
       // State
-      vendorList: [
-        {
-          vendorId: 1,
-          vendorName: 'Yamaha'
-        },
-        {
-          vendorId: 2,
-          vendorName: 'Honda'
-        }
-      ],
-      brandList: [
-        {
-          brandId: 1,
-          vendorId: 1,
-          brandName: 'Jupiter MX'
-        },
-        {
-          brandId: 2,
-          vendorId: 2,
-          brandName: 'Supra X'
-        }
-      ],
-      sourceList: [
-        {
-          sourceId: 1,
-          sourceName: 'Second'
-        },
-        {
-          sourceId: 2,
-          sourceName: 'Baru'
-        },
-        {
-          sourceId: 3,
-          sourceName: 'BPKB'
-        }
-      ],
-      bikeStockList: [
-        {
-          bikeStockId: 1,
-          bikeStockSourceId: 1,
-          bikeStockVendorId: 1,
-          bikeStockVendor: 'Yamaha',
-          bikeStockBrandId: 1,
-          bikeStockBrand: 'Jupiter MX',
-          bikeStockPlateNumber: 'BP 2012 WA',
-          bikeStockBuy: 1200000,
-          bikeStockSell: 1300000
-        },
-        {
-          bikeStockId: 2,
-          bikeStockSourceId: 2,
-          bikeStockVendorId: 2,
-          bikeStockVendor: 'Yamaha',
-          bikeStockBrandId: 2,
-          bikeStockBrand: 'Jupiter MX',
-          bikeStockPlateNumber: 'BP 2012 WA',
-          bikeStockBuy: 1200000,
-          bikeStockSell: 1300000
-        },
-        {
-          bikeStockId: 3,
-          bikeStockSourceId: 3,
-          bikeStockVendorId: 2,
-          bikeStockVendor: 'Yamaha',
-          bikeStockBrandId: 2,
-          bikeStockBrand: 'Jupiter MX',
-          bikeStockPlateNumber: 'BP 2012 WA',
-          bikeStockBuy: 1200000,
-          bikeStockSell: 1300000
-        }
-      ],
+      vendorList: [],
+      brandList: [],
+      sourceList: [],
+      bikeStockList: [],
       bikeStockId: '',
       bikeStockSourceId: '',
       bikeStockVendorId: '',
@@ -107,6 +44,105 @@ class BikeStock extends Component {
     this.bindBikeStock = this.bindBikeStock.bind(this);
     this.handleClear = this.handleClear.bind(this);
     this.handleDelete = this.handleDelete.bind(this);
+  }
+
+  async componentDidMount() {
+    this.setState({ isLoading: true });
+
+    try {
+      await this.populateBikeStock();
+    } catch (ex) {
+      ShowError(HandleError(ex));
+    }
+
+    this.setState({ isLoading: false });
+  }
+
+  async populateBikeStock(pagingIndex = 0) {
+    return new Promise(async (resolve, reject) => {
+      try {
+        const queryVendor = `
+          query VendorsBrandsConnection($first: Int!, $offset: Int!) {
+            vendorsConnection(first: $first, offset: $offset, isActive: true) {
+              vendors {
+                id,
+                name
+              }
+            },
+            brandsConnection(first: $first, offset: $offset, isActive: true) {
+              brands {
+                id,
+                vendor {
+                  id
+                },
+                name
+              }
+            }
+          }
+        `;
+
+        const {
+          vendorsConnection: { vendors },
+          brandsConnection: { brands }
+        } = await graphQLClient.request(queryVendor, {
+          first: 100,
+          offset: 0
+        });
+
+        const vendorList = vendors.map(item => ({
+          vendorId: item.id,
+          vendorName: item.name
+        }));
+
+        const brandList = brands.map(item => ({
+          brandId: item.id,
+          brandName: item.name,
+          brandVendorId: item.vendor.id
+        }));
+
+        this.setState({ vendorList, brandList });
+
+        const query = `
+          query StocksConnection($first: Int!, $offset: Int!) {
+            stocksConnection(first: $first, offset: $offset, isActive: true) {
+              totalCount,
+              stocks {
+                id,
+                plate_number,
+                buy,
+                sell,
+                brand {
+                  id
+                }
+              }
+            }
+          }
+        `;
+
+        const { pagingCount } = this.state;
+
+        const {
+          stocksConnection: { totalCount, stocks }
+        } = await graphQLClient.request(query, {
+          first: pagingCount,
+          offset: pagingIndex * pagingCount
+        });
+
+        const bikeStockList = stocks.map(item => ({
+          bikeStockId: item.id,
+          bikeStockPlateNumber: item.plate_number,
+          bikeStockBuy: item.buy,
+          bikeStockSell: item.sell,
+          bikeStockBrandId: item.brand.id
+        }));
+
+        this.setState({ totalCount, bikeStockList });
+
+        resolve('Completed');
+      } catch (ex) {
+        reject(ex);
+      }
+    });
   }
 
   handleChange(e) {
@@ -226,10 +262,34 @@ class BikeStock extends Component {
     }
   }
 
+  async handlePaging(command) {
+    this.setState({ isLoading: true });
+
+    try {
+      const { pagingCount, totalCount } = this.state;
+      let { pagingIndex } = this.state;
+
+      pagingIndex = handlePaging(command, totalCount, pagingCount, pagingIndex);
+
+      this.setState({
+        pagingIndex
+      });
+
+      await this.populateCustomers(pagingIndex);
+    } catch (ex) {
+      ShowError(HandleError(ex));
+    }
+
+    this.setState({ isLoading: false });
+  }
+
   render() {
     const {
       // Base
       isLoading,
+      totalCount,
+      pagingCount,
+      pagingIndex,
       // ==========================================
       // State
       vendorList,
@@ -279,6 +339,9 @@ class BikeStock extends Component {
           <BikeStockTable
             // Base
             isLoading={isLoading}
+            totalCount={totalCount}
+            pagingCount={pagingCount}
+            pagingIndex={pagingIndex}
             // ==========================================
             // State
             bikeStockList={bikeStockList}
@@ -286,6 +349,7 @@ class BikeStock extends Component {
             // Function
             bindBikeStock={this.bindBikeStock}
             handleDelete={this.handleDelete}
+            handlePaging={this.handlePaging}
           />
         </div>
       </div>
