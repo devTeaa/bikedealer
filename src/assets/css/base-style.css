@@ -5,3 +5,7 @@
 .hidden {
   visibility: hidden;
 }
+
+.text-with-icon > i {
+  margin-right: 1rem;
+}

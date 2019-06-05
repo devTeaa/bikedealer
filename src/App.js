@@ -2,7 +2,7 @@ import React from 'react';
 import { BrowserRouter, Route, Switch } from 'react-router-dom';
 
 import 'bulma/css/bulma.min.css';
-import '@fortawesome/fontawesome-free/css/all.css';
+import './assets/fontawesome-pro/css/all.min.css';
 
 import Header from './components/Header';
 import Message from './components/Message';

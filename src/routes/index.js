@@ -3,6 +3,7 @@ import Customer from '../views/Customer';
 import Home from '../views/Home';
 import Spending from '../views/Spending';
 import VendorBrand from '../views/VendorBrand';
+import Outstanding from '../views/Outstanding';
 
 const routes = [
   {
@@ -10,35 +11,48 @@ const routes = [
     name: 'Home',
     component: Home,
     showOnHeader: true,
-    menuLabel: false
+    menuLabel: false,
+    menuIcon: 'fal fa-home'
   },
   {
     url: '/customer',
     name: 'Customer',
     component: Customer,
     showOnHeader: true,
-    menuLabel: 'Master'
+    menuLabel: 'Master',
+    menuIcon: 'fal fa-user'
   },
   {
     url: '/vendorbrand',
     name: 'Vendor & Brand',
     component: VendorBrand,
     showOnHeader: true,
-    menuLabel: 'Master'
+    menuLabel: 'Master',
+    menuIcon: 'fal fa-store-alt'
   },
   {
     url: '/spending',
     name: 'Spending',
     component: Spending,
     showOnHeader: true,
-    menuLabel: 'Transaction'
+    menuLabel: 'Transaction',
+    menuIcon: 'fal fa-credit-card-front'
   },
   {
     url: '/bikestock',
     name: 'Bike Stock',
     component: BikeStock,
     showOnHeader: true,
-    menuLabel: 'Master'
+    menuLabel: 'Master',
+    menuIcon: 'fal fa-motorcycle'
+  },
+  {
+    url: '/outstanding',
+    name: 'Oustanding',
+    component: Outstanding,
+    showOnHeader: true,
+    menuLabel: 'Transaction',
+    menuIcon: 'fal fa-handshake'
   }
 ];
 

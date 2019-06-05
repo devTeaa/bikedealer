@@ -46,7 +46,7 @@ const SpendingTable = props => {
                     className="button is-info"
                     onClick={() => bindSpending(item)}
                   >
-                    <i className="fas fa-pencil-alt" />
+                    <i className="fal fa-pencil-alt" />
                   </button>
 
                   <button
@@ -54,7 +54,7 @@ const SpendingTable = props => {
                     className="button is-danger"
                     onClick={() => handleDelete(item)}
                   >
-                    <i className="fas fa-times" />
+                    <i className="fal fa-times" />
                   </button>
                 </div>
               </td>

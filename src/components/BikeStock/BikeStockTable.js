@@ -57,7 +57,7 @@ const BikeStockTable = props => {
                     className="button is-info"
                     onClick={() => bindBikeStock(item)}
                   >
-                    <i className="fas fa-pencil-alt" />
+                    <i className="fal fa-pencil-alt" />
                   </button>
 
                   <button
@@ -65,7 +65,7 @@ const BikeStockTable = props => {
                     className="button is-danger"
                     onClick={() => handleDelete(item)}
                   >
-                    <i className="fas fa-times" />
+                    <i className="fal fa-times" />
                   </button>
                 </div>
               </td>

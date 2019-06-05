@@ -16,7 +16,10 @@ const SideBar = props => {
               .filter(x => x.menuLabel === menu)
               .map(item => (
                 <li key={item.url}>
-                  <Link to={item.url}>{item.name}</Link>
+                  <Link to={item.url} className="text-with-icon">
+                    <i className={item.menuIcon} />
+                    {item.name}
+                  </Link>
                 </li>
               ))}
           </ul>

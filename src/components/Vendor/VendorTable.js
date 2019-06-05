@@ -42,7 +42,7 @@ const VendorTable = props => {
                     className="button is-info"
                     onClick={() => bindVendor(item)}
                   >
-                    <i className="fas fa-pencil-alt" />
+                    <i className="fal fa-pencil-alt" />
                   </button>
 
                   <button
@@ -50,7 +50,7 @@ const VendorTable = props => {
                     className="button is-danger"
                     onClick={() => handleDelete(item)}
                   >
-                    <i className="fas fa-times" />
+                    <i className="fal fa-times" />
                   </button>
                 </div>
               </td>

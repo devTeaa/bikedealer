@@ -50,7 +50,7 @@ const CustomerTable = props => {
                     className="button is-info"
                     onClick={() => bindCustomer(item)}
                   >
-                    <i className="fas fa-pencil-alt" />
+                    <i className="fal fa-pencil-alt" />
                   </button>
 
                   <button
@@ -58,7 +58,7 @@ const CustomerTable = props => {
                     className="button is-danger"
                     onClick={() => handleDelete(item)}
                   >
-                    <i className="fas fa-times" />
+                    <i className="fal fa-times" />
                   </button>
                 </div>
               </td>
