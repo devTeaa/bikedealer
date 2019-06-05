@@ -1,0 +1,13 @@
+.base-container {
+  display: flex;
+  margin-left: 1.5rem;
+  margin-right: 1.5rem;
+}
+
+.base-container > *:first-child {
+  flex-basis: 200px;
+}
+
+.base-container > *:not(:first-child) {
+  margin-left: 1.5rem;
+}

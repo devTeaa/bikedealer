@@ -32,31 +32,37 @@ const BrandTable = props => {
         </tr>
       </thead>
       <tbody>
-        {brandList.map(item => (
-          <tr key={item.brandId}>
-            <td>{item.brandName}</td>
-            <td>{item.brandVendorName}</td>
-            <td>
-              <div className="flex flex-g-1">
-                <button
-                  type="button"
-                  className="button is-info"
-                  onClick={() => bindBrand(item)}
-                >
-                  <i className="fas fa-pencil-alt" />
-                </button>
+        {brandList.length > 0 ? (
+          brandList.map(item => (
+            <tr key={item.brandId}>
+              <td>{item.brandName}</td>
+              <td>{item.brandVendorName}</td>
+              <td>
+                <div className="flex flex-g-1">
+                  <button
+                    type="button"
+                    className="button is-info"
+                    onClick={() => bindBrand(item)}
+                  >
+                    <i className="fas fa-pencil-alt" />
+                  </button>
 
-                <button
-                  type="button"
-                  className="button is-danger"
-                  onClick={() => handleDelete(item)}
-                >
-                  <i className="fas fa-times" />
-                </button>
-              </div>
-            </td>
+                  <button
+                    type="button"
+                    className="button is-danger"
+                    onClick={() => handleDelete(item)}
+                  >
+                    <i className="fas fa-times" />
+                  </button>
+                </div>
+              </td>
+            </tr>
+          ))
+        ) : (
+          <tr>
+            <td colSpan="3">No Data</td>
           </tr>
-        ))}
+        )}
       </tbody>
       <tfoot>
         <tr>

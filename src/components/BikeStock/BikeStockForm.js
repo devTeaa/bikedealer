@@ -79,7 +79,7 @@ const BikeStockForm = props => {
       </HorizontalInput>
 
       <HorizontalInput
-        labelText="Nilai Jual"
+        labelText="Nomor Plat"
         htmlForText="bikeStockPlateNumber"
       >
         <input
@@ -93,7 +93,7 @@ const BikeStockForm = props => {
         />
       </HorizontalInput>
 
-      <HorizontalInput labelText="Nilai Jual" htmlForText="bikeStockBuy">
+      <HorizontalInput labelText="Nilai Beli" htmlForText="bikeStockBuy">
         <input
           name="bikeStockBuy"
           className="input"

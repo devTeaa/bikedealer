@@ -36,8 +36,8 @@ const CustomerTable = props => {
         </tr>
       </thead>
       <tbody>
-        {customerList.map(item => {
-          return (
+        {customerList.length > 0 ? (
+          customerList.map(item => (
             <tr key={item.customerId}>
               <td>{item.customerIdentityNumber}</td>
               <td>{item.customerName}</td>
@@ -63,8 +63,12 @@ const CustomerTable = props => {
                 </div>
               </td>
             </tr>
-          );
-        })}
+          ))
+        ) : (
+          <tr>
+            <td colSpan="5">No Data</td>
+          </tr>
+        )}
       </tbody>
       <tfoot>
         <tr>

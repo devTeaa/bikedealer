@@ -33,32 +33,38 @@ const SpendingTable = props => {
         </tr>
       </thead>
       <tbody>
-        {spendingList.map(item => (
-          <tr key={item.spendingId}>
-            <td>{item.spendingCreatedDate}</td>
-            <td>{item.spendingDescription}</td>
-            <td>{item.spendingValue}</td>
-            <td>
-              <div className="flex flex-g-1">
-                <button
-                  type="button"
-                  className="button is-info"
-                  onClick={() => bindSpending(item)}
-                >
-                  <i className="fas fa-pencil-alt" />
-                </button>
+        {spendingList.length > 0 ? (
+          spendingList.map(item => (
+            <tr key={item.spendingId}>
+              <td>{item.spendingCreatedDate}</td>
+              <td>{item.spendingDescription}</td>
+              <td>{item.spendingValue}</td>
+              <td>
+                <div className="flex flex-g-1">
+                  <button
+                    type="button"
+                    className="button is-info"
+                    onClick={() => bindSpending(item)}
+                  >
+                    <i className="fas fa-pencil-alt" />
+                  </button>
 
-                <button
-                  type="button"
-                  className="button is-danger"
-                  onClick={() => handleDelete(item)}
-                >
-                  <i className="fas fa-times" />
-                </button>
-              </div>
-            </td>
+                  <button
+                    type="button"
+                    className="button is-danger"
+                    onClick={() => handleDelete(item)}
+                  >
+                    <i className="fas fa-times" />
+                  </button>
+                </div>
+              </td>
+            </tr>
+          ))
+        ) : (
+          <tr>
+            <td colSpan="4">No Data</td>
           </tr>
-        ))}
+        )}
       </tbody>
       <tfoot>
         <tr>

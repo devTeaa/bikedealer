@@ -219,6 +219,9 @@ class Spending extends Component {
           <SpendingTable
             // Base
             isLoading={isLoading}
+            totalCount={totalCount}
+            pagingCount={pagingCount}
+            pagingIndex={pagingIndex}
             // ==========================================
             // State
             spendingList={spendingList}

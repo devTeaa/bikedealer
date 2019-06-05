@@ -31,30 +31,36 @@ const VendorTable = props => {
         </tr>
       </thead>
       <tbody>
-        {vendorList.map(item => (
-          <tr key={item.vendorId}>
-            <td>{item.vendorName}</td>
-            <td>
-              <div className="flex flex-g-1">
-                <button
-                  type="button"
-                  className="button is-info"
-                  onClick={() => bindVendor(item)}
-                >
-                  <i className="fas fa-pencil-alt" />
-                </button>
+        {vendorList.length > 0 ? (
+          vendorList.map(item => (
+            <tr key={item.vendorId}>
+              <td>{item.vendorName}</td>
+              <td>
+                <div className="flex flex-g-1">
+                  <button
+                    type="button"
+                    className="button is-info"
+                    onClick={() => bindVendor(item)}
+                  >
+                    <i className="fas fa-pencil-alt" />
+                  </button>
 
-                <button
-                  type="button"
-                  className="button is-danger"
-                  onClick={() => handleDelete(item)}
-                >
-                  <i className="fas fa-times" />
-                </button>
-              </div>
-            </td>
+                  <button
+                    type="button"
+                    className="button is-danger"
+                    onClick={() => handleDelete(item)}
+                  >
+                    <i className="fas fa-times" />
+                  </button>
+                </div>
+              </td>
+            </tr>
+          ))
+        ) : (
+          <tr>
+            <td colSpan="2">No Data</td>
           </tr>
-        ))}
+        )}
       </tbody>
       <tfoot>
         <tr>
