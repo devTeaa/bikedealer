@@ -25,7 +25,7 @@ const CustomerTable = props => {
   }
 
   return (
-    <table className="table is-fullwidth">
+    <table className="table table-with-action is-fullwidth">
       <thead>
         <tr>
           <th>No KTP</th>

@@ -23,7 +23,7 @@ const SpendingTable = props => {
   if (isLoading) return <Loading />;
 
   return (
-    <table className="table is-fullwidth">
+    <table className="table table-with-action is-fullwidth">
       <thead>
         <tr>
           <th>Tanggal</th>

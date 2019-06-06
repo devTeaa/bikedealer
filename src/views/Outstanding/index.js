@@ -8,6 +8,7 @@ import graphQLClient from '../../config';
 import OutstandingSteps from '../../components/Outstanding/OutstandingSteps';
 import OutstandingCustomerTable from '../../components/Outstanding/OutstandingCustomerTable';
 import OutstandingCustomerDetail from '../../components/Outstanding/OutstandingCustomerDetail';
+import OutstandingBikeStockTable from '../../components/Outstanding/OutstandingBikeStockTable';
 
 class Outstanding extends Component {
   constructor() {
@@ -21,7 +22,11 @@ class Outstanding extends Component {
       // =====================
       // State Customer
       customerSearch: '',
-      customerList: []
+      customerList: [],
+      // =====================
+      // StateBikeStock
+      bikeStockSearch: '',
+      bikeStockList: []
       // =====================
       // State
       // outstandingId: 0,
@@ -37,6 +42,8 @@ class Outstanding extends Component {
     };
 
     this.handleChange = this.handleChange.bind(this);
+    this.handlePrevStep = this.handlePrevStep.bind(this);
+    this.handleNextStep = this.handleNextStep.bind(this);
 
     // Customer
     this.handleSelectCustomer = this.handleSelectCustomer.bind(this);
@@ -46,7 +53,7 @@ class Outstanding extends Component {
     this.setState({ isLoading: true });
 
     try {
-      await this.populateOutstanding();
+      await this.populateCustomer();
     } catch (ex) {
       // ShowError(HandleError(ex));
     }
@@ -54,7 +61,7 @@ class Outstanding extends Component {
     this.setState({ isLoading: false });
   }
 
-  async populateOutstanding() {
+  async populateCustomer() {
     return new Promise(async (resolve, reject) => {
       try {
         const customerQuery = `
@@ -77,16 +84,44 @@ class Outstanding extends Component {
           offset: 0
         });
 
-        //   const { pagingCount } = this.state;
-
-        //   const {
-        //     customersConnection: { totalCount, customers: customerList }
-        //   } = await graphQLClient.request(query, {
-        //     first: pagingCount,
-        //     offset: pagingIndex * pagingCount
-        //   });
-
         this.setState({ customerList });
+
+        resolve('Completed');
+      } catch (ex) {
+        reject(ex);
+      }
+    });
+  }
+
+  async populateBikeStock() {
+    return new Promise(async (resolve, reject) => {
+      try {
+        // const bikeStockQuery = `
+        //  query StocksConnection($first: Int!, $offset: Int!) {
+        //     stocksConnection(first: $first, offset: $offset, isActive: true) {
+        //       stocks {
+        //         id,
+        //         brand {
+        //           name,
+        //           vendor {
+        //             name
+        //           }
+        //         }
+        //       }
+        //     }
+        //   }
+        // `;
+
+        // const {
+        //   stocksConnection: { stocks }
+        // } = await graphQLClient.request(bikeStockQuery, {
+        //   first: 10,
+        //   offset: 0
+        // });
+
+        // console.log(stocks);
+
+        this.setStatet({ bikeStockList: [] });
 
         resolve('Completed');
       } catch (ex) {
@@ -185,58 +220,51 @@ class Outstanding extends Component {
       // State Customer
       customerSearch,
       customerList,
+      // State BikeStock
+      bikeStockSearch,
+      bikeStockList,
       // ====================
       outstandingCustomerId
     } = this.state;
 
     return (
       <React.Fragment>
-        <div className="flex">
-          <button
-            type="button"
-            className={outStandingStep > 0 ? 'button' : 'none'}
-            onClick={() => this.handlePrevStep()}
-          >
-            Kembali
-          </button>
-
-          <button
-            type="button"
-            className={
-              outStandingStep < 2 ? 'button is-success m-l-auto' : 'none'
-            }
-            onClick={() => this.handleNextStep()}
-          >
-            Konfirmasi
-          </button>
-        </div>
-        <OutstandingSteps stepActive={outStandingStep} />
+        <OutstandingSteps
+          stepActive={outStandingStep}
+          handlePrevStep={this.handlePrevStep}
+          handleNextStep={this.handleNextStep}
+        />
         {outStandingStep === 0 ? (
           <div className="flex flex-as-column flex-g-2">
             <OutstandingCustomerDetail
               customerList={customerList}
               outstandingCustomerId={outstandingCustomerId}
             />
-            <input
-              className="input"
-              name="customerSearch"
-              type="text"
-              value={customerSearch}
-              placeholder="Cari berdasarkan nama/ktp/alamat/no telpon"
-              onChange={this.handleChange}
-            />
             <OutstandingCustomerTable
               // Base
               isLoading={isLoading}
-              outStandingStep={outStandingStep}
               // ==========================================
               // State
+              customerSearch={customerSearch}
               customerList={customerList}
               // ==========================================
               // Function
+              handleChange={this.handleChange}
               handleSelectCustomer={this.handleSelectCustomer}
             />
           </div>
+        ) : outStandingStep === 1 ? (
+          <OutstandingBikeStockTable
+            // Base
+            isLoading={isLoading}
+            // ==========================================
+            // State
+            bikeStockSearch={bikeStockSearch}
+            bikeStockList={bikeStockList}
+            // ==========================================
+            // Function
+            handleChange={this.handleChange}
+          />
         ) : (
           <React.Fragment />
         )}

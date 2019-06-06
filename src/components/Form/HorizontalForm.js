@@ -33,17 +33,23 @@ const HorizontalButton = props => {
               type="submit"
               disabled={isLoading}
               className={
-                isLoading ? 'button is-primary is-loading' : 'button is-primary'
+                isLoading
+                  ? 'button is-primary is-loading text-with-icon'
+                  : 'button is-primary text-with-icon'
               }
               onClick={handleSubmit}
             >
+              <i className="fal fa-check" />
               {stateId ? 'Update' : 'Submit'}
             </button>
             <button
               type="button"
-              className={stateId ? 'button' : 'none'}
+              className={
+                stateId ? 'button text-with-icon' : 'none text-with-icon'
+              }
               onClick={handleClear}
             >
+              <i className="fal fa-undo-alt" />
               Clear
             </button>
           </div>

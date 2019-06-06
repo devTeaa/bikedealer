@@ -36,7 +36,7 @@ const routes = [
     component: Spending,
     showOnHeader: true,
     menuLabel: 'Transaction',
-    menuIcon: 'fal fa-credit-card-front'
+    menuIcon: 'fal fa-money-bill-alt'
   },
   {
     url: '/bikestock',
@@ -52,7 +52,7 @@ const routes = [
     component: Outstanding,
     showOnHeader: true,
     menuLabel: 'Transaction',
-    menuIcon: 'fal fa-handshake'
+    menuIcon: 'fal fa-credit-card-front'
   }
 ];
 

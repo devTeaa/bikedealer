@@ -23,7 +23,7 @@ const BrandTable = props => {
   if (isLoading) return <Loading />;
 
   return (
-    <table className="table is-fullwidth">
+    <table className="table table-with-action is-fullwidth">
       <thead>
         <tr>
           <th>Nama Brand</th>
@@ -44,7 +44,7 @@ const BrandTable = props => {
                     className="button is-info"
                     onClick={() => bindBrand(item)}
                   >
-                    <i className="fas fa-pencil-alt" />
+                    <i className="fal fa-pencil-alt" />
                   </button>
 
                   <button
@@ -52,7 +52,7 @@ const BrandTable = props => {
                     className="button is-danger"
                     onClick={() => handleDelete(item)}
                   >
-                    <i className="fas fa-times" />
+                    <i className="fal fa-times" />
                   </button>
                 </div>
               </td>

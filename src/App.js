@@ -11,6 +11,7 @@ import './assets/css/base-container.css';
 import './assets/css/base-flex.css';
 import './assets/css/base-margin.css';
 import './assets/css/base-style.css';
+import './assets/css/base-table.css';
 import './assets/css/modifier-bulma.css';
 import { LoginProvider } from './context/LoginContext';
 import { getCookie } from './components/_prototype';

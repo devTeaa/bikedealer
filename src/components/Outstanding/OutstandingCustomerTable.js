@@ -8,54 +8,66 @@ const OutstandingCustomerTable = props => {
     isLoading,
     // ==========================================
     // State
+    customerSearch,
     customerList,
     // ==========================================
     // Function
-    handleSelectCustomer
+    handleSelectCustomer,
+    handleChange
   } = props;
 
   if (isLoading) return <Loading />;
 
   return (
-    <table className="table is-fullwidth">
-      <thead>
-        <tr>
-          <th>KTP</th>
-          <th>Nama Pelanggan</th>
-          <th>Alamat</th>
-          <th>No Telpon</th>
-          <th>Action</th>
-        </tr>
-      </thead>
-
-      <tbody>
-        {customerList.length > 0 ? (
-          customerList.map(item => (
-            <tr key={item.customerId}>
-              <td>{item.customerIdentityNumber}</td>
-              <td>{item.customerName}</td>
-              <td>{item.customerAddress}</td>
-              <td>No Hp Pending</td>
-              <td>
-                <div className="flex flex-g-1">
-                  <button
-                    type="button"
-                    className="button is-info"
-                    onClick={() => handleSelectCustomer(item)}
-                  >
-                    <i className="fas fa-check" />
-                  </button>
-                </div>
-              </td>
-            </tr>
-          ))
-        ) : (
+    <React.Fragment>
+      <input
+        className="input"
+        name="customerSearch"
+        type="text"
+        value={customerSearch}
+        placeholder="Cari berdasarkan nama/ktp/alamat/no telpon"
+        onChange={handleChange}
+      />
+      <table className="table is-fullwidth">
+        <thead>
           <tr>
-            <td colSpan="5">No Data</td>
+            <th>KTP</th>
+            <th>Nama Pelanggan</th>
+            <th>Alamat</th>
+            <th>No Telpon</th>
+            <th>Action</th>
           </tr>
-        )}
-      </tbody>
-    </table>
+        </thead>
+
+        <tbody>
+          {customerList.length > 0 ? (
+            customerList.map(item => (
+              <tr key={item.customerId}>
+                <td>{item.customerIdentityNumber}</td>
+                <td>{item.customerName}</td>
+                <td>{item.customerAddress}</td>
+                <td>No Hp Pending</td>
+                <td>
+                  <div className="flex flex-g-1">
+                    <button
+                      type="button"
+                      className="button is-info"
+                      onClick={() => handleSelectCustomer(item)}
+                    >
+                      <i className="fal fa-check" />
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            ))
+          ) : (
+            <tr>
+              <td colSpan="5">No Data</td>
+            </tr>
+          )}
+        </tbody>
+      </table>
+    </React.Fragment>
   );
 };
 

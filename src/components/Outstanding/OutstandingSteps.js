@@ -7,37 +7,62 @@ const OutstandingSteps = props => {
   const stepsList = [
     {
       name: 'Pilih Pelanggan',
-      icon: 'fa fa-user'
+      icon: 'fal fa-user'
     },
     {
       name: 'Pilih Kendaraan',
-      icon: 'fa fa-motorcycle'
+      icon: 'fal fa-motorcycle'
     },
     {
       name: 'Konfirmasi',
-      icon: 'fa fa-receipt'
+      icon: 'fal fa-receipt'
     }
   ];
 
-  const { stepActive } = props;
+  const { stepActive, handlePrevStep, handleNextStep } = props;
 
   return (
-    <ul className="steps is-large">
-      {stepsList.map((item, index) => (
-        <li
-          key={item.name}
-          className={
-            index <= stepActive ? 'step-item is-completed' : 'step-item'
-          }
+    <React.Fragment>
+      <div className="flex">
+        <button
+          type="button"
+          className={stepActive > 0 ? 'button text-with-icon' : 'none'}
+          onClick={() => handlePrevStep()}
         >
-          <div className="step-marker">
-            <span className="icon">
-              <i className={item.icon} />
-            </span>
-          </div>
-        </li>
-      ))}
-    </ul>
+          <i className="fal fa-arrow-left" />
+          Kembali
+        </button>
+
+        <button
+          type="button"
+          className={
+            stepActive < 2
+              ? 'button is-success text-with-icon m-l-auto'
+              : 'none'
+          }
+          onClick={() => handleNextStep()}
+        >
+          <i className="fal fa-arrow-right" />
+          Selanjutnya
+        </button>
+      </div>
+      <ul className="steps is-large">
+        {stepsList.map((item, index) => (
+          <li
+            key={item.name}
+            className={
+              index <= stepActive ? 'step-item is-completed' : 'step-item'
+            }
+          >
+            <div className="step-marker">
+              <span className="icon">
+                <i className={item.icon} />
+              </span>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </React.Fragment>
   );
 };
 
