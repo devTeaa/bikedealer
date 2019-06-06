@@ -228,6 +228,7 @@ class BikeStock extends Component {
       };
 
       console.log(bikeStockData);
+      this.handleClear();
 
       ShowSuccess(`Berhasil ${bikeStockId ? 'update' : 'tambah'} vendor`);
     } catch (ex) {

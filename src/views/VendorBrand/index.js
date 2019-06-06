@@ -161,7 +161,10 @@ class VendorBrand extends Component {
         vendorName
       });
 
-      this.populateVendor();
+      await this.populateVendor();
+      await this.populateBrand();
+
+      this.handleClearVendor();
 
       ShowSuccess(`Berhasil ${vendorId ? 'update' : 'tambah'} vendor`);
     } catch (ex) {
@@ -198,7 +201,9 @@ class VendorBrand extends Component {
           vendorId
         });
 
-        this.populateVendor();
+        await this.populateVendor();
+
+        this.handleClearVendor();
 
         ShowSuccess('Berhasil menghapus data');
         this.setState({ ...data });
@@ -269,7 +274,7 @@ class VendorBrand extends Component {
         const brandList = brands.map(item => ({
           brandId: item.id,
           brandVendorId: item.vendor.id,
-          brandVendorName: item.vendor.name,
+          brandVendor: item.vendor.name,
           brandName: item.name
         }));
 
@@ -293,7 +298,7 @@ class VendorBrand extends Component {
       const query = brandId
         ? `
           mutation UpdateBrand($brandId: ID!, $brandVendorId: ID!, $brandName: String!) {
-            updateBrand(id: $vendorId, vendorId: $brandVendorId, name: $brandName) { id }
+            updateBrand(id: $brandId, vendorId: $brandVendorId, name: $brandName) { id }
           }
         `
         : `
@@ -307,6 +312,9 @@ class VendorBrand extends Component {
       if (Regex.ValidateString(brandName))
         errorList.push('Nama brand tidak boleh kosong');
 
+      if (Regex.ValidateNumber(brandVendorId))
+        errorList.push('Vendor tidak boleh kosong');
+
       if (errorList.length > 0) throw new ValidationError(errorList);
 
       await graphQLClient.request(query, {
@@ -315,7 +323,10 @@ class VendorBrand extends Component {
         brandVendorId: parseInt(brandVendorId, 10)
       });
 
-      this.populateBrand();
+      await this.populateVendor();
+      await this.populateBrand();
+
+      this.handleClearBrand();
 
       ShowSuccess(`Berhasil ${brandId ? 'update' : 'tambah'} brand`);
     } catch (ex) {
@@ -354,7 +365,9 @@ class VendorBrand extends Component {
           brandId
         });
 
-        this.populateBrand();
+        await this.populateBrand();
+
+        this.handleClearBrand();
 
         ShowSuccess('Berhasil menghapus data');
         this.setState({ ...data });

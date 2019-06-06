@@ -130,6 +130,8 @@ class Spending extends Component {
 
       await this.populateSpending();
 
+      this.handleClear();
+
       ShowSuccess(`Berhasil ${spendingId ? 'update' : 'tambah'} spending`);
     } catch (ex) {
       ShowError(HandleError(ex));

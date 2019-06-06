@@ -140,6 +140,8 @@ class Customer extends Component {
 
       await this.populateCustomers();
 
+      this.handleClear();
+
       ShowSuccess(`Berhasil ${customerId ? 'update' : 'tambah'} customer`);
     } catch (ex) {
       ShowError(HandleError(ex));
@@ -180,7 +182,9 @@ class Customer extends Component {
           customerId
         });
 
-        this.populateCustomers();
+        await this.populateCustomers();
+
+        this.handleClear();
 
         ShowSuccess('Berhasil menghapus data');
         this.setState({ ...data });
