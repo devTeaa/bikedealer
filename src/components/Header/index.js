@@ -76,6 +76,7 @@ class Header extends Component {
                   key={item.url}
                   className="navbar-item text-with-icon"
                   to={item.url}
+                  onClick={() => this.toggleMenuOpen()}
                 >
                   <i className={item.menuIcon} />
                   {item.name}

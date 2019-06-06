@@ -4,6 +4,7 @@ import Home from '../views/Home';
 import Spending from '../views/Spending';
 import VendorBrand from '../views/VendorBrand';
 import Outstanding from '../views/Outstanding';
+import AppUser from '../views/AppUser';
 
 const routes = [
   {
@@ -29,6 +30,14 @@ const routes = [
     showOnHeader: true,
     menuLabel: 'Master',
     menuIcon: 'fal fa-store-alt'
+  },
+  {
+    url: '/appuser',
+    name: 'App User',
+    component: AppUser,
+    showOnHeader: true,
+    menuLabel: 'Master',
+    menuIcon: 'fal fa-user-circle'
   },
   {
     url: '/spending',

@@ -106,12 +106,12 @@ class Customer extends Component {
 
       const query = customerId
         ? `
-          mutation UpdateCustomer($customerId: ID!, $customerName: String!, $customerAddress: String!, $customerIdentityNumber: Int!) {
+          mutation UpdateCustomer($customerId: ID!, $customerName: String!, $customerAddress: String!, $customerIdentityNumber: String!) {
             updateCustomer(id: $customerId, name: $customerName, address: $customerAddress, identityNumber: $customerIdentityNumber) { id }
           }
         `
         : `
-          mutation CreateCustomer($customerName: String!, $customerAddress: String!, $customerIdentityNumber: Int!) {
+          mutation CreateCustomer($customerName: String!, $customerAddress: String!, $customerIdentityNumber: String!) {
             createCustomer(name: $customerName, address: $customerAddress, identityNumber: $customerIdentityNumber) { id }
           }
         `;
@@ -134,7 +134,7 @@ class Customer extends Component {
       await graphQLClient.request(query, {
         customerId: parseInt(customerId, 10),
         customerName,
-        customerIdentityNumber: parseInt(customerIdentityNumber, 10),
+        customerIdentityNumber,
         customerAddress
       });
 
