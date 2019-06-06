@@ -9,3 +9,25 @@
     flex-grow: 2; /* overwrites previous value of 1 */
   }
 }
+
+/* Custom table header background color */
+.table > thead {
+  background-color: #303030;
+}
+
+.table > thead > tr > th {
+  color: #fefefe;
+}
+
+/* Hide top navbar on desktop and hide sidebar on mobile */
+@media (min-width: 1024px) {
+  .navbar-menu {
+    display: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  aside.menu {
+    display: none;
+  }
+}
