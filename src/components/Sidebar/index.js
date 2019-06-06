@@ -7,7 +7,7 @@ const SideBar = props => {
   const menuLabels = ['Master', 'Transaction'];
 
   return (
-    <aside className="menu is-dark">
+    <aside className="menu p-t-2">
       {menuLabels.map(menu => (
         <React.Fragment key={menu}>
           <p className="menu-label">{menu}</p>

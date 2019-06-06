@@ -10,6 +10,7 @@ import routes from './routes';
 import './assets/css/base-container.css';
 import './assets/css/base-flex.css';
 import './assets/css/base-margin.css';
+import './assets/css/base-padding.css';
 import './assets/css/base-style.css';
 import './assets/css/base-table.css';
 import './assets/css/modifier-bulma.css';
@@ -28,10 +29,10 @@ function App() {
       <BrowserRouter>
         <div className="App">
           <Header routesProps={routes} />
-          <Message />
           <div className="base-container">
             <SideBar routesProps={routes} />
             <div className="container">
+              <Message />
               <Switch>
                 {routes.map(item => (
                   <Route

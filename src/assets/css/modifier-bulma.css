@@ -1,3 +1,9 @@
+/* Remove unneccessary overflow */
+html,
+body {
+  overflow-y: auto;
+}
+
 /* Select fullwidth */
 .select.is-fullwidth {
   width: 100%;
@@ -12,7 +18,7 @@
 
 /* Custom table header background color */
 .table > thead {
-  background-color: #303030;
+  background-color: #363636;
 }
 
 .table > thead > tr > th {
