@@ -1,4 +1,5 @@
 import React, { Component } from 'react';
+import numeral from 'numeral';
 
 import BikeStockForm from '../../components/BikeStock/BikeStockForm';
 import BikeStockTable from '../../components/BikeStock/BikeStockTable';
@@ -77,13 +78,20 @@ class BikeStock extends Component {
                 },
                 name
               }
+            },
+            sourcesConnection {
+              sources {
+                id,
+                description
+              }
             }
           }
         `;
 
         const {
           vendorsConnection: { vendors },
-          brandsConnection: { brands }
+          brandsConnection: { brands },
+          sourcesConnection: { sources }
         } = await graphQLClient.request(queryVendor, {
           first: 100,
           offset: 0
@@ -100,7 +108,12 @@ class BikeStock extends Component {
           brandVendorId: item.vendor.id
         }));
 
-        this.setState({ vendorList, brandList });
+        const sourceList = sources.map(item => ({
+          sourceId: item.id,
+          sourceName: item.description
+        }));
+
+        this.setState({ vendorList, brandList, sourceList });
 
         const query = `
           query StocksConnection($first: Int!, $offset: Int!) {
@@ -179,7 +192,7 @@ class BikeStock extends Component {
     }
   }
 
-  handleSubmit(e) {
+  async handleSubmit(e) {
     e.preventDefault();
 
     this.setState({ isLoading: true });
@@ -194,6 +207,18 @@ class BikeStock extends Component {
         bikeStockBuy,
         bikeStockSell
       } = this.state;
+
+      const query = bikeStockId
+        ? `
+          mutation UpdateStock($bikeStockId: ID!, $bikeStockSourceId: ID!, $bikeStockBrandId: ID!, $bikeStockPlateNumber: String!, $bikeStockBuy: Int!, $bikeStockSell: Int!) {
+            updateStock(id: $bikeStockId, sourceId: $bikeStockSourceId, brandId: $bikeStockBrandId, plateNumber: $bikeStockPlateNumber, buy: $bikeStockBuy, sell: $bikeStockSell) { id }
+          }
+        `
+        : `
+         mutation CreateStock($bikeStockSourceId: ID!, $bikeStockBrandId: ID!, $bikeStockPlateNumber: String!, $bikeStockBuy: Int!, $bikeStockSell: Int!) {
+            createStock(sourceId: $bikeStockSourceId, brandId: $bikeStockBrandId, plateNumber: $bikeStockPlateNumber, buy: $bikeStockBuy, sell: $bikeStockSell) { id }
+          }
+        `;
 
       const errorList = [];
 
@@ -217,17 +242,16 @@ class BikeStock extends Component {
 
       if (errorList.length > 0) throw new ValidationError(errorList);
 
-      const bikeStockData = {
-        id: parseInt(bikeStockId, 10),
-        source_id: parseInt(bikeStockSourceId, 10),
-        brand_id: parseInt(bikeStockBrandId, 10),
-        vendor_id: parseInt(bikeStockVendorId, 10),
-        plate_number: bikeStockPlateNumber,
-        buy: parseInt(bikeStockBuy, 10),
-        sell: parseInt(bikeStockSell, 10)
-      };
+      await graphQLClient.request(query, {
+        bikeStockId: parseInt(bikeStockId, 10),
+        bikeStockSourceId: parseInt(bikeStockSourceId, 10),
+        bikeStockBrandId: parseInt(bikeStockBrandId, 10),
+        bikeStockVendorId: parseInt(bikeStockVendorId, 10),
+        bikeStockPlateNumber,
+        bikeStockBuy: numeral(bikeStockBuy).value(),
+        bikeStockSell: numeral(bikeStockSell).value()
+      });
 
-      console.log(bikeStockData);
       this.handleClear();
 
       ShowSuccess(`Berhasil ${bikeStockId ? 'update' : 'tambah'} vendor`);
@@ -258,8 +282,27 @@ class BikeStock extends Component {
   async handleDelete(data) {
     const isConfirm = await ShowConfirm('Apakah anda yakin ingin menghapus?');
     if (isConfirm) {
-      ShowSuccess('Berhasil menghapus data');
-      this.setState({ ...data });
+      try {
+        const query = `
+         mutation DeleteStock($bikeStockId: ID!) {
+            deleteStock(id: $bikeStockId) { id }
+          }
+        `;
+
+        const { bikeStockId } = data;
+
+        await graphQLClient.request(query, {
+          bikeStockId
+        });
+
+        await this.populateBikeStock();
+
+        this.handleClear();
+
+        ShowSuccess('Berhasil menghapus data');
+      } catch (ex) {
+        ShowError(HandleError(ex));
+      }
     }
   }
 

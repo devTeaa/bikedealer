@@ -22,7 +22,7 @@ const OutstandingSteps = props => {
   const { stepActive, handlePrevStep, handleNextStep } = props;
 
   return (
-    <React.Fragment>
+    <div className="flex flex-as-column flex-g-1 m-b-1">
       <div className="flex">
         <button
           type="button"
@@ -62,7 +62,7 @@ const OutstandingSteps = props => {
           </li>
         ))}
       </ul>
-    </React.Fragment>
+    </div>
   );
 };
 

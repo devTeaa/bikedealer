@@ -1,9 +1,9 @@
 /* Remove unneccessary overflow */
-html,
+/* html,
 body {
   overflow-y: auto;
 }
-
+ */
 /* Select fullwidth */
 .select.is-fullwidth {
   width: 100%;

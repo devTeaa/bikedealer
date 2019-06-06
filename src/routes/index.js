@@ -32,6 +32,14 @@ const routes = [
     menuIcon: 'fal fa-store-alt'
   },
   {
+    url: '/bikestock',
+    name: 'Bike Stock',
+    component: BikeStock,
+    showOnHeader: true,
+    menuLabel: 'Master',
+    menuIcon: 'fal fa-motorcycle'
+  },
+  {
     url: '/appuser',
     name: 'App User',
     component: AppUser,
@@ -46,14 +54,6 @@ const routes = [
     showOnHeader: true,
     menuLabel: 'Transaction',
     menuIcon: 'fal fa-money-bill-alt'
-  },
-  {
-    url: '/bikestock',
-    name: 'Bike Stock',
-    component: BikeStock,
-    showOnHeader: true,
-    menuLabel: 'Master',
-    menuIcon: 'fal fa-motorcycle'
   },
   {
     url: '/outstanding',

@@ -155,8 +155,27 @@ class Spending extends Component {
   async handleDelete(data) {
     const isConfirm = await ShowConfirm('Apakah anda yakin ingin menghapus?');
     if (isConfirm) {
-      ShowSuccess('Berhasil menghapus data');
-      this.setState({ ...data });
+      try {
+        const query = `
+         mutation DeleteSpending($spendingId: ID!) {
+            deleteSpending(id: $spendingId) { id }
+          }
+        `;
+
+        const { spendingId } = data;
+
+        await graphQLClient.request(query, {
+          spendingId
+        });
+
+        await this.populateSpending();
+
+        this.handleClear();
+
+        ShowSuccess('Berhasil menghapus data');
+      } catch (ex) {
+        ShowError(HandleError(ex));
+      }
     }
   }
 

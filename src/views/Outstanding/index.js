@@ -1,8 +1,8 @@
 import React, { Component } from 'react';
 
 import graphQLClient from '../../config';
-// import { ShowSuccess, ShowError, ShowConfirm } from '../../components/Message';
-// import { ValidationError, HandleError } from '../../components/Error';
+import { ShowError } from '../../components/Message';
+import { HandleError, ValidationError } from '../../components/Error';
 // import * as Regex from '../../components/Regex';
 // import { handlePaging } from '../../components/Table/TableFootPaging';
 import OutstandingSteps from '../../components/Outstanding/OutstandingSteps';
@@ -26,12 +26,12 @@ class Outstanding extends Component {
       // =====================
       // StateBikeStock
       bikeStockSearch: '',
-      bikeStockList: []
+      bikeStockList: [],
       // =====================
       // State
       // outstandingId: 0,
       // outstandingTransactionId: 0,
-      // outstandingCustomerId: 0,
+      outstandingCustomerId: 0
       // outstandingDuration: 0,
       // outstandingValue: 0,
       // outstandingInterest: 0,
@@ -61,7 +61,7 @@ class Outstanding extends Component {
     this.setState({ isLoading: false });
   }
 
-  async populateCustomer() {
+  async populateCustomer(customerFilter = '') {
     return new Promise(async (resolve, reject) => {
       try {
         const customerQuery = `
@@ -85,6 +85,8 @@ class Outstanding extends Component {
         });
 
         this.setState({ customerList });
+
+        console.log(customerFilter);
 
         resolve('Completed');
       } catch (ex) {
@@ -130,8 +132,20 @@ class Outstanding extends Component {
     });
   }
 
-  handleChange(e) {
+  async handleChange(e) {
     this.setState({ [e.target.name]: e.target.value });
+
+    // if (e.target.name === 'customerSearch') {
+    //   this.setState({ isLoading: true });
+
+    //   try {
+    //     await this.populateCustomer(e.target.value);
+    //   } catch (ex) {
+    //     ShowError(HandleError(ex));
+    //   }
+
+    //   this.setState({ isLoading: false });
+    // }
   }
 
   // #region 1. Select Customer
@@ -143,11 +157,24 @@ class Outstanding extends Component {
   // #endregion
 
   handleNextStep() {
-    let { outStandingStep } = this.state;
+    try {
+      const { outstandingCustomerId } = this.state;
+      let { outStandingStep } = this.state;
 
-    outStandingStep += 1;
+      const errorList = [];
 
-    this.setState({ outStandingStep });
+      if (outStandingStep === 0) {
+        if (!outstandingCustomerId) errorList.push('Harus pilih pelanggan');
+      }
+
+      if (errorList.length > 0) throw new ValidationError(errorList);
+
+      outStandingStep += 1;
+
+      this.setState({ outStandingStep });
+    } catch (ex) {
+      ShowError(HandleError(ex));
+    }
   }
 
   handlePrevStep() {
@@ -254,17 +281,21 @@ class Outstanding extends Component {
             />
           </div>
         ) : outStandingStep === 1 ? (
-          <OutstandingBikeStockTable
-            // Base
-            isLoading={isLoading}
-            // ==========================================
-            // State
-            bikeStockSearch={bikeStockSearch}
-            bikeStockList={bikeStockList}
-            // ==========================================
-            // Function
-            handleChange={this.handleChange}
-          />
+          <div className="columns">
+            <div className="column flex flex-as-column flex-g-2">
+              <OutstandingBikeStockTable
+                // Base
+                isLoading={isLoading}
+                // ==========================================
+                // State
+                bikeStockSearch={bikeStockSearch}
+                bikeStockList={bikeStockList}
+                // ==========================================
+                // Function
+                handleChange={this.handleChange}
+              />
+            </div>
+          </div>
         ) : (
           <React.Fragment />
         )}

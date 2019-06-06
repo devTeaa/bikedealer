@@ -171,10 +171,10 @@ class Customer extends Component {
 
       try {
         const query = `
-        mutation DeleteCustomer($customerId: ID!) {
-          deleteCustomer(id: $customerId) { id }
-        }
-      `;
+         mutation DeleteCustomer($customerId: ID!) {
+            deleteCustomer(id: $customerId) { id }
+          }
+        `;
 
         const { customerId } = data;
 
