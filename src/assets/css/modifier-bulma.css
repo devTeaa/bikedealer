@@ -27,7 +27,7 @@ body {
 
 /* Hide top navbar on desktop and hide sidebar on mobile */
 @media (min-width: 1024px) {
-  .navbar-menu {
+  .navbar-start {
     display: none;
   }
 }
