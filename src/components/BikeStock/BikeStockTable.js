@@ -42,9 +42,9 @@ const BikeStockTable = props => {
               <td>{`(${item.bikeStockVendor}) ${item.bikeStockBrand}`}</td>
               <td>{numeral(item.bikeStockSell).format('0,0')}</td>
               <td>
-                {item.bikeStockSourceId === 1 ? (
-                  <span className="tag is-warning">Second</span>
-                ) : item.bikeStockSourceId === 2 ? (
+                {item.bikeStockSourceId === '1' ? (
+                  <span className="tag is-warning">Seken</span>
+                ) : item.bikeStockSourceId === '2' ? (
                   <span className="tag is-success">Baru</span>
                 ) : (
                   <span className="tag is-dark">BPKB</span>

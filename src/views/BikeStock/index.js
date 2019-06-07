@@ -125,7 +125,16 @@ class BikeStock extends Component {
                 buy,
                 sell,
                 brand {
-                  id
+                  id,
+                  name,
+                  vendor {
+                    id,
+                    name
+                  }
+                },
+                source {
+                  id,
+                  description
                 }
               }
             }
@@ -146,7 +155,12 @@ class BikeStock extends Component {
           bikeStockPlateNumber: item.plate_number,
           bikeStockBuy: item.buy,
           bikeStockSell: item.sell,
-          bikeStockBrandId: item.brand.id
+          bikeStockSourceId: item.source.id,
+          bikeStockSource: item.source.name,
+          bikeStockBrandId: item.brand.id,
+          bikeStockBrand: item.brand.name,
+          bikeStockVendorId: item.brand.vendor.id,
+          bikeStockVendor: item.brand.vendor.name
         }));
 
         this.setState({ totalCount, bikeStockList });
