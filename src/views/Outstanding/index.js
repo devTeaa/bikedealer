@@ -9,7 +9,7 @@ import OutstandingSteps from '../../components/Outstanding/OutstandingSteps';
 import OutstandingCustomerTable from '../../components/Outstanding/OutstandingCustomerTable';
 import OutstandingCustomerDetail from '../../components/Outstanding/OutstandingCustomerDetail';
 import OutstandingBikeStockTable from '../../components/Outstanding/OutstandingBikeStockTable';
-import OutstandingBikeStockDetail from '../../components/Outstanding/OustandingBikeStockDetail';
+import OutstandingBikeStockSelectedTable from '../../components/Outstanding/OutstandingBikeStockSelectedTable';
 
 class Outstanding extends Component {
   constructor() {
@@ -33,13 +33,12 @@ class Outstanding extends Component {
       // outstandingId: 0,
       // outstandingTransactionId: 0,
       outstandingCustomerId: 0,
-      outstandingBikeStockId: 0
       // outstandingDuration: 0,
-      // outstandingValue: 0
+      // outstandingValue: 0,
       // outstandingInterest: 0,
       // outstandingDueDate: '',
       // outstandingDetailStockId: 0,
-      // outstandingDetail: [],
+      outstandingDetail: []
       // bikeStockList: []
     };
 
@@ -52,6 +51,9 @@ class Outstanding extends Component {
 
     // Bike Stock
     this.handleSelectBikeStock = this.handleSelectBikeStock.bind(this);
+    this.handleRemoveBikeStockDetail = this.handleRemoveBikeStockDetail.bind(
+      this
+    );
   }
 
   async componentDidMount() {
@@ -156,18 +158,6 @@ class Outstanding extends Component {
 
   async handleChange(e) {
     this.setState({ [e.target.name]: e.target.value });
-
-    // if (e.target.name === 'customerSearch') {
-    //   this.setState({ isLoading: true });
-
-    //   try {
-    //     await this.populateCustomer(e.target.value);
-    //   } catch (ex) {
-    //     ShowError(HandleError(ex));
-    //   }
-
-    //   this.setState({ isLoading: false });
-    // }
   }
 
   // #region 1. Select Customer
@@ -181,20 +171,35 @@ class Outstanding extends Component {
   // #region 2. Select Bike Stock
 
   handleSelectBikeStock(data) {
-    this.setState({ outstandingBikeStockId: data.bikeStockId });
+    const { outstandingDetail } = this.state;
+
+    outstandingDetail.push(data);
+
+    this.setState({ outstandingDetail });
+  }
+
+  handleRemoveBikeStockDetail(data) {
+    const { outstandingDetail } = this.state;
+
+    this.setState({
+      outstandingDetail: outstandingDetail.filter(item => item !== data)
+    });
   }
 
   // #endregion
 
   handleNextStep() {
     try {
-      const { outstandingCustomerId } = this.state;
+      const { outstandingCustomerId, outstandingDetail } = this.state;
       let { outStandingStep } = this.state;
 
       const errorList = [];
 
       if (outStandingStep === 0) {
         if (!outstandingCustomerId) errorList.push('Harus pilih pelanggan');
+      } else if (outStandingStep === 1) {
+        if (outstandingDetail.length === 0)
+          errorList.push('Harus memilih 1 motor');
       }
 
       if (errorList.length > 0) throw new ValidationError(errorList);
@@ -282,7 +287,7 @@ class Outstanding extends Component {
       bikeStockList,
       // ====================
       outstandingCustomerId,
-      outstandingBikeStockId
+      outstandingDetail
     } = this.state;
 
     return (
@@ -314,9 +319,15 @@ class Outstanding extends Component {
         ) : outStandingStep === 1 ? (
           <div className="columns">
             <div className="column flex flex-as-column flex-g-2">
-              <OutstandingBikeStockDetail
-                bikeStockList={bikeStockList}
-                outstandingBikeStockId={outstandingBikeStockId}
+              <OutstandingBikeStockSelectedTable
+                // Base
+                isLoading={isLoading}
+                // ==========================================
+                // State
+                outstandingDetail={outstandingDetail}
+                // ==========================================
+                // Function
+                handleRemove={this.handleRemoveBikeStockDetail}
               />
               <OutstandingBikeStockTable
                 // Base
@@ -325,10 +336,11 @@ class Outstanding extends Component {
                 // State
                 bikeStockSearch={bikeStockSearch}
                 bikeStockList={bikeStockList}
+                outstandingDetail={outstandingDetail}
                 // ==========================================
                 // Function
                 handleChange={this.handleChange}
-                handleSelectBikeStock={this.handleSelectBikeStock}
+                handleAdd={this.handleSelectBikeStock}
               />
             </div>
           </div>

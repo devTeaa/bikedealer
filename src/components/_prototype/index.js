@@ -2,6 +2,10 @@ function arrayValueWhereInt(propArray, propName, propResult, value) {
   return propArray[propArray.map(x => x[propName]).indexOf(value)][propResult];
 }
 
+function filterOutDifferenceTwoArray(firstArray, secondArray) {
+  return firstArray.filter(item => secondArray.indexOf(item) < 0);
+}
+
 function getCookie(name) {
   const value = `; ${document.cookie}`;
   const parts = value.split(`; ${name}=`);
@@ -14,4 +18,4 @@ function getCookie(name) {
 }
 
 // eslint-disable-next-line import/prefer-default-export
-export { arrayValueWhereInt, getCookie };
+export { arrayValueWhereInt, filterOutDifferenceTwoArray, getCookie };
