@@ -24,7 +24,7 @@ class Spending extends Component {
       // ==========================================
       // State
       spendingList: [],
-      spendingId: '',
+      spendingId: 0,
       spendingDate: '',
       spendingDescription: '',
       spendingValue: ''
@@ -40,11 +40,11 @@ class Spending extends Component {
     this.handlePaging = this.handlePaging.bind(this);
   }
 
-  componentDidMount() {
+  async componentDidMount() {
     this.setState({ isLoading: true });
 
     try {
-      this.populateSpending();
+      await this.populateSpending();
     } catch (ex) {
       ShowError(HandleError(ex));
     }
@@ -58,10 +58,10 @@ class Spending extends Component {
         spendingsConnection(first: $first, offset: $offset, isActive: true) {
           totalCount,
           spendings {
-            id,
-            date,
-            description,
-            value
+            spendingId: id,
+            spendingDate: date,
+            spendingDescription: description,
+            spendingValue: value
           }
         }
       }
@@ -98,13 +98,13 @@ class Spending extends Component {
 
       const query = spendingId
         ? `
-          mutation UpdateSpending($spendingId: ID!, $spendingDate: String!, $spendingDescription: String!) {
-            updateSpending(id: $spendingId, date: $spendingDate, description: $spendingDescription) { id }
+          mutation UpdateSpending($spendingId: ID!, $spendingDate: String!, $spendingDescription: String!, $spendingValue: Int!) {
+            updateSpending(id: $spendingId, date: $spendingDate, description: $spendingDescription, value: $spendingValue) { id }
           }
         `
         : `
-          mutation CreateSpending($spendingDate: String!, $spendingDescription: String!) {
-            createSpending(date: $spendingDate, description: $spendingDescription) { id }
+          mutation CreateSpending($spendingDate: String!, $spendingDescription: String!, $spendingValue: Int!) {
+            createSpending(date: $spendingDate, description: $spendingDescription, value: $spendingValue) { id }
           }
         `;
 

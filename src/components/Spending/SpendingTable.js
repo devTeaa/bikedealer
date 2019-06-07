@@ -1,4 +1,6 @@
 import React from 'react';
+import moment from 'moment';
+import numeral from 'numeral';
 
 import Loading from '../Loading';
 import TableFootPaging from '../Table/TableFootPaging';
@@ -36,9 +38,9 @@ const SpendingTable = props => {
         {spendingList.length > 0 ? (
           spendingList.map(item => (
             <tr key={item.spendingId}>
-              <td>{item.spendingCreatedDate}</td>
+              <td>{moment(item.spendingDate, 'x').format('DD MMM YYYY')}</td>
               <td>{item.spendingDescription}</td>
-              <td>{item.spendingValue}</td>
+              <td>{numeral(item.spendingValue).format('0,0')}</td>
               <td>
                 <div className="flex flex-g-1">
                   <button

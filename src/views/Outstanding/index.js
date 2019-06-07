@@ -17,7 +17,7 @@ class Outstanding extends Component {
     this.state = {
       // Base
       isLoading: false,
-      outStandingStep: 0,
+      outStandingStep: 1,
       // ==========================================
       // =====================
       // State Customer

@@ -242,6 +242,16 @@ class BikeStock extends Component {
 
       if (errorList.length > 0) throw new ValidationError(errorList);
 
+      console.log({
+        bikeStockId: parseInt(bikeStockId, 10),
+        bikeStockSourceId: parseInt(bikeStockSourceId, 10),
+        bikeStockBrandId: parseInt(bikeStockBrandId, 10),
+        bikeStockVendorId: parseInt(bikeStockVendorId, 10),
+        bikeStockPlateNumber,
+        bikeStockBuy: numeral(bikeStockBuy).value(),
+        bikeStockSell: numeral(bikeStockSell).value()
+      });
+
       await graphQLClient.request(query, {
         bikeStockId: parseInt(bikeStockId, 10),
         bikeStockSourceId: parseInt(bikeStockSourceId, 10),
