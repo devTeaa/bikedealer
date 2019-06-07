@@ -1,4 +1,5 @@
 import React from 'react';
+import numeral from 'numeral';
 
 import Loading from '../Loading';
 
@@ -10,7 +11,8 @@ const OutstandingBikeStockTable = props => {
     bikeStockSearch,
     bikeStockList,
     // ==========================================
-    handleChange
+    handleChange,
+    handleSelectBikeStock
   } = props;
 
   if (isLoading) return <Loading />;
@@ -30,6 +32,8 @@ const OutstandingBikeStockTable = props => {
           <tr>
             <th>No Plat</th>
             <th>Brand Motor</th>
+            <th>Harga Beli</th>
+            <th>Harga Jual</th>
             <th>Jenis Stock</th>
             <th>Action</th>
           </tr>
@@ -37,17 +41,28 @@ const OutstandingBikeStockTable = props => {
         <tbody>
           {bikeStockList.length > 0 ? (
             bikeStockList.map(item => (
-              <tr>
+              <tr key={item.bikeStockId}>
                 <td>{item.bikeStockPlateNumber}</td>
                 <td>{`${item.bikeStockBrand} (${item.bikeStockVendor})`}</td>
+                <td>{numeral(item.bikeStockBuy).format('0,0')}</td>
+                <td>{numeral(item.bikeStockSell).format('0,0')}</td>
                 <td>
-                  {item.bikeStockSourceId === 1 ? (
+                  {item.bikeStockSourceId === '1' ? (
                     <span className="tag is-warning">Second</span>
-                  ) : item.bikeStockSourceId === 2 ? (
+                  ) : item.bikeStockSourceId === '2' ? (
                     <span className="tag is-success">Baru</span>
                   ) : (
                     <span className="tag is-dark">BPKB</span>
                   )}
+                </td>
+                <td>
+                  <button
+                    type="button"
+                    className="button is-info"
+                    onClick={() => handleSelectBikeStock(item)}
+                  >
+                    <i className="fal fa-check" />
+                  </button>
                 </td>
               </tr>
             ))
