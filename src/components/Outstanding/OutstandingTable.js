@@ -1,7 +1,139 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
+import numeral from 'numeral';
 
-const OutstandingTable = () => {
-  return <h1>This is table</h1>;
+import Loading from '../Loading';
+import TableFootPaging from '../Table/TableFootPaging';
+
+const OutstandingTable = props => {
+  const {
+    // Base
+    isLoading,
+    totalCount,
+    pagingCount,
+    pagingIndex,
+    // ==========================================
+    // State
+    transactionList,
+    // ==========================================
+    // Function
+    handlePaging
+  } = props;
+
+  if (isLoading) return <Loading />;
+
+  return (
+    <table className="table table-with-action is-hoverable">
+      <thead>
+        <tr>
+          <th>Pelanggan</th>
+          <th>Detail Outstanding</th>
+          <th>Cicilan</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {transactionList.length > 0 ? (
+          transactionList.map(item => {
+            const {
+              outstandingId,
+              outstandingCustomerName,
+              outstandingValue,
+              outstandingDuration,
+              outstandingInterest
+            } = item;
+
+            return (
+              <tr key={outstandingId}>
+                <td>
+                  <div className="flex flex-as-column">
+                    <span>{outstandingCustomerName}</span>
+
+                    <span>Phone pending</span>
+                  </div>
+                </td>
+
+                <td>
+                  <div className="flex flex-as-column flex-g-2">
+                    {item.outstandingDetail.map(child => {
+                      const {
+                        bikeStockPlateNumber,
+                        bikeStockVendor,
+                        bikeStockBrand,
+                        bikeStockSource,
+                        bikeStockSourceId
+                      } = child;
+
+                      return (
+                        <div
+                          key={bikeStockPlateNumber}
+                          className="flex flex-g-1"
+                        >
+                          <strong>{bikeStockPlateNumber}</strong>
+                          <span>
+                            {bikeStockBrand} ({bikeStockVendor})
+                          </span>
+                          {bikeStockSourceId === '1' ? (
+                            <span className="tag is-warning">
+                              {bikeStockSource}
+                            </span>
+                          ) : bikeStockSourceId === '2' ? (
+                            <span className="tag is-success">
+                              {bikeStockSource}
+                            </span>
+                          ) : (
+                            <span className="tag is-dark">
+                              {bikeStockSource}
+                            </span>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </td>
+
+                <td>
+                  Rp{' '}
+                  {numeral(
+                    outstandingValue / outstandingDuration + outstandingInterest
+                  ).format('0,0')}
+                </td>
+
+                <td>
+                  <div className="flex flex-g-1">
+                    <Link
+                      type="button"
+                      className="button is-info"
+                      to={`/outstandingform/${outstandingId}`}
+                    >
+                      <i className="fal fa-search" />
+                    </Link>
+                  </div>
+                </td>
+              </tr>
+            );
+          })
+        ) : (
+          <tr>
+            <td colSpan="2">No Data</td>
+          </tr>
+        )}
+      </tbody>
+      <tfoot>
+        <tr>
+          <th colSpan="4">
+            <TableFootPaging
+              totalCount={totalCount}
+              pagingCount={pagingCount}
+              pagingIndex={pagingIndex}
+              handlePaging={handlePaging}
+            />
+          </th>
+        </tr>
+      </tfoot>
+    </table>
+  );
 };
 
 export default OutstandingTable;

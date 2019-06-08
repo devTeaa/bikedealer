@@ -1,18 +1,12 @@
 import React, { Component } from 'react';
-import moment from 'moment';
-import numeral from 'numeral';
-// import _ from 'lodash';
+import { Link } from 'react-router-dom';
 
 import graphQLClient from '../../config';
-import { ShowSuccess, ShowError } from '../../components/Message';
-import { HandleError, ValidationError } from '../../components/Error';
-import * as Regex from '../../components/Regex';
-import OutstandingSteps from '../../components/Outstanding/OutstandingSteps';
-import OutstandingCustomerTable from '../../components/Outstanding/OutstandingCustomerTable';
-import OutstandingCustomerDetail from '../../components/Outstanding/OutstandingCustomerDetail';
-import OutstandingBikeStockTable from '../../components/Outstanding/OutstandingBikeStockTable';
-import OutstandingBikeStockSelectedTable from '../../components/Outstanding/OutstandingBikeStockSelectedTable';
-import OutstandingDetail from '../../components/Outstanding/OutstandingDetail';
+import { ShowError } from '../../components/Message';
+import { HandleError } from '../../components/Error';
+// import * as Regex from '../../components/Regex';
+import OutstandingTable from '../../components/Outstanding/OutstandingTable';
+import { handlePaging } from '../../components/Table/TableFootPaging';
 
 class Outstanding extends Component {
   constructor() {
@@ -21,228 +15,93 @@ class Outstanding extends Component {
     this.state = {
       // Base
       isLoading: false,
-      outStandingStep: 0,
+      pagingIndex: 0,
+      pagingCount: 1,
+      totalCount: 0,
       // ==========================================
-      // =====================
-      // State Customer
-      customerSearch: '',
-      customerList: [],
-      // =====================
-      // StateBikeStock
-      bikeStockSearch: '',
-      bikeStockList: [],
-      // =====================
       // State
-      outstandingId: 0,
-      // outstandingTransactionId: 0,
-      outstandingCustomerId: 0,
-      outstandingDuration: 0,
-      outstandingValue: 0,
-      outstandingInterest: 0,
-      outstandingBillEveryMonth: 0,
-      outstandingDueDate: moment().format('D'),
-      outstandingDetail: []
+      transactionList: []
+      // ==========================================
+      // Function
     };
 
-    this.handleChange = this.handleChange.bind(this);
-    this.handlePrevStep = this.handlePrevStep.bind(this);
-    this.handleNextStep = this.handleNextStep.bind(this);
-    this.handleSubmit = this.handleSubmit.bind(this);
-
-    // Customer
-    this.handleSelectCustomer = this.handleSelectCustomer.bind(this);
-
-    // Bike Stock
-    this.handleSelectBikeStock = this.handleSelectBikeStock.bind(this);
-    this.handleRemoveBikeStockDetail = this.handleRemoveBikeStockDetail.bind(
-      this
-    );
+    this.handlePaging = this.handlePaging.bind(this);
   }
 
   async componentDidMount() {
     this.setState({ isLoading: true });
 
     try {
-      await this.populateCustomer();
-      await this.populateBikeStock();
-
-      const {
-        match: {
-          params: { id }
-        }
-      } = this.props;
-      if (id) {
-        this.setState({ outstandingId: id, outStandingStep: 2 });
-        await this.populateOutstanding(id);
-      }
+      this.populateOutstanding();
     } catch (ex) {
-      // ShowError(HandleError(ex));
+      ShowError(HandleError(ex));
     }
 
     this.setState({ isLoading: false });
   }
 
-  async populateCustomer(customerFilter = '') {
+  async populateOutstanding(pagingIndex = 0) {
     return new Promise(async (resolve, reject) => {
       try {
-        const customerQuery = `
-        query CustomersConnection($first: Int!, $offset: Int!) {
-          customersConnection(first: $first, offset: $offset, isActive: true) {
-            customers {
-              customerId: id,
-              customerName: name,
-              customerAddress: address,
-              customerIdentityNumber: identity_number
+        const { pagingCount } = this.state;
+
+        const query = `
+        query TransactionsConnection($first: Int!, $offset: Int!) {
+          transactionsConnection(first: $first, offset: $offset, isActive: true) {
+            totalCount,
+            transactions {
+              id,
+              value,
+              duration,
+              interest,
+              due_day_date,
+              customer {
+                name,
+              },
+              transaction_detail {
+                id,
+                stock {
+                  plate_number,
+                  brand {
+                    name,
+                    vendor {
+                      name
+                    }
+                  },
+                  source {
+                    id,
+                    description
+                  }
+                }
+              }
             }
           }
         }
       `;
 
         const {
-          customersConnection: { customers: customerList }
-        } = await graphQLClient.request(customerQuery, {
-          first: 10,
-          offset: 0
+          transactionsConnection: { totalCount, transactions }
+        } = await graphQLClient.request(query, {
+          first: pagingCount,
+          offset: pagingCount * pagingIndex
         });
 
-        console.log(customerFilter);
-
-        this.setState({ customerList });
-
-        resolve('Completed');
-      } catch (ex) {
-        reject(ex);
-      }
-    });
-  }
-
-  async populateBikeStock() {
-    return new Promise(async (resolve, reject) => {
-      try {
-        const bikeStockQuery = `
-         query StocksConnection($first: Int!, $offset: Int!) {
-            stocksConnection(first: $first, offset: $offset, isActive: true) {
-              stocks {
-                id,
-                plate_number,
-                buy,
-                sell,
-                brand {
-                  name,
-                  vendor {
-                    name
-                  }
-                },
-                source {
-                  id,
-                  description
-                }
-              }
-            }
-          }
-        `;
-
-        const {
-          stocksConnection: { stocks }
-        } = await graphQLClient.request(bikeStockQuery, {
-          first: 10,
-          offset: 0
-        });
-
-        const bikeStockList = stocks.map(item => ({
-          bikeStockId: item.id,
-          bikeStockPlateNumber: item.plate_number,
-          bikeStockBuy: item.buy,
-          bikeStockSell: item.sell,
-          bikeStockBrand: item.brand.name,
-          bikeStockVendor: item.brand.vendor.name,
-          bikeStockSourceId: item.source.id,
-          bikeStockSource: item.source.description
-        }));
-
-        this.setState({ bikeStockList });
-
-        resolve('Completed');
-      } catch (ex) {
-        reject(ex);
-      }
-    });
-  }
-
-  async populateOutstanding(outstandingId) {
-    return new Promise(async (resolve, reject) => {
-      try {
-        const transactionQuery = `
-         query TransactionsConnection($first: Int!, $offset: Int!) {
-            transactionsConnection(first: $first, offset: $offset, isActive: true) {
-              transactions {
-                id,
-                value,
-                duration,
-                interest,
-                due_day_date,
-                customer {
-                  id
-                },
-                transaction_detail {
-                  id,
-                  stock {
-                    id,
-                    plate_number,
-                    buy,
-                    sell,
-                    brand {
-                      name,
-                      vendor {
-                        name
-                      }
-                    },
-                    source {
-                      id,
-                      description
-                    }
-                  }
-                }
-              }
-            }
-          }
-        `;
-
-        console.log(outstandingId);
-
-        const {
-          transactionsConnection: { transactions }
-        } = await graphQLClient.request(transactionQuery, {
-          first: 1,
-          offset: 8
-        });
-
-        const transactionData = transactions.map(item => ({
+        const transactionList = transactions.map(item => ({
           outstandingId: item.id,
-          outstandingCustomerId: item.customer.id,
-          outstandingDuration: item.duration,
           outstandingValue: item.value,
           outstandingInterest: item.interest,
-          outstandingDueDate: item.due_day_date,
-          outstandingBillEveryMonth: item.value / item.duration + item.interest,
+          outstandingDuration: item.duration,
+          outstandingCustomerName: item.customer.name,
           outstandingDetail: item.transaction_detail.map(child => ({
-            id: child.id,
-            bikeStockId: child.stock.id,
             bikeStockPlateNumber: child.stock.plate_number,
-            bikeStockBuy: child.stock.buy,
-            bikeStockSell: child.stock.sell,
             bikeStockBrand: child.stock.brand.name,
             bikeStockVendor: child.stock.brand.vendor.name,
             bikeStockSourceId: child.stock.source.id,
             bikeStockSource: child.stock.source.description
           }))
-        }))[0];
+        }));
 
-        console.log(transactionData);
-
-        this.setState({
-          ...transactionData
-        });
+        this.setState({ totalCount, transactionList });
 
         resolve('Completed');
       } catch (ex) {
@@ -251,219 +110,20 @@ class Outstanding extends Component {
     });
   }
 
-  async handleChange(e) {
-    this.setState({ [e.target.name]: e.target.value });
-
-    if (e.target.name === 'outstandingDuration') {
-      const { outstandingValue } = this.state;
-
-      const outstandingInterest =
-        ((outstandingValue / parseInt(e.target.value, 10)) * 30) / 100;
-
-      const outstandingBillEveryMonth =
-        outstandingValue / parseInt(e.target.value, 10) + outstandingInterest;
-
-      this.setState({ outstandingInterest, outstandingBillEveryMonth });
-    } else if (e.target.name === 'outstandingBillEveryMonth') {
-      const { outstandingValue, outstandingDuration } = this.state;
-
-      const outstandingInterest = Math.ceil(
-        (outstandingValue / outstandingDuration -
-          numeral(e.target.value).value()) *
-          -1
-      );
-
-      this.setState({ outstandingInterest });
-    } else if (e.target.name === 'outstandingInterest') {
-      const { outstandingValue, outstandingDuration } = this.state;
-
-      const outstandingBillEveryMonth = Math.ceil(
-        outstandingValue / outstandingDuration + numeral(e.target.value).value()
-      );
-
-      this.setState({ outstandingBillEveryMonth });
-    }
-  }
-
-  // #region 1. Select Customer
-
-  handleSelectCustomer(data) {
-    this.setState({ outstandingCustomerId: data.customerId });
-  }
-
-  // #endregion
-
-  // #region 2. Select Bike Stock
-
-  handleSelectBikeStock(data) {
-    const { outstandingDetail } = this.state;
-
-    outstandingDetail.push(data);
-
-    this.setState({ outstandingDetail });
-  }
-
-  handleRemoveBikeStockDetail(data) {
-    const { outstandingDetail } = this.state;
-
-    this.setState({
-      outstandingDetail: outstandingDetail.filter(item => item !== data)
-    });
-  }
-
-  // #endregion
-
-  handleNextStep() {
-    try {
-      const {
-        outstandingCustomerId,
-        outstandingDuration,
-        outstandingInterest,
-        outstandingDetail
-      } = this.state;
-      let { outStandingStep } = this.state;
-
-      const errorList = [];
-
-      if (outStandingStep === 0) {
-        if (!outstandingCustomerId) errorList.push('Harus pilih pelanggan');
-      } else if (outStandingStep === 1) {
-        if (outstandingDetail.length === 0)
-          errorList.push('Harus memilih 1 motor');
-
-        // console.log(_.uniq(outstandingDetail.map(x => x.bikeStockSourceId)));
-      }
-
-      if (outStandingStep === 1) {
-        const outstandingValue = outstandingDetail
-          .map(item => item.bikeStockSell)
-          .reduce((acc, val) => acc + val);
-
-        if (outstandingDuration && outstandingInterest) {
-          const outstandingBillEveryMonth =
-            outstandingValue / outstandingDuration + outstandingInterest;
-
-          this.setState({ outstandingBillEveryMonth });
-        }
-
-        this.setState({ outstandingValue });
-      }
-
-      if (errorList.length > 0) throw new ValidationError(errorList);
-      outStandingStep += 1;
-
-      this.setState({ outStandingStep });
-    } catch (ex) {
-      ShowError(HandleError(ex));
-    }
-  }
-
-  handlePrevStep() {
-    let { outStandingStep } = this.state;
-
-    outStandingStep -= 1;
-
-    this.setState({ outStandingStep });
-  }
-
-  async handleSubmit() {
+  async handlePaging(command) {
     this.setState({ isLoading: true });
 
     try {
-      const {
-        outstandingId,
-        // outstandingTransactionId,
-        outstandingCustomerId,
-        outstandingDuration,
-        outstandingValue,
-        outstandingInterest,
-        outstandingDueDate,
-        outstandingDetail
-      } = this.state;
+      const { pagingCount, totalCount } = this.state;
+      let { pagingIndex } = this.state;
 
-      const query = outstandingId
-        ? `
-          mutation UpdateTransaction(
-              $outstandingId: ID!, 
-              $outstandingTransactionType: ID!, 
-              $outstandingCustomerId: ID!, 
-              $outstandingDuration: Int!, 
-              $outstandingValue: Int!, 
-              $outstandingInterest: Int!, 
-              $outstandingDueDate: String!, 
-              $outstandingDetail: [TransactionDetailInput!]
-            ) {
-            updateTransaction(
-              id: $outstandingId, 
-              transactionTypeId: $outstandingTransactionType,
-              customerId: $outstandingCustomerId, 
-              value: $outstandingValue, 
-              duration: $outstandingDuration, 
-              interest: $outstandingInterest, 
-              dueDayDate: $outstandingDueDate,
-              transactionDetail: $outstandingDetail,
-            ) { id }
-          }
-        `
-        : `
-          mutation CreateTransaction(
-              $outstandingTransactionType: ID!, 
-              $outstandingCustomerId: ID!, 
-              $outstandingDuration: Int!, 
-              $outstandingValue: Int!, 
-              $outstandingInterest: Int!, 
-              $outstandingDueDate: String!, 
-              $outstandingDetail: [TransactionDetailInput!]
-            ) {
-            createTransaction(
-              transactionTypeId: $outstandingTransactionType,
-              customerId: $outstandingCustomerId, 
-              value: $outstandingValue, 
-              duration: $outstandingDuration, 
-              interest: $outstandingInterest, 
-              dueDayDate: $outstandingDueDate,
-              transactionDetail: $outstandingDetail,
-            ) { id }
-          }
-        `;
+      pagingIndex = handlePaging(command, totalCount, pagingCount, pagingIndex);
 
-      const errorList = [];
-      if (Regex.ValidateNumber(outstandingCustomerId))
-        errorList.push('Pelanggan tidak boleh kosong');
-
-      if (Regex.ValidateNumber(outstandingDuration))
-        errorList.push('Durasi Outstanding tidak boleh kosong');
-
-      if (Regex.ValidateNumber(numeral(outstandingValue).value()))
-        errorList.push('Nilai total jual tidak boleh kosong');
-
-      if (Regex.ValidateNumber(numeral(outstandingInterest).value()))
-        errorList.push('Bunga Outstanding tidak boleh kosong');
-
-      if (Regex.ValidateNumber(outstandingDueDate))
-        errorList.push('Tanggal jatuh tempo tidak boleh kosong');
-
-      if (outstandingDetail.length === 0)
-        errorList.push('Detail motor tidak boleh kosong');
-
-      if (errorList.length > 0) throw new ValidationError(errorList);
-
-      await graphQLClient.request(query, {
-        outstandingId: parseInt(outstandingId, 10),
-        outstandingCustomerId: parseInt(outstandingCustomerId, 10),
-        outstandingTransactionType: parseInt(outstandingCustomerId, 10),
-        outstandingValue: numeral(outstandingValue).value(),
-        outstandingDuration: parseInt(outstandingDuration, 10),
-        outstandingInterest: numeral(outstandingInterest).value(),
-        // outstandingDueDate: parseInt(outstandingDueDate, 10),
-        outstandingDueDate,
-        outstandingDetail: outstandingDetail.map(item => ({
-          transaction_id: parseInt(item.id, 10),
-          stock_id: item.bikeStockId
-        }))
+      this.setState({
+        pagingIndex
       });
 
-      ShowSuccess(`Berhasil ${outstandingId} ? 'update' : 'tambah'} customer`);
+      await this.populateOutstanding(pagingIndex);
     } catch (ex) {
       ShowError(HandleError(ex));
     }
@@ -475,126 +135,35 @@ class Outstanding extends Component {
     const {
       // Base
       isLoading,
-      outStandingStep,
+      totalCount,
+      pagingCount,
+      pagingIndex,
       // ==========================================
-      // ====================
-      // State Customer
-      customerSearch,
-      customerList,
-      // State BikeStock
-      bikeStockSearch,
-      bikeStockList,
-      // ====================
-      outstandingId,
-      outstandingCustomerId,
-      outstandingDetail,
-      outstandingValue,
-      outstandingDuration,
-      outstandingInterest,
-      outstandingBillEveryMonth,
-      outstandingDueDate
+      // State
+      transactionList
     } = this.state;
 
     return (
-      <React.Fragment>
-        <OutstandingSteps
+      <div className="flex flex-as-column flex-g-1">
+        <div className="flex">
+          <Link className="button is-primary" to="/outstandingForm">
+            Form Outstanding
+          </Link>
+        </div>
+        <OutstandingTable
           // Base
           isLoading={isLoading}
-          stepActive={outStandingStep}
+          totalCount={totalCount}
+          pagingCount={pagingCount}
+          pagingIndex={pagingIndex}
           // ==========================================
           // State
-          outstandingId={outstandingId}
+          transactionList={transactionList}
           // ==========================================
           // Function
-          handlePrevStep={this.handlePrevStep}
-          handleNextStep={this.handleNextStep}
-          handleSubmit={this.handleSubmit}
+          handlePaging={this.handlePaging}
         />
-        {outStandingStep === 0 ? (
-          <div className="flex flex-as-column flex-g-2">
-            <OutstandingCustomerDetail
-              customerList={customerList}
-              outstandingCustomerId={outstandingCustomerId}
-            />
-            <OutstandingCustomerTable
-              // Base
-              isLoading={isLoading}
-              // ==========================================
-              // State
-              customerSearch={customerSearch}
-              customerList={customerList}
-              // ==========================================
-              // Function
-              handleChange={this.handleChange}
-              handleSelectCustomer={this.handleSelectCustomer}
-            />
-          </div>
-        ) : outStandingStep === 1 ? (
-          <div className="columns">
-            <div className="column flex flex-as-column flex-g-2">
-              <OutstandingBikeStockTable
-                // Base
-                isLoading={isLoading}
-                // ==========================================
-                // State
-                bikeStockSearch={bikeStockSearch}
-                bikeStockList={bikeStockList}
-                outstandingDetail={outstandingDetail}
-                // ==========================================
-                // Function
-                handleChange={this.handleChange}
-                handleAdd={this.handleSelectBikeStock}
-              />
-            </div>
-
-            <div className="column">
-              <OutstandingBikeStockSelectedTable
-                // Base
-                isLoading={isLoading}
-                // ==========================================
-                // State
-                outstandingDetail={outstandingDetail}
-                // ==========================================
-                // Function
-                handleRemove={this.handleRemoveBikeStockDetail}
-              />
-            </div>
-          </div>
-        ) : (
-          <React.Fragment>
-            <div className="columns">
-              <div className="column">
-                <OutstandingCustomerDetail
-                  customerList={customerList}
-                  outstandingCustomerId={outstandingCustomerId}
-                />
-              </div>
-
-              <div className="column">
-                <OutstandingDetail
-                  // State
-                  outstandingValue={outstandingValue}
-                  outstandingDuration={outstandingDuration}
-                  outstandingInterest={outstandingInterest}
-                  outstandingBillEveryMonth={outstandingBillEveryMonth}
-                  outstandingDueDate={outstandingDueDate}
-                  // ==========================================
-                  // Function
-                  handleChange={this.handleChange}
-                />
-              </div>
-            </div>
-            <OutstandingBikeStockSelectedTable
-              // Base
-              // ==========================================
-              isLoading={isLoading}
-              // ==========================================
-              // State
-              outstandingDetail={outstandingDetail}
-            />
-          </React.Fragment>
-        )}
-      </React.Fragment>
+      </div>
     );
   }
 }

@@ -1,10 +1,11 @@
+import AppUser from '../views/AppUser';
 import BikeStock from '../views/BikeStock';
 import Customer from '../views/Customer';
 import Home from '../views/Home';
+import OutstandingForm from '../views/Outstanding/OutstandingForm';
 import Spending from '../views/Spending';
 import VendorBrand from '../views/VendorBrand';
 import Outstanding from '../views/Outstanding';
-import AppUser from '../views/AppUser';
 
 const routes = [
   {
@@ -56,12 +57,19 @@ const routes = [
     menuIcon: 'fal fa-money-bill-alt'
   },
   {
-    url: '/outstanding/:id?',
+    url: '/outstanding',
     name: 'Oustanding',
     component: Outstanding,
     showOnHeader: true,
     menuLabel: 'Transaction',
     menuIcon: 'fal fa-credit-card-front'
+  },
+  {
+    url: '/outstandingForm/:id?',
+    name: 'Oustanding Form',
+    component: OutstandingForm,
+    showOnHeader: false,
+    menuLabel: false
   }
 ];
 
