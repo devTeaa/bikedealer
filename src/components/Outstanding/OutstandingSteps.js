@@ -7,19 +7,25 @@ const OutstandingSteps = props => {
   const stepsList = [
     {
       name: 'Pilih Pelanggan',
-      icon: 'fal fa-user'
+      icon: 'fal fa-user fa-xs'
     },
     {
       name: 'Pilih Kendaraan',
-      icon: 'fal fa-motorcycle'
+      icon: 'fal fa-motorcycle fa-xs'
     },
     {
       name: 'Konfirmasi',
-      icon: 'fal fa-receipt'
+      icon: 'fal fa-receipt fa-xs'
     }
   ];
 
-  const { stepActive, handlePrevStep, handleNextStep } = props;
+  const {
+    isLoading,
+    stepActive,
+    handlePrevStep,
+    handleNextStep,
+    handleSubmit
+  } = props;
 
   return (
     <div className="flex flex-as-column flex-g-1 m-b-1">
@@ -45,6 +51,24 @@ const OutstandingSteps = props => {
           <i className="fal fa-arrow-right" />
           Selanjutnya
         </button>
+
+        {stepActive === 2 ? (
+          <button
+            type="button"
+            disabled={isLoading}
+            className={
+              isLoading === 2
+                ? 'button is-primary text-with-icon m-l-auto is-loading'
+                : 'button is-primary text-with-icon m-l-auto'
+            }
+            onClick={() => handleSubmit()}
+          >
+            <i className="fal fa-check" />
+            Submit
+          </button>
+        ) : (
+          <React.Fragment />
+        )}
       </div>
       <ul className="steps is-large">
         {stepsList.map((item, index) => (

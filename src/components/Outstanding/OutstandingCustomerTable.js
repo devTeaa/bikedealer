@@ -30,7 +30,7 @@ const OutstandingCustomerTable = props => {
       {isLoading ? (
         <Loading />
       ) : (
-        <table className="table is-fullwidth">
+        <table className="table table-with-action is-fullwidth">
           <thead>
             <tr>
               <th>KTP</th>

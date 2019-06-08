@@ -6,8 +6,12 @@
   margin-top: 2rem;
 }
 
-.m-l-auto {
-  margin-left: auto;
+.m-r-1 {
+  margin-right: 1rem;
+}
+
+.m-r-2 {
+  margin-right: 2rem;
 }
 
 .m-b-1 {
@@ -16,4 +20,8 @@
 
 .m-b-2 {
   margin-bottom: 2rem;
+}
+
+.m-l-auto {
+  margin-left: auto;
 }

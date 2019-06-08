@@ -21,44 +21,64 @@ const OutstandingBikeStockSelectedTable = props => {
 
   return (
     <React.Fragment>
-      <h1 className="is-size-3">Motor yang dipilih</h1>
+      {handleRemove ? (
+        <h1 className="is-size-3 has-text-white">Motor yang dipilih</h1>
+      ) : (
+        <React.Fragment />
+      )}
 
-      <table className="table table-with-action is-fullwidth">
+      <table
+        className={
+          handleRemove
+            ? 'table m-t-1 table-with-action is-fullwidth'
+            : 'table is-fullwidth'
+        }
+      >
         <thead>
           <tr>
-            <th>No Plat</th>
-            <th>Brand Motor</th>
-            <th>Harga Beli</th>
-            <th>Harga Jual</th>
-            <th>Jenis Stock</th>
-            <th>Action</th>
+            <th>Detail Motor</th>
+            {handleRemove ? <th>Action</th> : <React.Fragment />}
           </tr>
         </thead>
         <tbody>
           {outstandingDetail.map(item => (
             <tr key={item.bikeStockId}>
-              <td>{item.bikeStockPlateNumber}</td>
-              <td>{`${item.bikeStockBrand} (${item.bikeStockVendor})`}</td>
-              <td>{numeral(item.bikeStockBuy).format('0,0')}</td>
-              <td>{numeral(item.bikeStockSell).format('0,0')}</td>
               <td>
-                {item.bikeStockSourceId === '1' ? (
-                  <span className="tag is-warning">Second</span>
-                ) : item.bikeStockSourceId === '2' ? (
-                  <span className="tag is-success">Baru</span>
-                ) : (
-                  <span className="tag is-dark">BPKB</span>
-                )}
+                <p className="flex flex-g-1">
+                  <strong>{item.bikeStockPlateNumber}</strong>
+                  <span>
+                    {item.bikeStockBrand} ({item.bikeStockVendor})
+                  </span>
+                </p>
+
+                <p className="p-t-2 flex flex-g-1">
+                  {item.bikeStockSourceId === '1' ? (
+                    <span className="tag is-warning">Second</span>
+                  ) : item.bikeStockSourceId === '2' ? (
+                    <span className="tag is-success">Baru</span>
+                  ) : (
+                    <span className="tag is-dark">BPKB</span>
+                  )}
+
+                  <span>
+                    <i className="fal fa-fa-money-bill-alt" />
+                    Rp. {numeral(item.bikeStockSell).format('0,0')}
+                  </span>
+                </p>
               </td>
-              <td>
-                <button
-                  type="button"
-                  className="button is-danger"
-                  onClick={() => handleRemove(item)}
-                >
-                  <i className="fal fa-times" />
-                </button>
-              </td>
+              {handleRemove ? (
+                <td>
+                  <button
+                    type="button"
+                    className="button is-danger"
+                    onClick={() => handleRemove(item)}
+                  >
+                    <i className="fal fa-times" />
+                  </button>
+                </td>
+              ) : (
+                <React.Fragment />
+              )}
             </tr>
           ))}
         </tbody>

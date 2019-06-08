@@ -2,10 +2,22 @@
   display: none;
 }
 
+.block {
+  display: block;
+}
+
 .hidden {
   visibility: hidden;
 }
 
 .text-with-icon > i {
   margin-right: 1rem;
+}
+
+.border-radius-4px {
+  border-radius: 4px;
+}
+
+.border-radius-8px {
+  border-radius: 8px;
 }

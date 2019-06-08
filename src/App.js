@@ -14,6 +14,7 @@ import './assets/css/base-padding.css';
 import './assets/css/base-style.css';
 import './assets/css/base-table.css';
 import './assets/css/modifier-bulma.css';
+import './assets/css/modifier-fontawesome.css';
 import { LoginProvider } from './context/LoginContext';
 import { getCookie } from './components/_prototype';
 import Login from './views/Login';

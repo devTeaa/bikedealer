@@ -32,11 +32,7 @@ const OutstandingBikeStockTable = props => {
       <table className="table table-with-action is-fullwidth">
         <thead>
           <tr>
-            <th>No Plat</th>
-            <th>Brand Motor</th>
-            <th>Harga Beli</th>
-            <th>Harga Jual</th>
-            <th>Jenis Stock</th>
+            <th>Detail Motor</th>
             <th>Action</th>
           </tr>
         </thead>
@@ -45,19 +41,30 @@ const OutstandingBikeStockTable = props => {
             filterOutDifferenceTwoArray(bikeStockList, outstandingDetail).map(
               item => (
                 <tr key={item.bikeStockId}>
-                  <td>{item.bikeStockPlateNumber}</td>
-                  <td>{`${item.bikeStockBrand} (${item.bikeStockVendor})`}</td>
-                  <td>{numeral(item.bikeStockBuy).format('0,0')}</td>
-                  <td>{numeral(item.bikeStockSell).format('0,0')}</td>
                   <td>
-                    {item.bikeStockSourceId === '1' ? (
-                      <span className="tag is-warning">Second</span>
-                    ) : item.bikeStockSourceId === '2' ? (
-                      <span className="tag is-success">Baru</span>
-                    ) : (
-                      <span className="tag is-dark">BPKB</span>
-                    )}
+                    <p className="flex flex-g-1">
+                      <strong>{item.bikeStockPlateNumber}</strong>
+                      <span>
+                        {item.bikeStockBrand} ({item.bikeStockVendor})
+                      </span>
+                    </p>
+
+                    <p className="p-t-2 flex flex-g-1">
+                      {item.bikeStockSourceId === '1' ? (
+                        <span className="tag is-warning">Second</span>
+                      ) : item.bikeStockSourceId === '2' ? (
+                        <span className="tag is-success">Baru</span>
+                      ) : (
+                        <span className="tag is-dark">BPKB</span>
+                      )}
+
+                      <span>
+                        <i className="fal fa-fa-money-bill-alt" />
+                        Rp. {numeral(item.bikeStockSell).format('0,0')}
+                      </span>
+                    </p>
                   </td>
+
                   <td>
                     <button
                       type="button"

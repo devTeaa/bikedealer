@@ -1,7 +1,7 @@
 import React from 'react';
 
 const HorizontalInput = props => {
-  const { labelText, htmlForText, children } = props;
+  const { labelText, htmlForText, children, withAddOn } = props;
 
   return (
     <div className="field is-horizontal">
@@ -12,8 +12,15 @@ const HorizontalInput = props => {
       </div>
 
       <div className="field-body">
-        <div className="field">
+        <div className={withAddOn ? 'field has-addons' : 'field'}>
           <div className="control">{children}</div>
+          {withAddOn ? (
+            <div className="control">
+              <span className="button is-static">{withAddOn}</span>
+            </div>
+          ) : (
+            <React.Fragment />
+          )}
         </div>
       </div>
     </div>
