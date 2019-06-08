@@ -56,7 +56,7 @@ const routes = [
     menuIcon: 'fal fa-money-bill-alt'
   },
   {
-    url: '/outstanding',
+    url: '/outstanding/:id?',
     name: 'Oustanding',
     component: Outstanding,
     showOnHeader: true,

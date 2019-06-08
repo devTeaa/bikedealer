@@ -2,7 +2,7 @@ import React from 'react';
 import numeral from 'numeral';
 
 import Loading from '../Loading';
-import { filterOutDifferenceTwoArray } from '../_prototype';
+import { filterOutDifferenceTwoArrayBasedOn } from '../_prototype';
 
 const OutstandingBikeStockTable = props => {
   const {
@@ -38,45 +38,47 @@ const OutstandingBikeStockTable = props => {
         </thead>
         <tbody>
           {bikeStockList.length > 0 ? (
-            filterOutDifferenceTwoArray(bikeStockList, outstandingDetail).map(
-              item => (
-                <tr key={item.bikeStockId}>
-                  <td>
-                    <p className="flex flex-g-1">
-                      <strong>{item.bikeStockPlateNumber}</strong>
-                      <span>
-                        {item.bikeStockBrand} ({item.bikeStockVendor})
-                      </span>
-                    </p>
+            filterOutDifferenceTwoArrayBasedOn(
+              bikeStockList,
+              outstandingDetail,
+              'bikeStockId'
+            ).map(item => (
+              <tr key={item.bikeStockId}>
+                <td>
+                  <p className="flex flex-g-1">
+                    <strong>{item.bikeStockPlateNumber}</strong>
+                    <span>
+                      {item.bikeStockBrand} ({item.bikeStockVendor})
+                    </span>
+                  </p>
 
-                    <p className="p-t-2 flex flex-g-1">
-                      {item.bikeStockSourceId === '1' ? (
-                        <span className="tag is-warning">Second</span>
-                      ) : item.bikeStockSourceId === '2' ? (
-                        <span className="tag is-success">Baru</span>
-                      ) : (
-                        <span className="tag is-dark">BPKB</span>
-                      )}
+                  <p className="p-t-2 flex flex-g-1">
+                    {item.bikeStockSourceId === '1' ? (
+                      <span className="tag is-warning">Second</span>
+                    ) : item.bikeStockSourceId === '2' ? (
+                      <span className="tag is-success">Baru</span>
+                    ) : (
+                      <span className="tag is-dark">BPKB</span>
+                    )}
 
-                      <span>
-                        <i className="fal fa-fa-money-bill-alt" />
-                        Rp. {numeral(item.bikeStockSell).format('0,0')}
-                      </span>
-                    </p>
-                  </td>
+                    <span>
+                      <i className="fal fa-fa-money-bill-alt" />
+                      Rp. {numeral(item.bikeStockSell).format('0,0')}
+                    </span>
+                  </p>
+                </td>
 
-                  <td>
-                    <button
-                      type="button"
-                      className="button is-info"
-                      onClick={() => handleAdd(item)}
-                    >
-                      <i className="fal fa-check" />
-                    </button>
-                  </td>
-                </tr>
-              )
-            )
+                <td>
+                  <button
+                    type="button"
+                    className="button is-info"
+                    onClick={() => handleAdd(item)}
+                  >
+                    <i className="fal fa-check" />
+                  </button>
+                </td>
+              </tr>
+            ))
           ) : (
             <tr>
               <td colSpan="4">No Data</td>

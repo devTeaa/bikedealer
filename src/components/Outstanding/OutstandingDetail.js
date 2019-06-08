@@ -10,6 +10,7 @@ const OutstandingDetail = props => {
     outstandingValue,
     outstandingDuration,
     outstandingInterest,
+    outstandingBillEveryMonth,
     outstandingDueDate,
     // ==========================================
     // Function
@@ -28,7 +29,9 @@ const OutstandingDetail = props => {
           type="text"
           disabled
           readOnly
-          value={numeral(outstandingValue).format('0,0')}
+          value={
+            outstandingValue ? numeral(outstandingValue).format('0,0') : ''
+          }
         />
       </HorizontalInput>
 
@@ -41,8 +44,28 @@ const OutstandingDetail = props => {
           name="outstandingDuration"
           className="input"
           type="text"
-          value={outstandingDuration}
+          value={outstandingDuration || ''}
           onChange={handleChange}
+        />
+      </HorizontalInput>
+
+      <HorizontalInput
+        labelText="Cicilan sebelum bunga"
+        htmlForText="cleanOutstandingBillEveryMonth"
+        withAddOn="per bulan"
+      >
+        <input
+          className="input"
+          type="text"
+          disabled
+          readOnly
+          value={
+            outstandingValue && outstandingDuration
+              ? numeral(
+                  numeral(outstandingValue).value() / outstandingDuration
+                ).format('0,0')
+              : ''
+          }
         />
       </HorizontalInput>
 
@@ -55,21 +78,26 @@ const OutstandingDetail = props => {
           name="outstandingInterest"
           className="input"
           type="text"
-          value={numeral(outstandingInterest).format('0,0')}
+          value={
+            outstandingInterest
+              ? numeral(outstandingInterest).format('0,0')
+              : ''
+          }
           onChange={handleChange}
         />
       </HorizontalInput>
 
       <HorizontalInput labelText="Pembayaran per bulan" htmlForText="">
         <input
+          name="outstandingBillEveryMonth"
           className="input"
           type="text"
-          disabled
-          readOnly
-          value={numeral(
-            numeral(outstandingValue).value() / outstandingDuration +
-              numeral(outstandingInterest).value()
-          ).format('0,0')}
+          value={
+            outstandingBillEveryMonth
+              ? numeral(outstandingBillEveryMonth).format('0,0')
+              : ''
+          }
+          onChange={handleChange}
         />
       </HorizontalInput>
 

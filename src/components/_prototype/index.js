@@ -6,6 +6,12 @@ function filterOutDifferenceTwoArray(firstArray, secondArray) {
   return firstArray.filter(item => secondArray.indexOf(item) < 0);
 }
 
+function filterOutDifferenceTwoArrayBasedOn(firstArray, secondArray, keyName) {
+  return firstArray.filter(
+    item => secondArray.map(child => child[keyName]).indexOf(item[keyName]) < 0
+  );
+}
+
 function getCookie(name) {
   const value = `; ${document.cookie}`;
   const parts = value.split(`; ${name}=`);
@@ -18,4 +24,9 @@ function getCookie(name) {
 }
 
 // eslint-disable-next-line import/prefer-default-export
-export { arrayValueWhereInt, filterOutDifferenceTwoArray, getCookie };
+export {
+  arrayValueWhereInt,
+  filterOutDifferenceTwoArray,
+  filterOutDifferenceTwoArrayBasedOn,
+  getCookie
+};

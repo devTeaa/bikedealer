@@ -20,8 +20,14 @@ const OutstandingSteps = props => {
   ];
 
   const {
+    // Base
     isLoading,
     stepActive,
+    // ==========================================
+    // State
+    outstandingId,
+    // ==========================================
+    // Function
     handlePrevStep,
     handleNextStep,
     handleSubmit
@@ -64,7 +70,7 @@ const OutstandingSteps = props => {
             onClick={() => handleSubmit()}
           >
             <i className="fal fa-check" />
-            Submit
+            {outstandingId ? 'Update' : 'Submit'}
           </button>
         ) : (
           <React.Fragment />
