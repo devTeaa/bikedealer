@@ -428,8 +428,8 @@ class VendorBrand extends Component {
     } = this.state;
 
     return (
-      <div className="columns">
-        <div className="column is-4 flex flex-as-column flex-g-1">
+      <div className="columns is-desktop">
+        <div className="column is-4-desktop flex flex-as-column flex-g-1">
           <VendorForm
             // Base
             isLoading={isLoadingVendor}
@@ -459,7 +459,7 @@ class VendorBrand extends Component {
             handlePaging={this.handlePagingVendor}
           />
         </div>
-        <div className="column is-offset-1 flex flex-as-column flex-g-1">
+        <div className="column is-offset-1-desktop flex flex-as-column flex-g-1">
           <BrandForm
             // Base
             isLoading={isLoadingBrand}

@@ -2,10 +2,14 @@ import AppUser from '../views/AppUser';
 import BikeStock from '../views/BikeStock';
 import Customer from '../views/Customer';
 import Home from '../views/Home';
+import Outstanding from '../views/Outstanding';
 import OutstandingForm from '../views/Outstanding/OutstandingForm';
 import Spending from '../views/Spending';
 import VendorBrand from '../views/VendorBrand';
-import Outstanding from '../views/Outstanding';
+import PawnForm from '../views/Pawn/PawnForm';
+
+const Master = 'Master';
+const Transaction = 'Transaction';
 
 const routes = [
   {
@@ -21,7 +25,7 @@ const routes = [
     name: 'Customer',
     component: Customer,
     showOnHeader: true,
-    menuLabel: 'Master',
+    menuLabel: Master,
     menuIcon: 'fal fa-user'
   },
   {
@@ -29,7 +33,7 @@ const routes = [
     name: 'Vendor & Brand',
     component: VendorBrand,
     showOnHeader: true,
-    menuLabel: 'Master',
+    menuLabel: Master,
     menuIcon: 'fal fa-store-alt'
   },
   {
@@ -37,7 +41,7 @@ const routes = [
     name: 'Bike Stock',
     component: BikeStock,
     showOnHeader: true,
-    menuLabel: 'Master',
+    menuLabel: Master,
     menuIcon: 'fal fa-motorcycle'
   },
   {
@@ -45,7 +49,7 @@ const routes = [
     name: 'App User',
     component: AppUser,
     showOnHeader: true,
-    menuLabel: 'Master',
+    menuLabel: Master,
     menuIcon: 'fal fa-user-circle'
   },
   {
@@ -53,7 +57,7 @@ const routes = [
     name: 'Spending',
     component: Spending,
     showOnHeader: true,
-    menuLabel: 'Transaction',
+    menuLabel: Transaction,
     menuIcon: 'fal fa-money-bill-alt'
   },
   {
@@ -61,7 +65,7 @@ const routes = [
     name: 'Oustanding',
     component: Outstanding,
     showOnHeader: true,
-    menuLabel: 'Transaction',
+    menuLabel: Transaction,
     menuIcon: 'fal fa-credit-card-front'
   },
   {
@@ -70,6 +74,14 @@ const routes = [
     component: OutstandingForm,
     showOnHeader: false,
     menuLabel: false
+  },
+  {
+    url: '/pawnForm/:id?',
+    name: 'Pawn Form',
+    component: PawnForm,
+    showOnHeader: true,
+    menuLabel: Transaction,
+    menuIcon: 'fal fa-balance-scale'
   }
 ];
 

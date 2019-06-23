@@ -216,8 +216,8 @@ class Spending extends Component {
     } = this.state;
 
     return (
-      <div className="columns">
-        <div className="column is-4">
+      <div className="columns is-desktop">
+        <div className="column is-4-desktop">
           <SpendingForm
             // Base
             isLoading={isLoading}
@@ -236,7 +236,7 @@ class Spending extends Component {
             handleClear={this.handleClear}
           />
         </div>
-        <div className="column is-offset-1">
+        <div className="column is-offset-1-desktop">
           <SpendingTable
             // Base
             isLoading={isLoading}

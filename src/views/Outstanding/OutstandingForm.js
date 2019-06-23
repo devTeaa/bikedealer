@@ -7,9 +7,10 @@ import graphQLClient from '../../config';
 import { ShowSuccess, ShowError } from '../../components/Message';
 import { HandleError, ValidationError } from '../../components/Error';
 import * as Regex from '../../components/Regex';
+
+import CustomerDetail from '../../components/Customer/CustomerDetail';
+import CustomerSearchTable from '../../components/Customer/CustomerSearchTable';
 import OutstandingSteps from '../../components/Outstanding/OutstandingSteps';
-import OutstandingCustomerTable from '../../components/Outstanding/OutstandingCustomerTable';
-import OutstandingCustomerDetail from '../../components/Outstanding/OutstandingCustomerDetail';
 import OutstandingBikeStockTable from '../../components/Outstanding/OutstandingBikeStockTable';
 import OutstandingBikeStockSelectedTable from '../../components/Outstanding/OutstandingBikeStockSelectedTable';
 import OutstandingDetail from '../../components/Outstanding/OutstandingDetail';
@@ -63,7 +64,6 @@ class OutstandingForm extends Component {
     this.setState({ isLoading: true });
 
     try {
-      await this.populateCustomer();
       await this.populateBikeStock();
 
       const {
@@ -76,44 +76,10 @@ class OutstandingForm extends Component {
         await this.populateOutstanding(id);
       }
     } catch (ex) {
-      // ShowError(HandleError(ex));
+      ShowError(HandleError(ex));
     }
 
     this.setState({ isLoading: false });
-  }
-
-  async populateCustomer(customerFilter = '') {
-    return new Promise(async (resolve, reject) => {
-      try {
-        const customerQuery = `
-        query CustomersConnection($first: Int!, $offset: Int!) {
-          customersConnection(first: $first, offset: $offset, isActive: true) {
-            customers {
-              customerId: id,
-              customerName: name,
-              customerAddress: address,
-              customerIdentityNumber: identity_number
-            }
-          }
-        }
-      `;
-
-        const {
-          customersConnection: { customers: customerList }
-        } = await graphQLClient.request(customerQuery, {
-          first: 10,
-          offset: 0
-        });
-
-        console.log(customerFilter);
-
-        this.setState({ customerList });
-
-        resolve('Completed');
-      } catch (ex) {
-        reject(ex);
-      }
-    });
   }
 
   async populateBikeStock() {
@@ -511,11 +477,11 @@ class OutstandingForm extends Component {
         />
         {outStandingStep === 0 ? (
           <div className="flex flex-as-column flex-g-2">
-            <OutstandingCustomerDetail
+            <CustomerDetail
               customerList={customerList}
-              outstandingCustomerId={outstandingCustomerId}
+              selectedCustomerId={outstandingCustomerId}
             />
-            <OutstandingCustomerTable
+            <CustomerSearchTable
               // Base
               isLoading={isLoading}
               // ==========================================
@@ -563,9 +529,9 @@ class OutstandingForm extends Component {
           <React.Fragment>
             <div className="columns">
               <div className="column">
-                <OutstandingCustomerDetail
+                <CustomerDetail
                   customerList={customerList}
-                  outstandingCustomerId={outstandingCustomerId}
+                  selectedCustomerId={outstandingCustomerId}
                 />
               </div>
 

@@ -233,8 +233,8 @@ class Customer extends Component {
     } = this.state;
 
     return (
-      <div className="columns">
-        <div className="column is-4">
+      <div className="columns is-desktop">
+        <div className="column is-4-desktop">
           <CustomerForm
             // Base
             isLoading={isLoading}
@@ -253,7 +253,7 @@ class Customer extends Component {
             handleDelete={this.handleDelete}
           />
         </div>
-        <div className="column is-offset-1">
+        <div className="column is-offset-1-desktop">
           <CustomerTable
             // Base
             isLoading={isLoading}

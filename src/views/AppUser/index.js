@@ -226,8 +226,8 @@ class AppUser extends Component {
     } = this.state;
 
     return (
-      <div className="columns">
-        <div className="column is-4">
+      <div className="columns is-desktop">
+        <div className="column is-4-desktop">
           <AppUserForm
             // Base
             isLoading={isLoading}
@@ -245,7 +245,7 @@ class AppUser extends Component {
             handleDelete={this.handleDelete}
           />
         </div>
-        <div className="column is-offset-1">
+        <div className="column is-offset-1-desktop">
           <AppUserTable
             // Base
             isLoading={isLoading}

@@ -256,16 +256,6 @@ class BikeStock extends Component {
 
       if (errorList.length > 0) throw new ValidationError(errorList);
 
-      console.log({
-        bikeStockId: parseInt(bikeStockId, 10),
-        bikeStockSourceId: parseInt(bikeStockSourceId, 10),
-        bikeStockBrandId: parseInt(bikeStockBrandId, 10),
-        bikeStockVendorId: parseInt(bikeStockVendorId, 10),
-        bikeStockPlateNumber,
-        bikeStockBuy: numeral(bikeStockBuy).value(),
-        bikeStockSell: numeral(bikeStockSell).value()
-      });
-
       await graphQLClient.request(query, {
         bikeStockId: parseInt(bikeStockId, 10),
         bikeStockSourceId: parseInt(bikeStockSourceId, 10),
@@ -376,8 +366,8 @@ class BikeStock extends Component {
     } = this.state;
 
     return (
-      <div className="columns">
-        <div className="column is-4">
+      <div className="columns is-desktop">
+        <div className="column is-4-desktop">
           <BikeStockForm
             // Base
             isLoading={isLoading}
@@ -403,7 +393,7 @@ class BikeStock extends Component {
             handleClear={this.handleClear}
           />
         </div>
-        <div className="column is-offset-1">
+        <div className="column is-offset-1-desktop">
           <BikeStockTable
             // Base
             isLoading={isLoading}
