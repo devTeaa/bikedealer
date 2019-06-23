@@ -52,6 +52,7 @@ class OutstandingForm extends Component {
 
     // Customer
     this.handleSelectCustomer = this.handleSelectCustomer.bind(this);
+    this.handleSearchCustomer = this.handleSearchCustomer.bind(this);
 
     // Bike Stock
     this.handleSelectBikeStock = this.handleSelectBikeStock.bind(this);
@@ -80,6 +81,45 @@ class OutstandingForm extends Component {
     }
 
     this.setState({ isLoading: false });
+  }
+
+  async populateCustomer() {
+    return new Promise(async (resolve, reject) => {
+      try {
+        const query = `
+        query CustomersConnection($first: Int!, $offset: Int!, $filter: CustomerFilterInputType!) {
+          customersConnection(first: $first, offset: $offset, isActive: true, filter: $filter) {
+            customers {
+              customerId: id,
+              customerName: name,
+              customerAddress: address,
+              customerIdentityNumber: identity_number
+            }
+          }
+        }
+      `;
+
+        const { customerSearch } = this.state;
+
+        const {
+          customersConnection: { customers: customerList }
+        } = await graphQLClient.request(query, {
+          first: 10,
+          offset: 0,
+          filter: {
+            field: [],
+            operator: '',
+            value: customerSearch
+          }
+        });
+
+        this.setState({ customerList });
+
+        resolve('Completed');
+      } catch (ex) {
+        reject(ex);
+      }
+    });
   }
 
   async populateBikeStock() {
@@ -253,6 +293,21 @@ class OutstandingForm extends Component {
 
   handleSelectCustomer(data) {
     this.setState({ outstandingCustomerId: data.customerId });
+  }
+
+  async handleSearchCustomer(e) {
+    console.log('test');
+    e.preventDefault();
+
+    this.setState({ isLoading: true });
+
+    try {
+      await this.populateCustomer();
+    } catch (ex) {
+      ShowError(HandleError(ex));
+    }
+
+    this.setState({ isLoading: false });
   }
 
   // #endregion
@@ -492,6 +547,7 @@ class OutstandingForm extends Component {
               // Function
               handleChange={this.handleChange}
               handleSelectCustomer={this.handleSelectCustomer}
+              handleSearchCustomer={this.handleSearchCustomer}
             />
           </div>
         ) : outStandingStep === 1 ? (

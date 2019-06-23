@@ -57,18 +57,23 @@ class Customer extends Component {
     return new Promise(async (resolve, reject) => {
       try {
         const query = `
-        query CustomersConnection($first: Int!, $offset: Int!, $filter: CustomerFilterInputType!) {
-          customersConnection(first: $first, offset: $offset, isActive: true, filter: $filter) {
-            totalCount,
-            customers {
-              customerId: id,
-              customerName: name,
-              customerAddress: address,
-              customerIdentityNumber: identity_number
+          query CustomersConnection(
+            $first: Int!, 
+            $offset: Int!, 
+            $filter: CustomerFilterInputType
+            ) {
+            customersConnection(first: $first, offset: $offset, isActive: true, filter: $filter) {
+              totalCount,
+                customers {
+                customerId: id,
+                customerName: name,
+                customerAddress: address,
+                customerIdentityNumber: identity_number,
+                customerPhone: phone
+              }
             }
           }
-        }
-      `;
+        `;
 
         const { pagingCount, customerSearch } = this.state;
 
@@ -78,9 +83,9 @@ class Customer extends Component {
           first: pagingCount,
           offset: pagingIndex * pagingCount,
           filter: {
-            field: [],
-            operator: '',
-            value: customerSearch
+            field: ['name', 'address', 'identity_number', 'phone'],
+            operator: 'LIKE',
+            value: `%${customerSearch}%`
           }
         });
 
@@ -113,13 +118,35 @@ class Customer extends Component {
 
       const query = customerId
         ? `
-          mutation UpdateCustomer($customerId: ID!, $customerName: String!, $customerAddress: String!, $customerIdentityNumber: String!) {
-            updateCustomer(id: $customerId, name: $customerName, address: $customerAddress, identityNumber: $customerIdentityNumber) { id }
+          mutation UpdateCustomer(
+            $customerId: ID!, 
+            $customerName: String!, 
+            $customerAddress: String!, 
+            $customerPhone: String!,
+            $customerIdentityNumber: String!
+            ) {
+            updateCustomer(
+              id: $customerId, 
+              name: $customerName, 
+              address: $customerAddress, 
+              phone: $customerPhone, 
+              identityNumber: $customerIdentityNumber
+            ) { id }
           }
         `
         : `
-          mutation CreateCustomer($customerName: String!, $customerAddress: String!, $customerIdentityNumber: String!) {
-            createCustomer(name: $customerName, address: $customerAddress, identityNumber: $customerIdentityNumber) { id }
+          mutation CreateCustomer(
+            $customerName: String!, 
+            $customerAddress: String!, 
+            $customerPhone: String!, 
+            $customerIdentityNumber: String!
+            ) {
+            createCustomer(
+              name: $customerName, 
+              address: $customerAddress, 
+              phone: $customerPhone, 
+              identityNumber: $customerIdentityNumber
+            ) { id }
           }
         `;
 
@@ -142,7 +169,8 @@ class Customer extends Component {
         customerId: parseInt(customerId, 10),
         customerName,
         customerIdentityNumber,
-        customerAddress
+        customerAddress,
+        customerPhone
       });
 
       await this.populateCustomers();

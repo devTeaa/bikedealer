@@ -11,20 +11,23 @@ const CustomerSearchTable = props => {
     customerSearch,
     customerList,
     // Function
+    handleChange,
     handleSelectCustomer,
-    handleChange
+    handleSearchCustomer
   } = props;
 
   return (
     <React.Fragment>
-      <input
-        className="input"
-        name="customerSearch"
-        type="text"
-        value={customerSearch}
-        placeholder="Cari berdasarkan nama/ktp/alamat/no telpon"
-        onChange={handleChange}
-      />
+      <form onSubmit={handleSearchCustomer}>
+        <input
+          className="input"
+          name="customerSearch"
+          type="text"
+          value={customerSearch}
+          placeholder="Cari berdasarkan nama/ktp/alamat/no telpon"
+          onChange={handleChange}
+        />
+      </form>
 
       {isLoading ? (
         <Loading />
