@@ -22,6 +22,7 @@ class Customer extends Component {
       totalCount: 0,
       // ==========================================
       // State
+      customerSearch: '',
       customerId: 0,
       customerName: '',
       customerIdentityNumber: '',
@@ -35,6 +36,7 @@ class Customer extends Component {
     this.bindCustomer = this.bindCustomer.bind(this);
     this.handleClear = this.handleClear.bind(this);
     this.handleDelete = this.handleDelete.bind(this);
+    this.handleSearch = this.handleSearch.bind(this);
 
     this.handlePaging = this.handlePaging.bind(this);
   }
@@ -55,8 +57,8 @@ class Customer extends Component {
     return new Promise(async (resolve, reject) => {
       try {
         const query = `
-        query CustomersConnection($first: Int!, $offset: Int!) {
-          customersConnection(first: $first, offset: $offset, isActive: true) {
+        query CustomersConnection($first: Int!, $offset: Int!, $filter: CustomerFilterInputType!) {
+          customersConnection(first: $first, offset: $offset, isActive: true, filter: $filter) {
             totalCount,
             customers {
               customerId: id,
@@ -68,13 +70,18 @@ class Customer extends Component {
         }
       `;
 
-        const { pagingCount } = this.state;
+        const { pagingCount, customerSearch } = this.state;
 
         const {
           customersConnection: { totalCount, customers: customerList }
         } = await graphQLClient.request(query, {
           first: pagingCount,
-          offset: pagingIndex * pagingCount
+          offset: pagingIndex * pagingCount,
+          filter: {
+            field: [],
+            operator: '',
+            value: customerSearch
+          }
         });
 
         this.setState({ totalCount, customerList });
@@ -164,6 +171,20 @@ class Customer extends Component {
     });
   }
 
+  async handleSearch(e) {
+    e.preventDefault();
+
+    this.setState({ isLoading: true });
+
+    try {
+      await this.populateCustomers();
+    } catch (ex) {
+      ShowError(HandleError(ex));
+    }
+
+    this.setState({ isLoading: false });
+  }
+
   async handleDelete(data) {
     const isConfirm = await ShowConfirm('Apakah anda yakin ingin menghapus?');
     if (isConfirm) {
@@ -224,6 +245,7 @@ class Customer extends Component {
       pagingCount,
       pagingIndex,
       // ==========================================
+      customerSearch,
       customerId,
       customerName,
       customerIdentityNumber,
@@ -253,7 +275,7 @@ class Customer extends Component {
             handleDelete={this.handleDelete}
           />
         </div>
-        <div className="column is-offset-1-desktop">
+        <div className="column flex flex-as-column flex-g-1">
           <CustomerTable
             // Base
             isLoading={isLoading}
@@ -262,12 +284,15 @@ class Customer extends Component {
             pagingCount={pagingCount}
             // ==========================================
             // State
+            customerSearch={customerSearch}
             customerList={customerList}
             // ==========================================
             // Function
             bindCustomer={this.bindCustomer}
+            handleChange={this.handleChange}
             handleDelete={this.handleDelete}
             handlePaging={this.handlePaging}
+            handleSearch={this.handleSearch}
           />
         </div>
       </div>

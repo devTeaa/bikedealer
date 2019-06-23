@@ -12,77 +12,93 @@ const CustomerTable = props => {
     pagingIndex,
     // ==========================================
     // State
+    customerSearch,
     customerList,
     // ==========================================
     // Functions
     bindCustomer,
+    handleChange,
     handleDelete,
-    handlePaging
+    handlePaging,
+    handleSearch
   } = props;
 
-  if (isLoading) {
-    return <Loading />;
-  }
-
   return (
-    <table className="table table-with-action is-fullwidth">
-      <thead>
-        <tr>
-          <th>No KTP</th>
-          <th>Nama</th>
-          <th>Alamat</th>
-          <th>No Hp</th>
-          <th>Action</th>
-        </tr>
-      </thead>
-      <tbody>
-        {customerList.length > 0 ? (
-          customerList.map(item => (
-            <tr key={item.customerId}>
-              <td>{item.customerIdentityNumber}</td>
-              <td>{item.customerName}</td>
-              <td>{item.customerAddress}</td>
-              <td>{item.customerPhone}</td>
-              <td>
-                <div className="flex flex-g-1">
-                  <button
-                    type="button"
-                    className="button is-info"
-                    onClick={() => bindCustomer(item)}
-                  >
-                    <i className="fal fa-pencil-alt" />
-                  </button>
+    <React.Fragment>
+      <form onSubmit={e => handleSearch(e)}>
+        <input
+          name="customerSearch"
+          className="input"
+          type="text"
+          placeholder="Cari berdasarkan no ktp, nama, no telpon"
+          value={customerSearch}
+          onChange={handleChange}
+        />
+      </form>
 
-                  <button
-                    type="button"
-                    className="button is-danger"
-                    onClick={() => handleDelete(item)}
-                  >
-                    <i className="fal fa-times" />
-                  </button>
-                </div>
-              </td>
+      {isLoading ? (
+        <Loading />
+      ) : (
+        <table className="table table-with-action is-fullwidth">
+          <thead>
+            <tr>
+              <th>No KTP</th>
+              <th>Nama</th>
+              <th>Alamat</th>
+              <th>No Hp</th>
+              <th>Action</th>
             </tr>
-          ))
-        ) : (
-          <tr>
-            <td colSpan="5">No Data</td>
-          </tr>
-        )}
-      </tbody>
-      <tfoot>
-        <tr>
-          <th colSpan="5">
-            <TableFootPaging
-              totalCount={totalCount}
-              pagingCount={pagingCount}
-              pagingIndex={pagingIndex}
-              handlePaging={handlePaging}
-            />
-          </th>
-        </tr>
-      </tfoot>
-    </table>
+          </thead>
+          <tbody>
+            {customerList.length > 0 ? (
+              customerList.map(item => (
+                <tr key={item.customerId}>
+                  <td>{item.customerIdentityNumber}</td>
+                  <td>{item.customerName}</td>
+                  <td>{item.customerAddress}</td>
+                  <td>{item.customerPhone}</td>
+                  <td>
+                    <div className="flex flex-g-1">
+                      <button
+                        type="button"
+                        className="button is-info"
+                        onClick={() => bindCustomer(item)}
+                      >
+                        <i className="fal fa-pencil-alt" />
+                      </button>
+
+                      <button
+                        type="button"
+                        className="button is-danger"
+                        onClick={() => handleDelete(item)}
+                      >
+                        <i className="fal fa-times" />
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))
+            ) : (
+              <tr>
+                <td colSpan="5">No Data</td>
+              </tr>
+            )}
+          </tbody>
+          <tfoot>
+            <tr>
+              <th colSpan="5">
+                <TableFootPaging
+                  totalCount={totalCount}
+                  pagingCount={pagingCount}
+                  pagingIndex={pagingIndex}
+                  handlePaging={handlePaging}
+                />
+              </th>
+            </tr>
+          </tfoot>
+        </table>
+      )}
+    </React.Fragment>
   );
 };
 
