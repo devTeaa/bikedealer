@@ -13,83 +13,99 @@ const BikeStockTable = props => {
     pagingIndex,
     // ==========================================
     // State
+    bikeStockSearch,
     bikeStockList,
     // ==========================================
     // Function
     bindBikeStock,
+    handleChange,
     handleDelete,
     handlePaging
   } = props;
 
-  if (isLoading) return <Loading />;
-
   return (
-    <table className="table is-fullwidth">
-      <thead>
-        <tr>
-          <th>Nomor Plat</th>
-          <th>Merk Motor</th>
-          <th>Nilai Jual</th>
-          <th>Sumber</th>
-          <th>Action</th>
-        </tr>
-      </thead>
-      <tbody>
-        {bikeStockList.length > 0 ? (
-          bikeStockList.map(item => (
-            <tr key={item.bikeStockId}>
-              <td>{item.bikeStockPlateNumber}</td>
-              <td>{`(${item.bikeStockVendor}) ${item.bikeStockBrand}`}</td>
-              <td>{numeral(item.bikeStockSell).format('0,0')}</td>
-              <td>
-                {item.bikeStockSourceId === '1' ? (
-                  <span className="tag is-warning">Seken</span>
-                ) : item.bikeStockSourceId === '2' ? (
-                  <span className="tag is-success">Baru</span>
-                ) : (
-                  <span className="tag is-dark">BPKB</span>
-                )}
-              </td>
-              <td>
-                <div className="flex flex-g-1">
-                  <button
-                    type="button"
-                    className="button is-info"
-                    onClick={() => bindBikeStock(item)}
-                  >
-                    <i className="fal fa-pencil-alt" />
-                  </button>
-
-                  <button
-                    type="button"
-                    className="button is-danger"
-                    onClick={() => handleDelete(item)}
-                  >
-                    <i className="fal fa-times" />
-                  </button>
-                </div>
-              </td>
+    <div className="flex flex-as-column flex-g-1">
+      <form>
+        <input
+          className="input"
+          name="bikeStockSearch"
+          type="text"
+          placeholder="Cari berdasarkan vendor, brand, nomor plat, dan harga"
+          value={bikeStockSearch}
+          onChange={handleChange}
+        />
+      </form>
+      {isLoading ? (
+        <Loading />
+      ) : (
+        <table className="table is-fullwidth">
+          <thead>
+            <tr>
+              <th>Nomor Plat</th>
+              <th>Merk Motor</th>
+              <th>Nilai Jual</th>
+              <th>Sumber</th>
+              <th>Action</th>
             </tr>
-          ))
-        ) : (
-          <tr>
-            <td colSpan="5">No Data</td>
-          </tr>
-        )}
-      </tbody>
-      <tfoot>
-        <tr>
-          <th colSpan="5">
-            <TableFootPaging
-              totalCount={totalCount}
-              pagingCount={pagingCount}
-              pagingIndex={pagingIndex}
-              handlePaging={handlePaging}
-            />
-          </th>
-        </tr>
-      </tfoot>
-    </table>
+          </thead>
+          <tbody>
+            {bikeStockList.length > 0 ? (
+              bikeStockList.map(item => (
+                <tr key={item.bikeStockId}>
+                  <td>{item.bikeStockPlateNumber}</td>
+                  <td>{`(${item.bikeStockVendor}) ${item.bikeStockBrand}`}</td>
+                  <td>{numeral(item.bikeStockSell).format('0,0')}</td>
+                  <td>
+                    {item.bikeStockSourceId === '1' ? (
+                      <span className="tag is-warning">Seken</span>
+                    ) : item.bikeStockSourceId === '2' ? (
+                      <span className="tag is-success">Baru</span>
+                    ) : (
+                      <span className="tag is-dark">BPKB</span>
+                    )}
+                  </td>
+                  <td>
+                    <div className="flex flex-g-1">
+                      <button
+                        type="button"
+                        className="button is-info"
+                        onClick={() => bindBikeStock(item)}
+                      >
+                        <i className="fal fa-pencil-alt" />
+                      </button>
+
+                      <button
+                        type="button"
+                        className="button is-danger"
+                        onClick={() => handleDelete(item)}
+                      >
+                        <i className="fal fa-times" />
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))
+            ) : (
+              <tr>
+                <td colSpan="5">No Data</td>
+              </tr>
+            )}
+          </tbody>
+          <tfoot>
+            <tr>
+              <th colSpan="5">
+                <TableFootPaging
+                  totalCount={totalCount}
+                  pagingCount={pagingCount}
+                  pagingIndex={pagingIndex}
+                  handlePaging={handlePaging}
+                />
+              </th>
+            </tr>
+          </tfoot>
+        </table>
+      )}
+    </div>
   );
 };
 

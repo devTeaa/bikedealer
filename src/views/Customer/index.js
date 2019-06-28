@@ -84,7 +84,7 @@ class Customer extends Component {
           offset: pagingIndex * pagingCount,
           filter: {
             field: ['name', 'address', 'identity_number', 'phone'],
-            operator: 'LIKE',
+            operator: 'ILIKE',
             value: `%${customerSearch}%`
           }
         });

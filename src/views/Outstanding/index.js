@@ -46,38 +46,38 @@ class Outstanding extends Component {
         const { pagingCount } = this.state;
 
         const query = `
-        query TransactionsConnection($first: Int!, $offset: Int!) {
-          transactionsConnection(first: $first, offset: $offset, isActive: true) {
-            totalCount,
-            transactions {
-              id,
-              value,
-              duration,
-              interest,
-              due_day_date,
-              customer {
-                name,
-              },
-              transaction_detail {
+          query TransactionsConnection($first: Int!, $offset: Int!) {
+            transactionsConnection(first: $first, offset: $offset, isActive: true) {
+              totalCount,
+              transactions {
                 id,
-                stock {
-                  plate_number,
-                  brand {
-                    name,
-                    vendor {
-                      name
+                value,
+                duration,
+                interest,
+                due_day_date,
+                customer {
+                  name,
+                },
+                transaction_detail {
+                  id,
+                  stock {
+                    plate_number,
+                    brand {
+                      name,
+                      vendor {
+                        name
+                      }
+                    },
+                    source {
+                      id,
+                      description
                     }
-                  },
-                  source {
-                    id,
-                    description
                   }
                 }
               }
             }
           }
-        }
-      `;
+        `;
 
         const {
           transactionsConnection: { totalCount, transactions }
