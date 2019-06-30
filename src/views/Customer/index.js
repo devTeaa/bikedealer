@@ -70,17 +70,19 @@ class Customer extends Component {
               ) {
                 totalCount,
                 customers {
-                customerId: id,
-                customerName: name,
-                customerAddress: address,
-                customerIdentityNumber: identity_number,
-                customerPhone: phone
+                  customerId: id,
+                  customerName: name,
+                  customerAddress: address,
+                  customerIdentityNumber: identity_number,
+                  customerPhone: phone
+                }
               }
             }
-          }
-        `;
+          `;
 
         const { pagingCount, customerSearch } = this.state;
+
+        console.log(customerSearch);
 
         const {
           customersConnection: { totalCount, customers: customerList }

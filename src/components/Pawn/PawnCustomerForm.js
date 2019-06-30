@@ -11,20 +11,21 @@ const PawnCustomerForm = props => {
     pawnCustomer,
     // ==========================================
     // Functions
-    handleChange
+    handleChange,
+    handleSearchCustomer
   } = props;
 
-  console.log(pawnCustomer);
+  const { customerName, customerAddress, customerPhone } = pawnCustomer;
 
   return (
-    <form autoComplete="off">
+    <form autoComplete="off" onSubmit={handleSearchCustomer}>
       <HorizontalInput
         labelText="Nomor KTP"
         htmlForText="pawnCustomerIdentityNumber"
       >
         <div className="flex flex-g-1">
           <input
-            type="text"
+            type="number"
             className="input"
             name="pawnCustomerIdentityNumber"
             disabled={isLoading}
@@ -32,14 +33,21 @@ const PawnCustomerForm = props => {
             onChange={handleChange}
           />
 
-          <button className="button is-info" type="button">
+          <button className="button is-info" type="submit">
             <i className="fal fa-search" />
           </button>
         </div>
       </HorizontalInput>
 
       <HorizontalInput labelText="Nama" htmlForText="pawnCustomerName">
-        <input type="text" className="input" name="pawnCustomerName" disabled />
+        <input
+          type="text"
+          className="input"
+          name="pawnCustomerName"
+          disabled
+          readOnly
+          value={customerName || ''}
+        />
       </HorizontalInput>
 
       <HorizontalInput labelText="Alamat" htmlForText="pawnCustomerAddress">
@@ -48,15 +56,19 @@ const PawnCustomerForm = props => {
           className="input"
           name="pawnCustomerAddress"
           disabled
+          readOnly
+          value={customerAddress || ''}
         />
       </HorizontalInput>
 
-      <HorizontalInput labelText="No Telpon" htmlForText="pawnCustomerAddress">
+      <HorizontalInput labelText="No Telpon" htmlForText="pawnCustomerPhone">
         <input
           type="text"
           className="input"
-          name="pawnCustomerAddress"
+          name="pawnCustomerPhone"
           disabled
+          readOnly
+          value={customerPhone || ''}
         />
       </HorizontalInput>
     </form>

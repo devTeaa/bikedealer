@@ -38,6 +38,7 @@ class Pawn extends Component {
 
     this.handleSubmit = this.handleSubmit.bind(this);
     this.handleClear = this.handleClear.bind(this);
+    this.handleSearchCustomer = this.handleSearchCustomer.bind(this);
   }
 
   async componentDidMount() {
@@ -201,6 +202,55 @@ class Pawn extends Component {
     });
   }
 
+  async handleSearchCustomer(e) {
+    e.preventDefault();
+
+    this.setState({ isLoading: true });
+
+    try {
+      const { pawnCustomerIdentityNumber } = this.state;
+
+      const query = `
+        query CustomersConnection(
+          $first: Int!,
+          $offset: Int!,
+          $filter: CustomerFilterInputType
+        ) {
+          customersConnection(
+            first: $first,
+            offset: $offset,
+            isActive: true,
+            filter: $filter
+          ) {
+            customers {
+                customerId: id,
+                customerName: name,
+                customerAddress: address,
+                customerIdentityNumber: identity_number,
+                customerPhone: phone
+            }
+          }
+        }
+      `;
+
+      const {
+        customersConnection: { customers: customerList }
+      } = await graphQLClient.request(query, {
+        first: 1,
+        offset: 0,
+        filter: {
+          identity_number: { like: `%${pawnCustomerIdentityNumber}%` }
+        }
+      });
+
+      this.setState({ pawnCustomer: customerList[0] });
+    } catch (ex) {
+      ShowError(HandleError(ex));
+    }
+
+    this.setState({ isLoading: false });
+  }
+
   render() {
     const {
       // Base
@@ -244,6 +294,7 @@ class Pawn extends Component {
             // ==========================================
             // Functions
             handleChange={this.handleChange}
+            handleSearchCustomer={this.handleSearchCustomer}
           />
         </div>
 
