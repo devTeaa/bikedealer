@@ -8,17 +8,17 @@ const CustomerDetail = props => {
   let customerName = '';
   let customerIdentityNumber = '';
   let customerAddress = '';
-  const customerPhone = '';
+  let customerPhone = '';
 
   if (selectedCustomerId) {
     const customerData = customerList.filter(
       x => x.customerId === selectedCustomerId
     )[0];
 
-    customerName = customerData.customerName;
-    customerIdentityNumber = customerData.customerIdentityNumber;
-    customerAddress = customerData.customerAddress;
-    // customerPhone = customerData.customerPhone;
+    customerName = customerData.customerName || '';
+    customerIdentityNumber = customerData.customerIdentityNumber || '';
+    customerAddress = customerData.customerAddress || '';
+    customerPhone = customerData.customerPhone || '';
   }
 
   return (

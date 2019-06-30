@@ -3,6 +3,7 @@ import numeral from 'numeral';
 
 import Loading from '../Loading';
 import TableFootPaging from '../Table/TableFootPaging';
+import HorizontalInput, { HorizontalButton } from '../Form/HorizontalForm';
 
 const BikeStockTable = props => {
   const {
@@ -13,26 +14,81 @@ const BikeStockTable = props => {
     pagingIndex,
     // ==========================================
     // State
-    bikeStockSearch,
     bikeStockList,
+    bikeStockSearchPlateNumber,
+    bikeStockSearchBuyFrom,
+    bikeStockSearchBuyTo,
+    bikeStockSearchSellFrom,
+    bikeStockSearchSellTo,
     // ==========================================
     // Function
     bindBikeStock,
     handleChange,
     handleDelete,
-    handlePaging
+    handlePaging,
+    handleSearchBikeStock
   } = props;
 
   return (
     <div className="flex flex-as-column flex-g-1">
-      <form>
-        <input
-          className="input"
-          name="bikeStockSearch"
-          type="text"
-          placeholder="Cari berdasarkan vendor, brand, nomor plat, dan harga"
-          value={bikeStockSearch}
-          onChange={handleChange}
+      <form onSubmit={handleSearchBikeStock}>
+        <HorizontalInput labelText="Cari nomor plat">
+          <input
+            className="input"
+            name="bikeStockSearchPlateNumber"
+            type="text"
+            value={bikeStockSearchPlateNumber}
+            onChange={handleChange}
+          />
+        </HorizontalInput>
+
+        <HorizontalInput labelText="Harga Beli">
+          <div className="flex flex-g-1 flex-align-center">
+            <input
+              className="input"
+              name="bikeStockSearchBuyFrom"
+              type="text"
+              value={bikeStockSearchBuyFrom}
+              onChange={handleChange}
+            />
+
+            <span>Hingga</span>
+
+            <input
+              className="input"
+              name="bikeStockSearchBuyTo"
+              type="text"
+              value={bikeStockSearchBuyTo}
+              onChange={handleChange}
+            />
+          </div>
+        </HorizontalInput>
+
+        <HorizontalInput labelText="Harga Jual">
+          <div className="flex flex-g-1 flex-align-center">
+            <input
+              className="input"
+              name="bikeStockSearchSellFrom"
+              type="text"
+              value={bikeStockSearchSellFrom}
+              onChange={handleChange}
+            />
+
+            <span>Hingga</span>
+
+            <input
+              className="input"
+              name="bikeStockSearchSellTo"
+              type="text"
+              value={bikeStockSearchSellTo}
+              onChange={handleChange}
+            />
+          </div>
+        </HorizontalInput>
+
+        <HorizontalButton
+          isLoading={isLoading}
+          handleSubmit={handleSearchBikeStock}
         />
       </form>
       {isLoading ? (

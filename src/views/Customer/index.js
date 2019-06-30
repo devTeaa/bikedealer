@@ -62,8 +62,13 @@ class Customer extends Component {
             $offset: Int!, 
             $filter: CustomerFilterInputType
             ) {
-            customersConnection(first: $first, offset: $offset, isActive: true, filter: $filter) {
-              totalCount,
+            customersConnection(
+              first: $first, 
+              offset: $offset, 
+              isActive: true, 
+              filter: $filter
+              ) {
+                totalCount,
                 customers {
                 customerId: id,
                 customerName: name,
@@ -83,9 +88,10 @@ class Customer extends Component {
           first: pagingCount,
           offset: pagingIndex * pagingCount,
           filter: {
-            field: ['name', 'address', 'identity_number', 'phone'],
-            operator: 'ILIKE',
-            value: `%${customerSearch}%`
+            name: { ilike: `%${customerSearch}%` },
+            address: { ilike: `%${customerSearch}%` },
+            identity_number: { ilike: `%${customerSearch}%` },
+            phone: { ilike: `%${customerSearch}%` }
           }
         });
 

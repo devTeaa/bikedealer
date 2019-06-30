@@ -1,4 +1,6 @@
 import React from 'react';
+import numeral from 'numeral';
+
 import HorizontalInput from '../Form/HorizontalForm';
 
 const PaymentForm = props => {
@@ -9,18 +11,18 @@ const PaymentForm = props => {
       customerIdentityNumber
     },
     transactionHeader: {
-      transactionId
+      transactionId,
       // transactionValue,
       // transactionDuration,
       // transactionInterest,
-      // transactionDueDayDate
+      transactionDueDayDate
     },
     transactionDueBill,
     handleChange
   } = props;
 
   return (
-    <div className="columns">
+    <div className="columns is-tablet">
       <form className="column" autoComplete="off">
         <HorizontalInput labelText="Nama" htmlForText="customerName">
           <input
@@ -56,7 +58,7 @@ const PaymentForm = props => {
         </HorizontalInput>
       </form>
 
-      <form autoComplete="off">
+      <form className="column" autoComplete="off">
         <HorizontalInput
           labelText="Nomor Transaksi"
           htmlForText="transactionId"
@@ -70,7 +72,18 @@ const PaymentForm = props => {
           />
         </HorizontalInput>
 
-        <HorizontalInput />
+        <HorizontalInput
+          labelText="Tanggal Jatuh Tempo"
+          htmlForText="transactionDueDayDate"
+        >
+          <input
+            name="transactionDueDayDate"
+            className="input"
+            type="text"
+            disabled
+            value={transactionDueDayDate}
+          />
+        </HorizontalInput>
 
         <HorizontalInput
           labelText="Nilai Angsuran"
@@ -81,7 +94,11 @@ const PaymentForm = props => {
             className="input"
             type="text"
             onChange={handleChange}
-            value={transactionDueBill}
+            value={
+              transactionDueBill
+                ? numeral(transactionDueBill).format('0,0')
+                : ''
+            }
           />
         </HorizontalInput>
       </form>

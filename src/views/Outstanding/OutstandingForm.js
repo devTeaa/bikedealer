@@ -30,7 +30,7 @@ class OutstandingForm extends Component {
       customerList: [],
       // =====================
       // StateBikeStock
-      bikeStockSearch: '',
+      plateNumberSearch: '',
       bikeStockList: [],
       // =====================
       // State
@@ -59,12 +59,14 @@ class OutstandingForm extends Component {
     this.handleRemoveBikeStockDetail = this.handleRemoveBikeStockDetail.bind(
       this
     );
+    this.handleSearchBikeStock = this.handleSearchBikeStock.bind(this);
   }
 
   async componentDidMount() {
     this.setState({ isLoading: true });
 
     try {
+      await this.populateCustomer();
       await this.populateBikeStock();
 
       const {
@@ -87,8 +89,17 @@ class OutstandingForm extends Component {
     return new Promise(async (resolve, reject) => {
       try {
         const query = `
-        query CustomersConnection($first: Int!, $offset: Int!, $filter: CustomerFilterInputType!) {
-          customersConnection(first: $first, offset: $offset, isActive: true, filter: $filter) {
+        query CustomersConnection(
+          $first: Int!, 
+          $offset: Int!, 
+          $filter: CustomerFilterInputType!
+          ) {
+          customersConnection(
+            first: $first, 
+            offset: $offset, 
+            isActive: true, 
+            filter: $filter
+            ) {
             customers {
               customerId: id,
               customerName: name,
@@ -107,9 +118,10 @@ class OutstandingForm extends Component {
           first: 10,
           offset: 0,
           filter: {
-            field: [],
-            operator: '',
-            value: customerSearch
+            name: { ilike: `%${customerSearch}%` },
+            address: { ilike: `%${customerSearch}%` },
+            identity_number: { ilike: `%${customerSearch}%` },
+            phone: { ilike: `%${customerSearch}%` }
           }
         });
 
@@ -126,8 +138,17 @@ class OutstandingForm extends Component {
     return new Promise(async (resolve, reject) => {
       try {
         const bikeStockQuery = `
-         query StocksConnection($first: Int!, $offset: Int!) {
-            stocksConnection(first: $first, offset: $offset, isActive: true) {
+         query StocksConnection(
+           $first: Int!, 
+           $offset: Int!,
+           $filter: StockFilterInputType
+           ) {
+            stocksConnection(
+              first: $first, 
+              offset: $offset, 
+              isActive: true,
+              filter: $filter
+              ) {
               stocks {
                 id,
                 plate_number,
@@ -148,12 +169,21 @@ class OutstandingForm extends Component {
           }
         `;
 
+        const { plateNumberSearch } = this.state;
+
+        console.log(plateNumberSearch);
+
         const {
           stocksConnection: { stocks }
         } = await graphQLClient.request(bikeStockQuery, {
           first: 10,
-          offset: 0
+          offset: 0,
+          filter: {
+            plate_number: { ilike: `%${plateNumberSearch}%` }
+          }
         });
+
+        console.log(stocks);
 
         const bikeStockList = stocks.map(item => ({
           bikeStockId: item.id,
@@ -296,7 +326,6 @@ class OutstandingForm extends Component {
   }
 
   async handleSearchCustomer(e) {
-    console.log('test');
     e.preventDefault();
 
     this.setState({ isLoading: true });
@@ -328,6 +357,20 @@ class OutstandingForm extends Component {
     this.setState({
       outstandingDetail: outstandingDetail.filter(item => item !== data)
     });
+  }
+
+  async handleSearchBikeStock(e) {
+    e.preventDefault();
+
+    this.setState({ isLoading: true });
+
+    try {
+      await this.populateBikeStock();
+    } catch (ex) {
+      ShowError(HandleError(ex));
+    }
+
+    this.setState({ isLoading: false });
   }
 
   // #endregion
@@ -502,7 +545,7 @@ class OutstandingForm extends Component {
       customerSearch,
       customerList,
       // State BikeStock
-      bikeStockSearch,
+      plateNumberSearch,
       bikeStockList,
       // ====================
       outstandingId,
@@ -551,20 +594,21 @@ class OutstandingForm extends Component {
             />
           </div>
         ) : outStandingStep === 1 ? (
-          <div className="columns">
+          <div className="columns is-desktop">
             <div className="column flex flex-as-column flex-g-2">
               <OutstandingBikeStockTable
                 // Base
                 isLoading={isLoading}
                 // ==========================================
                 // State
-                bikeStockSearch={bikeStockSearch}
+                plateNumberSearch={plateNumberSearch}
                 bikeStockList={bikeStockList}
                 outstandingDetail={outstandingDetail}
                 // ==========================================
                 // Function
                 handleChange={this.handleChange}
                 handleAdd={this.handleSelectBikeStock}
+                handleSearchBikeStock={this.handleSearchBikeStock}
               />
             </div>
 

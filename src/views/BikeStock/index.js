@@ -26,7 +26,6 @@ class BikeStock extends Component {
       vendorList: [],
       brandList: [],
       sourceList: [],
-      bikeStockSearch: '',
       bikeStockList: [],
       bikeStockId: '',
       bikeStockSourceId: '',
@@ -36,7 +35,12 @@ class BikeStock extends Component {
       bikeStockBrand: '',
       bikeStockPlateNumber: '',
       bikeStockBuy: '',
-      bikeStockSell: ''
+      bikeStockSell: '',
+      bikeStockSearchPlateNumber: '',
+      bikeStockSearchBuyFrom: '',
+      bikeStockSearchBuyTo: '',
+      bikeStockSearchSellFrom: '',
+      bikeStockSearchSellTo: ''
     };
 
     this.handleChange = this.handleChange.bind(this);
@@ -46,6 +50,7 @@ class BikeStock extends Component {
     this.bindBikeStock = this.bindBikeStock.bind(this);
     this.handleClear = this.handleClear.bind(this);
     this.handleDelete = this.handleDelete.bind(this);
+    this.handleSearchBikeStock = this.handleSearchBikeStock.bind(this);
   }
 
   async componentDidMount() {
@@ -148,7 +153,14 @@ class BikeStock extends Component {
             }
           `;
 
-        const { pagingCount, bikeStockSearch } = this.state;
+        const {
+          pagingCount,
+          bikeStockSearchPlateNumber,
+          bikeStockSearchBuyFrom,
+          bikeStockSearchBuyTo,
+          bikeStockSearchSellFrom,
+          bikeStockSearchSellTo
+        } = this.state;
 
         const {
           stocksConnection: { totalCount, stocks }
@@ -156,9 +168,25 @@ class BikeStock extends Component {
           first: pagingCount,
           offset: pagingIndex * pagingCount,
           filter: {
-            field: ['plate_number', 'buy', 'sell'],
-            operator: 'ILIKE',
-            value: `%${bikeStockSearch}%`
+            plate_number: { ilike: `%${bikeStockSearchPlateNumber}%` },
+            buy: {
+              between: [
+                bikeStockSearchBuyFrom
+                  ? numeral(bikeStockSearchBuyFrom).value()
+                  : 0,
+                bikeStockSearchBuyTo ? numeral(bikeStockSearchBuyTo).value() : 0
+              ]
+            },
+            sell: {
+              between: [
+                bikeStockSearchSellFrom
+                  ? numeral(bikeStockSearchSellFrom).value()
+                  : 0,
+                bikeStockSearchSellTo
+                  ? numeral(bikeStockSearchSellTo).value()
+                  : 0
+              ]
+            }
           }
         });
 
@@ -236,13 +264,40 @@ class BikeStock extends Component {
 
       const query = bikeStockId
         ? `
-          mutation UpdateStock($bikeStockId: ID!, $bikeStockSourceId: ID!, $bikeStockBrandId: ID!, $bikeStockPlateNumber: String!, $bikeStockBuy: Int!, $bikeStockSell: Int!) {
-            updateStock(id: $bikeStockId, sourceId: $bikeStockSourceId, brandId: $bikeStockBrandId, plateNumber: $bikeStockPlateNumber, buy: $bikeStockBuy, sell: $bikeStockSell) { id }
+          mutation UpdateStock(
+            $bikeStockId: ID!, 
+            $bikeStockSourceId: ID!, 
+            $bikeStockBrandId: ID!, 
+            $bikeStockPlateNumber: String!, 
+            $bikeStockBuy: Int!, 
+            $bikeStockSell: Int!
+            ) 
+            {
+            updateStock(
+              id: $bikeStockId, 
+              sourceId: $bikeStockSourceId, 
+              brandId: $bikeStockBrandId, 
+              plateNumber: $bikeStockPlateNumber, 
+              buy: $bikeStockBuy, 
+              sell: $bikeStockSell
+            ) { id }
           }
         `
         : `
-         mutation CreateStock($bikeStockSourceId: ID!, $bikeStockBrandId: ID!, $bikeStockPlateNumber: String!, $bikeStockBuy: Int!, $bikeStockSell: Int!) {
-            createStock(sourceId: $bikeStockSourceId, brandId: $bikeStockBrandId, plateNumber: $bikeStockPlateNumber, buy: $bikeStockBuy, sell: $bikeStockSell) { id }
+         mutation CreateStock(
+           $bikeStockSourceId: ID!, 
+           $bikeStockBrandId: ID!, 
+           $bikeStockPlateNumber: String!, 
+           $bikeStockBuy: Int!, 
+           $bikeStockSell: Int!
+           ) {
+            createStock(
+              sourceId: $bikeStockSourceId, 
+              brandId: $bikeStockBrandId, 
+              plateNumber: $bikeStockPlateNumber, 
+              buy: $bikeStockBuy, 
+              sell: $bikeStockSell
+            ) { id }
           }
         `;
 
@@ -353,6 +408,20 @@ class BikeStock extends Component {
     this.setState({ isLoading: false });
   }
 
+  async handleSearchBikeStock(e) {
+    e.preventDefault();
+
+    this.setState({ isLoading: true });
+
+    try {
+      await this.populateBikeStock();
+    } catch (ex) {
+      ShowError(HandleError(ex));
+    }
+
+    this.setState({ isLoading: false });
+  }
+
   render() {
     const {
       // Base
@@ -365,7 +434,7 @@ class BikeStock extends Component {
       vendorList,
       brandList,
       sourceList,
-      bikeStockSearch,
+      bikeStockList,
       bikeStockId,
       bikeStockSourceId,
       bikeStockVendorId,
@@ -375,12 +444,16 @@ class BikeStock extends Component {
       bikeStockPlateNumber,
       bikeStockBuy,
       bikeStockSell,
-      bikeStockList
+      bikeStockSearchPlateNumber,
+      bikeStockSearchBuyFrom,
+      bikeStockSearchBuyTo,
+      bikeStockSearchSellFrom,
+      bikeStockSearchSellTo
     } = this.state;
 
     return (
       <div className="columns is-desktop">
-        <div className="column is-4-desktop">
+        <div className="column is-3-fullhd">
           <BikeStockForm
             // Base
             isLoading={isLoading}
@@ -415,14 +488,19 @@ class BikeStock extends Component {
             pagingIndex={pagingIndex}
             // ==========================================
             // State
-            bikeStockSearch={bikeStockSearch}
             bikeStockList={bikeStockList}
+            bikeStockSearchPlateNumber={bikeStockSearchPlateNumber}
+            bikeStockSearchBuyFrom={bikeStockSearchBuyFrom}
+            bikeStockSearchBuyTo={bikeStockSearchBuyTo}
+            bikeStockSearchSellFrom={bikeStockSearchSellFrom}
+            bikeStockSearchSellTo={bikeStockSearchSellTo}
             // ==========================================
             // Function
             bindBikeStock={this.bindBikeStock}
             handleChange={this.handleChange}
             handleDelete={this.handleDelete}
             handlePaging={this.handlePaging}
+            handleSearchBikeStock={this.handleSearchBikeStock}
           />
         </div>
       </div>

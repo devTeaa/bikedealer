@@ -9,26 +9,29 @@ const OutstandingBikeStockTable = props => {
     // Base
     isLoading,
     // ==========================================
-    bikeStockSearch,
+    plateNumberSearch,
     bikeStockList,
     outstandingDetail,
     // ==========================================
     handleChange,
-    handleAdd
+    handleAdd,
+    handleSearchBikeStock
   } = props;
 
   if (isLoading) return <Loading />;
 
   return (
     <React.Fragment>
-      <input
-        className="input"
-        name="bikeStockSearch"
-        type="text"
-        value={bikeStockSearch}
-        placeholder="Cari berdasarkan nomor plat atau merek"
-        onChange={handleChange}
-      />
+      <form onSubmit={handleSearchBikeStock}>
+        <input
+          className="input"
+          name="plateNumberSearch"
+          type="text"
+          value={plateNumberSearch}
+          placeholder="Cari berdasarkan nomor plat"
+          onChange={handleChange}
+        />
+      </form>
       <table className="table table-with-action is-fullwidth">
         <thead>
           <tr>

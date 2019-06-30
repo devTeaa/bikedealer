@@ -4,9 +4,10 @@ import Customer from '../views/Customer';
 import Home from '../views/Home';
 import Outstanding from '../views/Outstanding';
 import OutstandingForm from '../views/Outstanding/OutstandingForm';
+import Payment from '../views/Payment';
 import Spending from '../views/Spending';
 import VendorBrand from '../views/VendorBrand';
-// import PawnForm from '../views/Pawn/PawnForm';
+import Pawn from '../views/Pawn';
 
 const Master = 'Master';
 const Transaction = 'Transaction';
@@ -74,15 +75,22 @@ const routes = [
     component: OutstandingForm,
     showOnHeader: false,
     menuLabel: false
+  },
+  {
+    url: '/payment',
+    name: 'Payment',
+    component: Payment,
+    showOnHeader: false,
+    menuLabel: false
+  },
+  {
+    url: '/pawn/:id?',
+    name: 'Pawn',
+    component: Pawn,
+    showOnHeader: true,
+    menuLabel: Transaction,
+    menuIcon: 'fal fa-balance-scale'
   }
-  // {
-  //   url: '/pawnForm/:id?',
-  //   name: 'Pawn Form',
-  //   component: PawnForm,
-  //   showOnHeader: true,
-  //   menuLabel: Transaction,
-  //   menuIcon: 'fal fa-balance-scale'
-  // }
 ];
 
 export default routes;
