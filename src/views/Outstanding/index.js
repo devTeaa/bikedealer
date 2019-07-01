@@ -150,6 +150,7 @@ class Outstanding extends Component {
             Form Outstanding
           </Link>
         </div>
+
         <OutstandingTable
           // Base
           isLoading={isLoading}

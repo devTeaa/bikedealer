@@ -15,7 +15,7 @@ import OutstandingBikeStockTable from '../../components/Outstanding/OutstandingB
 import OutstandingBikeStockSelectedTable from '../../components/Outstanding/OutstandingBikeStockSelectedTable';
 import OutstandingDetail from '../../components/Outstanding/OutstandingDetail';
 
-class OutstandingForm extends Component {
+class OutstandingFormView extends Component {
   constructor() {
     super();
 
@@ -664,4 +664,4 @@ class OutstandingForm extends Component {
   }
 }
 
-export default OutstandingForm;
+export default OutstandingFormView;

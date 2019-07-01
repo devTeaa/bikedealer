@@ -1,9 +1,10 @@
 import AppUser from '../views/AppUser';
 import BikeStock from '../views/BikeStock';
+import BikeStockFormView from '../views/BikeStock/BikeStockFormView';
 import Customer from '../views/Customer';
 import Home from '../views/Home';
 import Outstanding from '../views/Outstanding';
-import OutstandingForm from '../views/Outstanding/OutstandingForm';
+import OutstandingFormView from '../views/Outstanding/OutstandingFormView';
 import Payment from '../views/Payment';
 import Spending from '../views/Spending';
 import VendorBrand from '../views/VendorBrand';
@@ -46,6 +47,13 @@ const routes = [
     menuIcon: 'fal fa-motorcycle'
   },
   {
+    url: '/bikestock/id',
+    name: 'Bike Stock Form',
+    component: BikeStockFormView,
+    showOnHeader: false,
+    menuLabel: false
+  },
+  {
     url: '/appuser',
     name: 'App User',
     component: AppUser,
@@ -72,7 +80,7 @@ const routes = [
   {
     url: '/outstandingForm/:id?',
     name: 'Oustanding Form',
-    component: OutstandingForm,
+    component: OutstandingFormView,
     showOnHeader: false,
     menuLabel: false
   },

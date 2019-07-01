@@ -12,7 +12,7 @@ import { ShowError } from '../../components/Message';
 import { ValidationError, HandleError } from '../../components/Error';
 import * as Regex from '../../components/Regex';
 
-class PawnForm extends Component {
+class PawnFormView extends Component {
   constructor() {
     super();
 
@@ -278,4 +278,4 @@ class PawnForm extends Component {
   }
 }
 
-export default PawnForm;
+export default PawnFormView;
