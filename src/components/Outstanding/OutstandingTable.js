@@ -26,6 +26,7 @@ const OutstandingTable = props => {
     <table className="table table-with-action is-hoverable">
       <thead>
         <tr>
+          <th>No ID</th>
           <th>Pelanggan</th>
           <th>Detail Outstanding</th>
           <th>Cicilan</th>
@@ -46,6 +47,8 @@ const OutstandingTable = props => {
 
             return (
               <tr key={outstandingId}>
+                <td>{outstandingId}</td>
+
                 <td>
                   <div className="flex flex-as-column">
                     <span>{outstandingCustomerName}</span>
@@ -116,13 +119,13 @@ const OutstandingTable = props => {
           })
         ) : (
           <tr>
-            <td colSpan="2">No Data</td>
+            <td colSpan="5">No Data</td>
           </tr>
         )}
       </tbody>
       <tfoot>
         <tr>
-          <th colSpan="4">
+          <th colSpan="5">
             <TableFootPaging
               totalCount={totalCount}
               pagingCount={pagingCount}

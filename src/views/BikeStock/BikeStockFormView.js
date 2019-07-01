@@ -30,9 +30,20 @@ class BikeStockFormView extends Component {
       bikeStockSell: '',
       bikeStockBuy: ''
     };
+
+    this.handleChange = this.handleChange.bind(this);
+    this.handleDropdownSearch = this.handleDropdownSearch.bind(this);
+    this.handleSubmit = this.handleSubmit.bind(this);
+    this.handleClear = this.handleClear.bind(this);
   }
 
-  componentDidMount() {}
+  async componentDidMount() {
+    try {
+      await this.populateBikeStock();
+    } catch (ex) {
+      ShowError(HandleError(ex));
+    }
+  }
 
   async populateBikeStock() {
     return new Promise(async (resolve, reject) => {
@@ -98,6 +109,10 @@ class BikeStockFormView extends Component {
         reject(ex);
       }
     });
+  }
+
+  handleChange(e) {
+    this.setState({ [e.target.name]: e.target.value });
   }
 
   handleDropdownSearch(e) {
@@ -219,7 +234,7 @@ class BikeStockFormView extends Component {
 
       this.handleClear();
 
-      ShowSuccess(`Berhasil ${bikeStockId ? 'update' : 'tambah'} vendor`);
+      ShowSuccess(`Berhasil ${bikeStockId ? 'update' : 'tambah'} stock`);
     } catch (ex) {
       ShowError(HandleError(ex));
     }

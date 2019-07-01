@@ -32,7 +32,7 @@ class Outstanding extends Component {
     this.setState({ isLoading: true });
 
     try {
-      this.populateOutstanding();
+      await this.populateOutstanding();
     } catch (ex) {
       ShowError(HandleError(ex));
     }
