@@ -16,7 +16,7 @@ class Outstanding extends Component {
       // Base
       isLoading: false,
       pagingIndex: 0,
-      pagingCount: 1,
+      pagingCount: 5,
       totalCount: 0,
       // ==========================================
       // State

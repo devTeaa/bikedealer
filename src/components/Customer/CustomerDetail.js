@@ -3,23 +3,14 @@ import React from 'react';
 import HorizontalInput from '../Form/HorizontalForm';
 
 const CustomerDetail = props => {
-  const { customerList, selectedCustomerId } = props;
-
-  let customerName = '';
-  let customerIdentityNumber = '';
-  let customerAddress = '';
-  let customerPhone = '';
-
-  if (selectedCustomerId) {
-    const customerData = customerList.filter(
-      x => x.customerId === selectedCustomerId
-    )[0];
-
-    customerName = customerData.customerName || '';
-    customerIdentityNumber = customerData.customerIdentityNumber || '';
-    customerAddress = customerData.customerAddress || '';
-    customerPhone = customerData.customerPhone || '';
-  }
+  const {
+    selectedCustomer: {
+      customerName,
+      customerIdentityNumber,
+      customerAddress,
+      customerPhone
+    }
+  } = props;
 
   return (
     <form autoComplete="off">
@@ -31,7 +22,7 @@ const CustomerDetail = props => {
           placeholder="Nama Pelanggan"
           disabled
           readOnly
-          value={selectedCustomerId ? customerName : ''}
+          value={customerName || ''}
         />
       </HorizontalInput>
 
@@ -43,7 +34,7 @@ const CustomerDetail = props => {
           placeholder="No KTP"
           disabled
           readOnly
-          value={selectedCustomerId ? customerIdentityNumber : ''}
+          value={customerIdentityNumber || ''}
         />
       </HorizontalInput>
 
@@ -55,7 +46,7 @@ const CustomerDetail = props => {
           placeholder="Alamat Pelanggan"
           disabled
           readOnly
-          value={selectedCustomerId ? customerAddress : ''}
+          value={customerAddress || ''}
         />
       </HorizontalInput>
 
@@ -67,7 +58,7 @@ const CustomerDetail = props => {
           placeholder="customerPhone"
           disabled
           readOnly
-          value={selectedCustomerId ? customerPhone : ''}
+          value={customerPhone || ''}
         />
       </HorizontalInput>
     </form>

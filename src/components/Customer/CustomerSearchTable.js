@@ -50,7 +50,7 @@ const CustomerSearchTable = props => {
                   <td>{item.customerIdentityNumber}</td>
                   <td>{item.customerName}</td>
                   <td>{item.customerAddress}</td>
-                  <td>No Hp Pending</td>
+                  <td>{item.customerPhone}</td>
                   <td>
                     <div className="flex flex-g-1">
                       <button

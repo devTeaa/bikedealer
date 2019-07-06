@@ -15,6 +15,8 @@ const PawnBikeStockForm = props => {
     pawnBrand,
     pawnPlateNumber,
     pawnValue,
+    pawnDuration,
+    pawnInterest,
     dropdownVendorList,
     dropdownBrandList,
     // ==========================================
@@ -65,6 +67,36 @@ const PawnBikeStockForm = props => {
           placeholder="Rupiah"
           disabled={isLoading}
           value={pawnValue ? numeral(pawnValue).format('0,0') : ''}
+          onChange={handleChange}
+        />
+      </HorizontalInput>
+
+      <HorizontalInput
+        labelText="Masa durasi"
+        htmlForText="pawnDuration"
+        withAddOn="bulan"
+      >
+        <input
+          name="pawnDuration"
+          className="input"
+          type="text"
+          disabled={isLoading}
+          value={pawnDuration}
+          onChange={handleChange}
+        />
+      </HorizontalInput>
+
+      <HorizontalInput
+        labelText="Bunga"
+        htmlForText="pawnInterest"
+        withAddOn="bulan"
+      >
+        <input
+          name="pawnInterest"
+          className="input"
+          type="text"
+          disabled={isLoading}
+          value={pawnInterest}
           onChange={handleChange}
         />
       </HorizontalInput>

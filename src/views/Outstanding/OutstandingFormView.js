@@ -28,6 +28,7 @@ class OutstandingFormView extends Component {
       // State Customer
       customerSearch: '',
       customerList: [],
+      outstandingCustomer: {},
       // =====================
       // StateBikeStock
       plateNumberSearch: '',
@@ -36,7 +37,6 @@ class OutstandingFormView extends Component {
       // State
       outstandingId: 0,
       // outstandingTransactionId: 0,
-      outstandingCustomerId: 0,
       outstandingDuration: 0,
       outstandingValue: 0,
       outstandingInterest: 0,
@@ -66,19 +66,21 @@ class OutstandingFormView extends Component {
     this.setState({ isLoading: true });
 
     try {
-      await this.populateCustomer();
-      await this.populateBikeStock();
-
       const {
         match: {
           params: { id }
         }
       } = this.props;
+
+      await this.populateCustomer();
+      await this.populateBikeStock();
+
       if (id) {
-        this.setState({ outstandingId: id, outStandingStep: 2 });
         await this.populateOutstanding(id);
+        this.setState({ outstandingId: id, outStandingStep: 2 });
       }
     } catch (ex) {
+      console.log(ex);
       ShowError(HandleError(ex));
     }
 
@@ -104,6 +106,7 @@ class OutstandingFormView extends Component {
               customerId: id,
               customerName: name,
               customerAddress: address,
+              customerPhone: phone,
               customerIdentityNumber: identity_number
             }
           }
@@ -183,8 +186,6 @@ class OutstandingFormView extends Component {
           }
         });
 
-        console.log(stocks);
-
         const bikeStockList = stocks.map(item => ({
           bikeStockId: item.id,
           bikeStockPlateNumber: item.plate_number,
@@ -209,53 +210,77 @@ class OutstandingFormView extends Component {
     return new Promise(async (resolve, reject) => {
       try {
         const transactionQuery = `
-         query TransactionsConnection($first: Int!, $offset: Int!) {
-            transactionsConnection(first: $first, offset: $offset, isActive: true) {
-              transactions {
-                id,
-                value,
-                duration,
-                interest,
-                due_day_date,
-                customer {
-                  id
-                },
-                transaction_detail {
+         query TransactionsConnection(
+           $first: Int!, 
+           $offset: Int!, 
+           $filter: TransactionFilterInputType
+           ) {
+            transactionsConnection(
+              first: $first, 
+              offset: $offset, 
+              isActive: true,
+              filter: $filter
+              ) {
+                transactions {
                   id,
-                  stock {
+                  value,
+                  duration,
+                  interest,
+                  due_day_date,
+                  customer {
                     id,
-                    plate_number,
-                    buy,
-                    sell,
-                    brand {
-                      name,
-                      vendor {
-                        name
-                      }
-                    },
-                    source {
+                    name,
+                    identity_number,
+                    address,
+                    phone
+                  },
+                  transaction_detail {
+                    id,
+                    stock {
                       id,
-                      description
+                      plate_number,
+                      buy,
+                      sell,
+                      brand {
+                        name,
+                        vendor {
+                          name
+                        }
+                      },
+                      source {
+                        id,
+                        description
+                      }
                     }
                   }
                 }
               }
             }
-          }
-        `;
-
-        console.log(outstandingId);
+          `;
 
         const {
           transactionsConnection: { transactions }
         } = await graphQLClient.request(transactionQuery, {
           first: 1,
-          offset: 0
+          offset: 0,
+          filter: {
+            id: { equal: outstandingId }
+          }
         });
+
+        const { customer } = transactions[0];
+
+        const outstandingCustomer = {
+          customerId: customer.id,
+          customerIdentityNumber: customer.identity_number,
+          customerName: customer.name,
+          customerAddress: customer.address,
+          customerPhone: customer.phone
+        };
 
         const transactionData = transactions.map(item => ({
           outstandingId: item.id,
-          outstandingCustomerId: item.customer.id,
+          outstandingCustomer,
           outstandingDuration: item.duration,
           outstandingValue: item.value,
           outstandingInterest: item.interest,
@@ -273,6 +298,8 @@ class OutstandingFormView extends Component {
             bikeStockSource: child.stock.source.description
           }))
         }))[0];
+
+        console.log(transactionData);
 
         this.setState({
           ...transactionData
@@ -322,7 +349,13 @@ class OutstandingFormView extends Component {
   // #region 1. Select Customer
 
   handleSelectCustomer(data) {
-    this.setState({ outstandingCustomerId: data.customerId });
+    const { customerList } = this.state;
+
+    this.setState({
+      outstandingCustomer: customerList.filter(
+        x => x.customerId === data.customerId
+      )[0]
+    });
   }
 
   async handleSearchCustomer(e) {
@@ -378,7 +411,7 @@ class OutstandingFormView extends Component {
   handleNextStep() {
     try {
       const {
-        outstandingCustomerId,
+        outstandingCustomer,
         outstandingDuration,
         outstandingInterest,
         outstandingDetail
@@ -388,7 +421,7 @@ class OutstandingFormView extends Component {
       const errorList = [];
 
       if (outStandingStep === 0) {
-        if (!outstandingCustomerId) errorList.push('Harus pilih pelanggan');
+        if (!outstandingCustomer) errorList.push('Harus pilih pelanggan');
       } else if (outStandingStep === 1) {
         if (outstandingDetail.length === 0)
           errorList.push('Harus memilih 1 motor');
@@ -435,7 +468,7 @@ class OutstandingFormView extends Component {
       const {
         outstandingId,
         // outstandingTransactionId,
-        outstandingCustomerId,
+        outstandingCustomer,
         outstandingDuration,
         outstandingValue,
         outstandingInterest,
@@ -452,7 +485,7 @@ class OutstandingFormView extends Component {
               $outstandingDuration: Int!, 
               $outstandingValue: Int!, 
               $outstandingInterest: Int!, 
-              $outstandingDueDate: String!, 
+              $outstandingDueDate: Int!, 
               $outstandingDetail: [TransactionDetailInput!]
             ) {
             updateTransaction(
@@ -474,7 +507,7 @@ class OutstandingFormView extends Component {
               $outstandingDuration: Int!, 
               $outstandingValue: Int!, 
               $outstandingInterest: Int!, 
-              $outstandingDueDate: String!, 
+              $outstandingDueDate: Int!, 
               $outstandingDetail: [TransactionDetailInput!]
             ) {
             createTransaction(
@@ -490,7 +523,7 @@ class OutstandingFormView extends Component {
         `;
 
       const errorList = [];
-      if (Regex.ValidateNumber(outstandingCustomerId))
+      if (Regex.ValidateNumber(outstandingCustomer))
         errorList.push('Pelanggan tidak boleh kosong');
 
       if (Regex.ValidateNumber(outstandingDuration))
@@ -512,12 +545,12 @@ class OutstandingFormView extends Component {
 
       await graphQLClient.request(query, {
         outstandingId: parseInt(outstandingId, 10),
-        outstandingCustomerId: parseInt(outstandingCustomerId, 10),
-        outstandingTransactionType: parseInt(outstandingCustomerId, 10),
+        outstandingCustomerId: parseInt(outstandingCustomer.customerId, 10),
+        outstandingTransactionType: 1,
         outstandingValue: numeral(outstandingValue).value(),
         outstandingDuration: parseInt(outstandingDuration, 10),
         outstandingInterest: numeral(outstandingInterest).value(),
-        outstandingDueDate,
+        outstandingDueDate: parseInt(outstandingDueDate, 10),
         outstandingDetail: outstandingDetail.map(item => ({
           transaction_id: parseInt(item.id, 10),
           stock_id: item.bikeStockId
@@ -544,12 +577,12 @@ class OutstandingFormView extends Component {
       // State Customer
       customerSearch,
       customerList,
+      outstandingCustomer,
       // State BikeStock
       plateNumberSearch,
       bikeStockList,
       // ====================
       outstandingId,
-      outstandingCustomerId,
       outstandingDetail,
       outstandingValue,
       outstandingDuration,
@@ -575,10 +608,7 @@ class OutstandingFormView extends Component {
         />
         {outStandingStep === 0 ? (
           <div className="flex flex-as-column flex-g-2">
-            <CustomerDetail
-              customerList={customerList}
-              selectedCustomerId={outstandingCustomerId}
-            />
+            <CustomerDetail selectedCustomer={outstandingCustomer} />
             <CustomerSearchTable
               // Base
               isLoading={isLoading}
@@ -594,7 +624,7 @@ class OutstandingFormView extends Component {
             />
           </div>
         ) : outStandingStep === 1 ? (
-          <div className="columns is-desktop">
+          <div className="columns">
             <div className="column flex flex-as-column flex-g-2">
               <OutstandingBikeStockTable
                 // Base
@@ -629,10 +659,7 @@ class OutstandingFormView extends Component {
           <React.Fragment>
             <div className="columns">
               <div className="column">
-                <CustomerDetail
-                  customerList={customerList}
-                  selectedCustomerId={outstandingCustomerId}
-                />
+                <CustomerDetail selectedCustomer={outstandingCustomer} />
               </div>
 
               <div className="column">

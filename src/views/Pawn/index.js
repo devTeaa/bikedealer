@@ -30,7 +30,9 @@ class Pawn extends Component {
       pawnBrandId: '',
       pawnBrand: '',
       pawnPlateNumber: '',
-      pawnValue: ''
+      pawnValue: '',
+      pawnDuration: '',
+      pawnInterest: ''
     };
 
     this.handleChange = this.handleChange.bind(this);
@@ -138,11 +140,12 @@ class Pawn extends Component {
     }
   }
 
-  handleSubmit(e) {
+  async handleSubmit(e) {
     e.preventDefault();
 
     try {
       const {
+        pawnCustomer,
         // pawnId,
         // pawnSourceId,
         pawnVendorId,
@@ -150,18 +153,37 @@ class Pawn extends Component {
         pawnBrandId,
         // pawnBrand,
         pawnPlateNumber,
-        pawnValue
+        pawnValue,
+        pawnDuration
       } = this.state;
 
-      // const bikeStockQuery = `
-      //   mutation CreateStock($pawnSourceId, $pawnBrandId: ID!, $pawnPlateNumber: String!, $pawnValue: Int!) {
-      //     createStock(sourceId: $pawnSourceId, brandId: $pawnBrandId, plateNumber: $pawnPlateNumber, buy: $pawnValue, sell: $pawnValue) { id }
-      //   }
-      // `;
+      const { customerId } = pawnCustomer;
+
+      const bikeStockQuery = `
+         mutation CreateStock(
+           $bikeStockSourceId: ID!, 
+           $bikeStockBrandId: ID!, 
+           $bikeStockPlateNumber: String!, 
+           $bikeStockBuy: Int!, 
+           $bikeStockSell: Int!
+           ) {
+            createStock(
+              sourceId: $bikeStockSourceId, 
+              brandId: $bikeStockBrandId, 
+              plateNumber: $bikeStockPlateNumber, 
+              buy: $bikeStockBuy, 
+              sell: $bikeStockSell
+            ) { id }
+          }
+        `;
+
+      console.log(bikeStockQuery);
 
       // const pawnQuery = ``;
 
       const errorList = [];
+
+      if (!customerId) errorList.push('Harus pilih pelanggan');
 
       if (Regex.ValidateNumber(pawnVendorId))
         errorList.push('Jenis vendor harus di pilih');
@@ -175,13 +197,26 @@ class Pawn extends Component {
       if (Regex.ValidateNumber(numeral(pawnValue).value()))
         errorList.push('Nilai gadai harus di pilih');
 
+      if (Regex.ValidateNumber(pawnDuration))
+        errorList.push('Masa durasi harus di pilih');
+
       if (errorList.length > 0) throw new ValidationError(errorList);
 
+      // const bikeStockId = await graphQLClient.request(bikeStockQuery, {
+      //   bikeStockSourceId: 3,
+      //   bikeStockBrandId: parseInt(pawnBrandId, 10),
+      //   bikeStockVendorId: parseInt(pawnVendorId, 10),
+      //   bikeStockPlateNumber: pawnPlateNumber,
+      //   bikeStockBuy: numeral(pawnValue).value(),
+      //   bikeStockSell: numeral(pawnValue).value()
+      // });
+
       console.log({
-        pawnSourceId: 3,
-        pawnBrandId,
-        pawnPlateNumber,
-        pawnValue: numeral(pawnValue).value()
+        outstandingTransactionType: 2,
+        outstandingCustomerId: parseInt(customerId, 10),
+        outstandingDuration: parseInt(pawnDuration, 10),
+        outstandingValue: numeral(pawnValue).value(),
+        outstandingInterest: numeral(pawnValue).value()
       });
     } catch (ex) {
       ShowError(HandleError(ex));
@@ -266,7 +301,9 @@ class Pawn extends Component {
       pawnVendor,
       pawnBrand,
       pawnPlateNumber,
-      pawnValue
+      pawnValue,
+      pawnDuration,
+      pawnInterest
     } = this.state;
 
     const dropdownVendorList = vendorList.map(item => ({
@@ -309,6 +346,8 @@ class Pawn extends Component {
             pawnBrand={pawnBrand}
             pawnPlateNumber={pawnPlateNumber}
             pawnValue={pawnValue}
+            pawnDuration={pawnDuration}
+            pawnInterest={pawnInterest}
             dropdownVendorList={dropdownVendorList}
             dropdownBrandList={dropdownBrandList}
             // ==========================================

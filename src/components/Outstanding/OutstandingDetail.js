@@ -109,7 +109,7 @@ const OutstandingDetail = props => {
           name="outstandingDueDate"
           className="input"
           type="text"
-          value={outstandingDueDate}
+          value={outstandingDueDate || ''}
           onChange={handleChange}
         />
       </HorizontalInput>
