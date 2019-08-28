@@ -21,8 +21,6 @@ class Outstanding extends Component {
       // ==========================================
       // State
       transactionList: []
-      // ==========================================
-      // Function
     };
 
     this.handlePaging = this.handlePaging.bind(this);

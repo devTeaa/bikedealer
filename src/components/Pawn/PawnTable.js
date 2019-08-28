@@ -14,13 +14,15 @@ const PawnTable = props => {
     pagingIndex,
     // ==========================================
     // State
-    transactionList,
+    pawnList,
     // ==========================================
     // Function
     handlePaging
   } = props;
 
   if (isLoading) return <Loading />;
+
+  console.log(pawnList);
 
   return (
     <table className="table table-with-action is-hoverable">
@@ -35,23 +37,23 @@ const PawnTable = props => {
       </thead>
 
       <tbody>
-        {transactionList.length > 0 ? (
-          transactionList.map(item => {
+        {pawnList.length > 0 ? (
+          pawnList.map(item => {
             const {
-              outstandingId,
-              outstandingCustomerName,
-              outstandingValue,
-              outstandingDuration,
-              outstandingInterest
+              pawnId,
+              pawnValue,
+              pawnDuration,
+              pawnCustomerName,
+              pawnInterest
             } = item;
 
             return (
-              <tr key={outstandingId}>
-                <td>{outstandingId}</td>
+              <tr key={pawnId}>
+                <td>{pawnId}</td>
 
                 <td>
                   <div className="flex flex-as-column">
-                    <span>{outstandingCustomerName}</span>
+                    <span>{pawnCustomerName}</span>
 
                     <span>Phone pending</span>
                   </div>
@@ -59,13 +61,11 @@ const PawnTable = props => {
 
                 <td>
                   <div className="flex flex-as-column flex-g-2">
-                    {item.outstandingDetail.map(child => {
+                    {item.pawnDetail.map(child => {
                       const {
                         bikeStockPlateNumber,
                         bikeStockVendor,
-                        bikeStockBrand,
-                        bikeStockSource,
-                        bikeStockSourceId
+                        bikeStockBrand
                       } = child;
 
                       return (
@@ -77,19 +77,6 @@ const PawnTable = props => {
                           <span>
                             {bikeStockBrand} ({bikeStockVendor})
                           </span>
-                          {bikeStockSourceId === '1' ? (
-                            <span className="tag is-warning">
-                              {bikeStockSource}
-                            </span>
-                          ) : bikeStockSourceId === '2' ? (
-                            <span className="tag is-success">
-                              {bikeStockSource}
-                            </span>
-                          ) : (
-                            <span className="tag is-dark">
-                              {bikeStockSource}
-                            </span>
-                          )}
                         </div>
                       );
                     })}
@@ -98,9 +85,9 @@ const PawnTable = props => {
 
                 <td>
                   Rp{' '}
-                  {numeral(
-                    outstandingValue / outstandingDuration + outstandingInterest
-                  ).format('0,0')}
+                  {numeral(pawnValue / pawnDuration + pawnInterest).format(
+                    '0,0'
+                  )}
                 </td>
 
                 <td>
@@ -108,7 +95,7 @@ const PawnTable = props => {
                     <Link
                       type="button"
                       className="button is-info"
-                      to={`/outstandingform/${outstandingId}`}
+                      to={`/outstandingform/${pawnId}`}
                     >
                       <i className="fal fa-search" />
                     </Link>
