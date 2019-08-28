@@ -36,7 +36,7 @@ const BrandTable = props => {
           brandList.map(item => (
             <tr key={item.brandId}>
               <td>{item.brandName}</td>
-              <td>{item.brandVendorName}</td>
+              <td>{item.brandVendor}</td>
               <td>
                 <div className="flex flex-g-1">
                   <button

@@ -1,16 +1,15 @@
 import React, { Component } from 'react';
 import numeral from 'numeral';
 
+import moment from 'moment';
 import graphQLClient from '../../config';
-import DropdownSearch from '../../components/DropdownSearch';
-import HorizontalInput, {
-  HorizontalButton
-} from '../../components/Form/HorizontalForm';
 
 import { arrayValueWhereInt } from '../../components/_prototype';
-import { ShowError } from '../../components/Message';
+import { ShowError, ShowSuccess } from '../../components/Message';
 import { ValidationError, HandleError } from '../../components/Error';
 import * as Regex from '../../components/Regex';
+import PawnCustomerForm from '../../components/Pawn/PawnCustomerForm';
+import PawnBikeStockForm from '../../components/Pawn/PawnBikeStockForm';
 
 class PawnFormView extends Component {
   constructor() {
@@ -25,18 +24,25 @@ class PawnFormView extends Component {
       brandList: [],
       pawnId: '',
       // pawnSourceId: 3,
+      pawnCustomerIdentityNumber: '',
+      pawnCustomer: {},
       pawnVendorId: '',
       pawnVendor: '',
       pawnBrandId: '',
       pawnBrand: '',
       pawnPlateNumber: '',
-      pawnValue: ''
+      pawnValue: '',
+      pawnDuration: '',
+      pawnInterest: '',
+      pawnDueDate: moment().format('D')
     };
 
     this.handleChange = this.handleChange.bind(this);
     this.handleDropdownSearch = this.handleDropdownSearch.bind(this);
 
     this.handleSubmit = this.handleSubmit.bind(this);
+    this.handleClear = this.handleClear.bind(this);
+    this.handleSearchCustomer = this.handleSearchCustomer.bind(this);
   }
 
   async componentDidMount() {
@@ -122,7 +128,7 @@ class PawnFormView extends Component {
       });
 
       this.setState({ pawnBrand: '', pawnBrandId: '' });
-    } else if (e.dataset.name === 'bikeStockBrandId') {
+    } else if (e.dataset.name === 'pawnBrandId') {
       const { brandList } = this.state;
 
       this.setState({
@@ -136,11 +142,14 @@ class PawnFormView extends Component {
     }
   }
 
-  handleSubmit(e) {
+  async handleSubmit(e) {
     e.preventDefault();
+
+    this.setState({ isLoading: true });
 
     try {
       const {
+        pawnCustomer,
         // pawnId,
         // pawnSourceId,
         pawnVendorId,
@@ -148,18 +157,57 @@ class PawnFormView extends Component {
         pawnBrandId,
         // pawnBrand,
         pawnPlateNumber,
-        pawnValue
+        pawnValue,
+        pawnDuration,
+        pawnInterest,
+        pawnDueDate
       } = this.state;
 
-      // const bikeStockQuery = `
-      //   mutation CreateStock($pawnSourceId, $pawnBrandId: ID!, $pawnPlateNumber: String!, $pawnValue: Int!) {
-      //     createStock(sourceId: $pawnSourceId, brandId: $pawnBrandId, plateNumber: $pawnPlateNumber, buy: $pawnValue, sell: $pawnValue) { id }
-      //   }
-      // `;
+      const { customerId } = pawnCustomer;
 
-      // const pawnQuery = ``;
+      const bikeStockQuery = `
+         mutation CreateStock(
+           $bikeStockSourceId: ID!, 
+           $bikeStockBrandId: ID!, 
+           $bikeStockPlateNumber: String!, 
+           $bikeStockBuy: Int!, 
+           $bikeStockSell: Int!
+           ) {
+            createStock(
+              sourceId: $bikeStockSourceId, 
+              brandId: $bikeStockBrandId, 
+              plateNumber: $bikeStockPlateNumber, 
+              buy: $bikeStockBuy, 
+              sell: $bikeStockSell
+            ) { id }
+          }
+        `;
+
+      const pawnQuery = `
+          mutation CreateTransaction(
+              $pawnTransactionType: ID!, 
+              $pawnCustomerId: ID!, 
+              $pawnDuration: Int!, 
+              $pawnValue: Int!, 
+              $pawnInterest: Int!, 
+              $pawnDueDate: Int!, 
+              $pawnDetail: [TransactionDetailInput!]
+            ) {
+            createTransaction(
+              transactionTypeId: $pawnTransactionType,
+              customerId: $pawnCustomerId, 
+              value: $pawnValue, 
+              duration: $pawnDuration, 
+              interest: $pawnInterest, 
+              dueDayDate: $pawnDueDate,
+              transactionDetail: $pawnDetail,
+            ) { id }
+          }
+        `;
 
       const errorList = [];
+
+      if (!customerId) errorList.push('Harus pilih pelanggan');
 
       if (Regex.ValidateNumber(pawnVendorId))
         errorList.push('Jenis vendor harus di pilih');
@@ -173,17 +221,108 @@ class PawnFormView extends Component {
       if (Regex.ValidateNumber(numeral(pawnValue).value()))
         errorList.push('Nilai gadai harus di pilih');
 
+      if (Regex.ValidateNumber(pawnDuration))
+        errorList.push('Masa durasi harus di pilih');
+
+      if (Regex.ValidateNumber(pawnDueDate))
+        errorList.push('Tanggal jatuh tempo harus di pilih');
+
       if (errorList.length > 0) throw new ValidationError(errorList);
 
-      console.log({
-        pawnSourceId: 3,
-        pawnBrandId,
-        pawnPlateNumber,
-        pawnValue: numeral(pawnValue).value()
+      const {
+        createStock: { id: bikeStockId }
+      } = await graphQLClient.request(bikeStockQuery, {
+        bikeStockSourceId: 3,
+        bikeStockBrandId: parseInt(pawnBrandId, 10),
+        bikeStockVendorId: parseInt(pawnVendorId, 10),
+        bikeStockPlateNumber: pawnPlateNumber,
+        bikeStockBuy: numeral(pawnValue).value(),
+        bikeStockSell: numeral(pawnValue).value()
       });
+
+      await graphQLClient.request(pawnQuery, {
+        pawnCustomerId: parseInt(customerId, 10),
+        pawnTransactionType: 2,
+        pawnValue: numeral(pawnValue).value(),
+        pawnDuration: parseInt(pawnDuration, 10),
+        pawnInterest: numeral(pawnInterest).value(),
+        pawnDueDate: parseInt(pawnDueDate, 10),
+        pawnDetail: [
+          {
+            stock_id: parseInt(bikeStockId, 10)
+          }
+        ]
+      });
+
+      ShowSuccess('Berhasil menambah gadai');
     } catch (ex) {
       ShowError(HandleError(ex));
     }
+
+    this.setState({ isLoading: false });
+  }
+
+  handleClear(e) {
+    e.preventDefault();
+
+    this.setState({
+      pawnCustomerIdentityNumber: '',
+      pawnVendorId: '',
+      pawnVendor: '',
+      pawnBrandId: '',
+      pawnBrand: '',
+      pawnPlateNumber: '',
+      pawnValue: ''
+    });
+  }
+
+  async handleSearchCustomer(e) {
+    e.preventDefault();
+
+    this.setState({ isLoading: true });
+
+    try {
+      const { pawnCustomerIdentityNumber } = this.state;
+
+      const query = `
+        query CustomersConnection(
+          $first: Int!,
+          $offset: Int!,
+          $filter: CustomerFilterInputType
+        ) {
+          customersConnection(
+            first: $first,
+            offset: $offset,
+            isActive: true,
+            filter: $filter
+          ) {
+            customers {
+                customerId: id,
+                customerName: name,
+                customerAddress: address,
+                customerIdentityNumber: identity_number,
+                customerPhone: phone
+            }
+          }
+        }
+      `;
+
+      const {
+        customersConnection: { customers: customerList }
+      } = await graphQLClient.request(query, {
+        first: 1,
+        offset: 0,
+        filter: {
+          identity_number: { like: `%${pawnCustomerIdentityNumber}%` }
+        }
+      });
+
+      this.setState({ pawnCustomer: customerList[0] });
+    } catch (ex) {
+      ShowError(HandleError(ex));
+    }
+
+    this.setState({ isLoading: false });
   }
 
   render() {
@@ -195,11 +334,16 @@ class PawnFormView extends Component {
       vendorList,
       brandList,
       pawnId,
+      pawnCustomerIdentityNumber,
+      pawnCustomer,
       pawnVendorId,
       pawnVendor,
       pawnBrand,
       pawnPlateNumber,
-      pawnValue
+      pawnValue,
+      pawnDuration,
+      pawnInterest,
+      pawnDueDate
     } = this.state;
 
     const dropdownVendorList = vendorList.map(item => ({
@@ -216,62 +360,44 @@ class PawnFormView extends Component {
 
     return (
       <div className="columns">
-        <div className="column flex flex-as-column flex-g-1" />
+        <div className="column flex flex-as-column flex-g-1">
+          <PawnCustomerForm
+            // Base
+            isLoading={isLoading}
+            // ==========================================
+            // State
+            pawnCustomerIdentityNumber={pawnCustomerIdentityNumber}
+            pawnCustomer={pawnCustomer}
+            // ==========================================
+            // Functions
+            handleChange={this.handleChange}
+            handleSearchCustomer={this.handleSearchCustomer}
+          />
+        </div>
 
-        <div className="column is-two-fifths">
-          <form autoComplete="off">
-            <HorizontalInput labelText="Vendor" htmlForText="bikeStockVendor">
-              <DropdownSearch
-                options={dropdownVendorList}
-                stateName="pawnVendorId"
-                stateValue={pawnVendor}
-                handleChangeProps={this.handleDropdownSearch}
-              />
-            </HorizontalInput>
-
-            <HorizontalInput labelText="Brand" htmlForText="bikeStockBrand">
-              <DropdownSearch
-                options={dropdownBrandList}
-                stateName="pawnBrandId"
-                stateValue={pawnBrand}
-                handleChangeProps={this.handleDropdownSearch}
-              />
-            </HorizontalInput>
-
-            <HorizontalInput
-              labelText="Nomor Plat"
-              htmlForText="pawnPlateNumber"
-            >
-              <input
-                name="pawnPlateNumber"
-                className="input"
-                type="text"
-                placeholder="BP 1234 WA"
-                disabled={isLoading}
-                value={pawnPlateNumber}
-                onChange={this.handleChange}
-              />
-            </HorizontalInput>
-
-            <HorizontalInput labelText="Nilai Gadai" htmlForText="pawnValue">
-              <input
-                name="pawnValue"
-                className="input"
-                type="text"
-                placeholder="Rupiah"
-                disabled={isLoading}
-                value={pawnValue ? numeral(pawnValue).format('0,0') : ''}
-                onChange={this.handleChange}
-              />
-            </HorizontalInput>
-
-            <HorizontalButton
-              isLoading={isLoading}
-              stateId={pawnId}
-              handleSubmit={this.handleSubmit}
-              // handleClear={handleClear}
-            />
-          </form>
+        <div className="column">
+          <PawnBikeStockForm
+            // Base
+            isLoading={isLoading}
+            // ==========================================
+            // State
+            pawnId={pawnId}
+            pawnVendor={pawnVendor}
+            pawnBrand={pawnBrand}
+            pawnPlateNumber={pawnPlateNumber}
+            pawnValue={pawnValue}
+            pawnDuration={pawnDuration}
+            pawnInterest={pawnInterest}
+            pawnDueDate={pawnDueDate}
+            dropdownVendorList={dropdownVendorList}
+            dropdownBrandList={dropdownBrandList}
+            // ==========================================
+            // Functions
+            handleChange={this.handleChange}
+            handleDropdownSearch={this.handleDropdownSearch}
+            handleSubmit={this.handleSubmit}
+            handleClear={this.handleClear}
+          />
         </div>
       </div>
     );

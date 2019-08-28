@@ -97,10 +97,12 @@ class BikeStockFormView extends Component {
           brandVendorId: item.vendor.id
         }));
 
-        const sourceList = sources.map(item => ({
-          sourceId: item.id,
-          sourceName: item.description
-        }));
+        const sourceList = sources
+          .filter(item => item.id !== '3')
+          .map(item => ({
+            sourceId: item.id,
+            sourceName: item.description
+          }));
 
         this.setState({ vendorList, brandList, sourceList });
 

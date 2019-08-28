@@ -17,6 +17,7 @@ const PawnBikeStockForm = props => {
     pawnValue,
     pawnDuration,
     pawnInterest,
+    pawnDueDate,
     dropdownVendorList,
     dropdownBrandList,
     // ==========================================
@@ -26,6 +27,9 @@ const PawnBikeStockForm = props => {
     handleSubmit,
     handleClear
   } = props;
+
+  const pawnPayment =
+    numeral(pawnValue).value() / pawnDuration + numeral(pawnInterest).value();
 
   return (
     <form autoComplete="off">
@@ -96,8 +100,36 @@ const PawnBikeStockForm = props => {
           className="input"
           type="text"
           disabled={isLoading}
-          value={pawnInterest}
+          value={pawnInterest ? numeral(pawnInterest).format('0,0') : ''}
           onChange={handleChange}
+        />
+      </HorizontalInput>
+
+      <HorizontalInput
+        labelText="Tanggal jatuh tempo"
+        htmlForText="pawnDueDate"
+      >
+        <input
+          name="pawnDueDate"
+          className="input"
+          type="text"
+          disabled={isLoading}
+          value={pawnDueDate}
+          onChange={handleChange}
+        />
+      </HorizontalInput>
+
+      <HorizontalInput labelText="Pembayaran per bulan">
+        <input
+          className="input"
+          type="text"
+          value={
+            pawnPayment > 0 && pawnPayment !== Infinity
+              ? numeral(pawnPayment).format('0,0')
+              : ''
+          }
+          disabled
+          readOnly
         />
       </HorizontalInput>
 

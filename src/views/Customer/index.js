@@ -60,13 +60,11 @@ class Customer extends Component {
           query CustomersConnection(
             $first: Int!, 
             $offset: Int!, 
-            $filter: CustomerFilterInputType
             ) {
             customersConnection(
               first: $first, 
               offset: $offset, 
               isActive: true, 
-              filter: $filter
               ) {
                 totalCount,
                 customers {
@@ -81,8 +79,6 @@ class Customer extends Component {
           `;
 
         const { pagingCount, customerSearch } = this.state;
-
-        console.log(customerSearch);
 
         const {
           customersConnection: { totalCount, customers: customerList }

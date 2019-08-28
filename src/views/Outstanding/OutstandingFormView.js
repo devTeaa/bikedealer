@@ -80,7 +80,6 @@ class OutstandingFormView extends Component {
         this.setState({ outstandingId: id, outStandingStep: 2 });
       }
     } catch (ex) {
-      console.log(ex);
       ShowError(HandleError(ex));
     }
 
@@ -173,8 +172,6 @@ class OutstandingFormView extends Component {
         `;
 
         const { plateNumberSearch } = this.state;
-
-        console.log(plateNumberSearch);
 
         const {
           stocksConnection: { stocks }
@@ -298,8 +295,6 @@ class OutstandingFormView extends Component {
             bikeStockSource: child.stock.source.description
           }))
         }))[0];
-
-        console.log(transactionData);
 
         this.setState({
           ...transactionData
@@ -523,8 +518,7 @@ class OutstandingFormView extends Component {
         `;
 
       const errorList = [];
-      if (Regex.ValidateNumber(outstandingCustomer))
-        errorList.push('Pelanggan tidak boleh kosong');
+      if (!outstandingCustomer) errorList.push('Pelanggan tidak boleh kosong');
 
       if (Regex.ValidateNumber(outstandingDuration))
         errorList.push('Durasi Outstanding tidak boleh kosong');

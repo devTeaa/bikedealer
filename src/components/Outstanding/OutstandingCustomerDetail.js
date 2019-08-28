@@ -5,9 +5,6 @@ import HorizontalInput from '../Form/HorizontalForm';
 const OutstandingCustomerDetail = props => {
   const { customerList, outstandingCustomerId } = props;
 
-  console.log(outstandingCustomerId);
-  console.log(customerList);
-
   let customerName = '';
   let customerIdentityNumber = '';
   let customerAddress = '';
