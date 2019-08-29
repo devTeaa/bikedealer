@@ -25,6 +25,7 @@ class PawnFormView extends Component {
       pawnId: '',
       pawnCustomerIdentityNumber: '',
       pawnCustomer: {},
+      pawnStockId: '',
       pawnVendorId: '',
       pawnVendor: '',
       pawnBrandId: '',
@@ -133,7 +134,6 @@ class PawnFormView extends Component {
                     phone
                   },
                   transaction_detail {
-                    id,
                     stock {
                       id,
                       plate_number,
@@ -180,6 +180,7 @@ class PawnFormView extends Component {
 
           const pawnData = transactions.map(item => ({
             pawnId: item.id,
+            pawnStockId: item.transaction_detail[0].stock.id,
             pawnVendorId: item.transaction_detail[0].stock.brand.vendor.id,
             pawnVendor: item.transaction_detail[0].stock.brand.vendor.name,
             pawnBrandId: item.transaction_detail[0].stock.brand.id,
@@ -245,14 +246,13 @@ class PawnFormView extends Component {
     this.setState({ isLoading: true });
 
     try {
+      let { pawnStockId } = this.state;
+
       const {
+        pawnId,
         pawnCustomer,
-        // pawnId,
-        // pawnSourceId,
         pawnVendorId,
-        // pawnVendor,
         pawnBrandId,
-        // pawnBrand,
         pawnPlateNumber,
         pawnValue,
         pawnDuration,
@@ -280,7 +280,31 @@ class PawnFormView extends Component {
           }
         `;
 
-      const pawnQuery = `
+      const pawnQuery = pawnId
+        ? `
+          mutation UpdateTransaction(
+            $pawnId: ID!, 
+            $pawnTransactionType: ID!, 
+            $pawnCustomerId: ID!, 
+            $pawnDuration: Int!, 
+            $pawnValue: Int!, 
+            $pawnInterest: Int!, 
+            $pawnDueDate: Int!, 
+            $pawnDetail: [TransactionDetailInput!]
+          ) {
+            updateTransaction(
+              id: $pawnId,
+              transactionTypeId: $pawnTransactionType,
+              customerId: $pawnCustomerId,
+              value: $pawnValue,
+              duration: $pawnDuration,
+              interest: $pawnInterest,
+              dueDayDate: $pawnDueDate,
+              transactionDetail: $pawnDetail
+            ) { id }
+          }
+        `
+        : `
           mutation CreateTransaction(
               $pawnTransactionType: ID!, 
               $pawnCustomerId: ID!, 
@@ -326,18 +350,23 @@ class PawnFormView extends Component {
 
       if (errorList.length > 0) throw new ValidationError(errorList);
 
-      const {
-        createStock: { id: bikeStockId }
-      } = await graphQLClient.request(bikeStockQuery, {
-        bikeStockSourceId: 3,
-        bikeStockBrandId: parseInt(pawnBrandId, 10),
-        bikeStockVendorId: parseInt(pawnVendorId, 10),
-        bikeStockPlateNumber: pawnPlateNumber,
-        bikeStockBuy: numeral(pawnValue).value(),
-        bikeStockSell: numeral(pawnValue).value()
-      });
+      if (!pawnStockId) {
+        const {
+          createStock: { id: bikeStockId }
+        } = await graphQLClient.request(bikeStockQuery, {
+          bikeStockSourceId: 3,
+          bikeStockBrandId: parseInt(pawnBrandId, 10),
+          bikeStockVendorId: parseInt(pawnVendorId, 10),
+          bikeStockPlateNumber: pawnPlateNumber,
+          bikeStockBuy: numeral(pawnValue).value(),
+          bikeStockSell: numeral(pawnValue).value()
+        });
+
+        pawnStockId = bikeStockId;
+      }
 
       await graphQLClient.request(pawnQuery, {
+        pawnId: parseInt(pawnId, 10),
         pawnCustomerId: parseInt(customerId, 10),
         pawnTransactionType: 2,
         pawnValue: numeral(pawnValue).value(),
@@ -346,12 +375,12 @@ class PawnFormView extends Component {
         pawnDueDate: parseInt(pawnDueDate, 10),
         pawnDetail: [
           {
-            stock_id: parseInt(bikeStockId, 10)
+            stock_id: parseInt(pawnStockId, 10)
           }
         ]
       });
 
-      ShowSuccess('Berhasil menambah gadai');
+      ShowSuccess(`Berhasil ${pawnId ? 'mengupdate' : 'menambah'} gadai`);
     } catch (ex) {
       ShowError(HandleError(ex));
     }

@@ -106,6 +106,14 @@ const routes = [
     component: PawnFormView,
     showOnHeader: false,
     menuLabel: false
+  },
+  {
+    url: '/pawnForm',
+    name: 'Payment',
+    component: PawnFormView,
+    showOnHeader: true,
+    menuLabel: Transaction,
+    menuIcon: 'fal fa-comment-dollar'
   }
 ];
 
