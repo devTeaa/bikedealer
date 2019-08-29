@@ -22,8 +22,6 @@ const PawnTable = props => {
 
   if (isLoading) return <Loading />;
 
-  console.log(pawnList);
-
   return (
     <table className="table table-with-action is-hoverable">
       <thead>
@@ -44,6 +42,7 @@ const PawnTable = props => {
               pawnValue,
               pawnDuration,
               pawnCustomerName,
+              pawnCustomerPhone,
               pawnInterest
             } = item;
 
@@ -55,7 +54,7 @@ const PawnTable = props => {
                   <div className="flex flex-as-column">
                     <span>{pawnCustomerName}</span>
 
-                    <span>Phone pending</span>
+                    <span>{pawnCustomerPhone}</span>
                   </div>
                 </td>
 
@@ -95,7 +94,7 @@ const PawnTable = props => {
                     <Link
                       type="button"
                       className="button is-info"
-                      to={`/outstandingform/${pawnId}`}
+                      to={`/pawnform/${pawnId}`}
                     >
                       <i className="fal fa-search" />
                     </Link>

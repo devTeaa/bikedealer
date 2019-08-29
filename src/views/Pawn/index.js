@@ -53,7 +53,8 @@ class Pawn extends Component {
                 interest,
                 due_day_date,
                 customer {
-                  name
+                  name,
+                  phone
                 },
                 transaction_detail {
                   id,
@@ -85,6 +86,7 @@ class Pawn extends Component {
           pawnDuration: item.duration,
           pawnInterest: item.interest,
           pawnCustomerName: item.customer.name,
+          pawnCustomerPhone: item.customer.phone,
           pawnDetail: item.transaction_detail.map(child => ({
             bikeStockPlateNumber: child.stock.plate_number,
             bikeStockBrand: child.stock.brand.name,

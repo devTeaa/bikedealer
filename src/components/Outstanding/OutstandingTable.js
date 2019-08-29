@@ -40,6 +40,7 @@ const OutstandingTable = props => {
             const {
               outstandingId,
               outstandingCustomerName,
+              outstandingCustomerPhone,
               outstandingValue,
               outstandingDuration,
               outstandingInterest
@@ -53,7 +54,7 @@ const OutstandingTable = props => {
                   <div className="flex flex-as-column">
                     <span>{outstandingCustomerName}</span>
 
-                    <span>Phone pending</span>
+                    <span>{outstandingCustomerPhone}</span>
                   </div>
                 </td>
 

@@ -23,7 +23,6 @@ class PawnFormView extends Component {
       vendorList: [],
       brandList: [],
       pawnId: '',
-      // pawnSourceId: 3,
       pawnCustomerIdentityNumber: '',
       pawnCustomer: {},
       pawnVendorId: '',
@@ -49,7 +48,13 @@ class PawnFormView extends Component {
     this.setState({ isLoading: true });
 
     try {
-      await this.populatePawn();
+      const {
+        match: {
+          params: { id }
+        }
+      } = this.props;
+
+      await this.populatePawn(id);
     } catch (ex) {
       ShowError(HandleError(ex));
     }
@@ -57,7 +62,7 @@ class PawnFormView extends Component {
     this.setState({ isLoading: false });
   }
 
-  async populatePawn() {
+  async populatePawn(pawnId = '') {
     return new Promise(async (resolve, reject) => {
       try {
         const queryVendor = `
@@ -100,6 +105,98 @@ class PawnFormView extends Component {
         }));
 
         this.setState({ vendorList, brandList });
+
+        if (pawnId) {
+          const transactionQuery = `
+            query TransactionsConnection(
+              $first: Int!,
+              $offset: Int!,
+              $filter: TransactionFilterInputType
+            ) {
+              transactionsConnection(
+                first: $first,
+                offset: $offset,
+                isActive: true,
+                filter: $filter
+              ) {
+                transactions {
+                  id,
+                  value,
+                  duration,
+                  interest,
+                  due_day_date,
+                  customer {
+                    id,
+                    name,
+                    identity_number,
+                    address,
+                    phone
+                  },
+                  transaction_detail {
+                    id,
+                    stock {
+                      id,
+                      plate_number,
+                      buy,
+                      sell,
+                      brand {
+                        id,
+                        name,
+                        vendor {
+                          id,
+                          name
+                        }
+                      },
+                      source {
+                        id,
+                        description
+                      }
+                    }
+                  }
+                } 
+              }
+            }
+          `;
+
+          const {
+            transactionsConnection: { transactions }
+          } = await graphQLClient.request(transactionQuery, {
+            first: 1,
+            offset: 0,
+            filter: {
+              id: { equal: pawnId }
+            }
+          });
+
+          const transactionCustomer = transactions[0].customer;
+
+          const pawnCustomer = {
+            customerId: transactionCustomer.id,
+            customerName: transactionCustomer.name,
+            customerAddress: transactionCustomer.address,
+            customerIdentityNumber: transactionCustomer.identity_number,
+            customerPhone: transactionCustomer.phone
+          };
+
+          const pawnData = transactions.map(item => ({
+            pawnId: item.id,
+            pawnVendorId: item.transaction_detail[0].stock.brand.vendor.id,
+            pawnVendor: item.transaction_detail[0].stock.brand.vendor.name,
+            pawnBrandId: item.transaction_detail[0].stock.brand.id,
+            pawnBrand: item.transaction_detail[0].stock.brand.name,
+            pawnPlateNumber: item.transaction_detail[0].stock.plate_number,
+            pawnValue: item.value,
+            pawnDuration: item.duration,
+            pawnInterest: item.interest,
+            pawnDueDate: item.due_day_date
+          }))[0];
+
+          this.setState({
+            pawnCustomer,
+            pawnCustomerIdentityNumber: pawnCustomer.customerIdentityNumber,
+            ...pawnData
+          });
+        }
 
         resolve('Completed');
       } catch (ex) {
