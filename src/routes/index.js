@@ -6,7 +6,6 @@ import Home from '../views/Home';
 import Outstanding from '../views/Outstanding';
 import OutstandingFormView from '../views/Outstanding/OutstandingFormView';
 import Payment from '../views/Payment';
-import Spending from '../views/Spending';
 import VendorBrand from '../views/VendorBrand';
 import Pawn from '../views/Pawn';
 import PawnFormView from '../views/Pawn/PawnFormView';
@@ -61,14 +60,6 @@ const routes = [
     showOnHeader: true,
     menuLabel: Master,
     menuIcon: 'fal fa-user-circle'
-  },
-  {
-    url: '/spending',
-    name: 'Spending',
-    component: Spending,
-    showOnHeader: true,
-    menuLabel: Transaction,
-    menuIcon: 'fal fa-money-bill-alt'
   },
   {
     url: '/outstanding',

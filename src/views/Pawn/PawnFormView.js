@@ -137,8 +137,6 @@ class PawnFormView extends Component {
                     stock {
                       id,
                       plate_number,
-                      buy,
-                      sell,
                       brand {
                         id,
                         name,
@@ -267,15 +265,11 @@ class PawnFormView extends Component {
            $bikeStockSourceId: ID!, 
            $bikeStockBrandId: ID!, 
            $bikeStockPlateNumber: String!, 
-           $bikeStockBuy: Int!, 
-           $bikeStockSell: Int!
            ) {
             createStock(
               sourceId: $bikeStockSourceId, 
               brandId: $bikeStockBrandId, 
               plateNumber: $bikeStockPlateNumber, 
-              buy: $bikeStockBuy, 
-              sell: $bikeStockSell
             ) { id }
           }
         `;
@@ -357,9 +351,7 @@ class PawnFormView extends Component {
           bikeStockSourceId: 3,
           bikeStockBrandId: parseInt(pawnBrandId, 10),
           bikeStockVendorId: parseInt(pawnVendorId, 10),
-          bikeStockPlateNumber: pawnPlateNumber,
-          bikeStockBuy: numeral(pawnValue).value(),
-          bikeStockSell: numeral(pawnValue).value()
+          bikeStockPlateNumber: pawnPlateNumber
         });
 
         pawnStockId = bikeStockId;

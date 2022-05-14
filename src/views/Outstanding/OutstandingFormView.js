@@ -154,8 +154,6 @@ class OutstandingFormView extends Component {
               stocks {
                 id,
                 plate_number,
-                buy,
-                sell,
                 brand {
                   name,
                   vendor {
@@ -186,8 +184,6 @@ class OutstandingFormView extends Component {
         const bikeStockList = stocks.map(item => ({
           bikeStockId: item.id,
           bikeStockPlateNumber: item.plate_number,
-          bikeStockBuy: item.buy,
-          bikeStockSell: item.sell,
           bikeStockBrand: item.brand.name,
           bikeStockVendor: item.brand.vendor.name,
           bikeStockSourceId: item.source.id,
@@ -236,8 +232,6 @@ class OutstandingFormView extends Component {
                     stock {
                       id,
                       plate_number,
-                      buy,
-                      sell,
                       brand {
                         name,
                         vendor {
@@ -287,8 +281,6 @@ class OutstandingFormView extends Component {
             id: child.id,
             bikeStockId: child.stock.id,
             bikeStockPlateNumber: child.stock.plate_number,
-            bikeStockBuy: child.stock.buy,
-            bikeStockSell: child.stock.sell,
             bikeStockBrand: child.stock.brand.name,
             bikeStockVendor: child.stock.brand.vendor.name,
             bikeStockSourceId: child.stock.source.id,
