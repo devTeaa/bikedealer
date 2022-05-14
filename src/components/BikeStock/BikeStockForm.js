@@ -1,5 +1,4 @@
 import React from 'react';
-import numeral from 'numeral';
 
 import DropdownSearch from '../DropdownSearch';
 import HorizontalInput, { HorizontalButton } from '../Form/HorizontalForm';
@@ -19,8 +18,9 @@ const BikeStockForm = props => {
     bikeStockVendor,
     bikeStockBrand,
     bikeStockPlateNumber,
-    bikeStockBuy,
-    bikeStockSell,
+    bikeNoRangka,
+    bikeNoMesin,
+    bikeManufDate,
     // ==========================================
     // Function
     handleChange,
@@ -93,26 +93,38 @@ const BikeStockForm = props => {
         />
       </HorizontalInput>
 
-      <HorizontalInput labelText="Nilai Beli" htmlForText="bikeStockBuy">
+      <HorizontalInput labelText="Nomor Rangka" htmlForText="bikeNoRangka">
         <input
-          name="bikeStockBuy"
+          name="bikeNoRangka"
           className="input"
           type="text"
-          placeholder="Rupiah"
+          placeholder=""
           disabled={isLoading}
-          value={bikeStockBuy ? numeral(bikeStockBuy).format('0,0') : ''}
+          value={bikeNoRangka}
           onChange={handleChange}
         />
       </HorizontalInput>
 
-      <HorizontalInput labelText="Nilai Jual" htmlForText="bikeStockSell">
+      <HorizontalInput labelText="No Mesin" htmlForText="bikeNoMesin">
         <input
-          name="bikeStockSell"
+          name="bikeNoMesin"
           className="input"
           type="text"
-          placeholder="Rupiah"
+          placeholder=""
           disabled={isLoading}
-          value={bikeStockSell ? numeral(bikeStockSell).format('0,0') : ''}
+          value={bikeNoMesin}
+          onChange={handleChange}
+        />
+      </HorizontalInput>
+
+      <HorizontalInput labelText="Tahun Perakitan" htmlForText="bikeManufDate">
+        <input
+          name="bikeManufDate"
+          className="input"
+          type="text"
+          placeholder=""
+          disabled={isLoading}
+          value={bikeManufDate}
           onChange={handleChange}
         />
       </HorizontalInput>

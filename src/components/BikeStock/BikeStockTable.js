@@ -16,10 +16,6 @@ const BikeStockTable = props => {
     // State
     bikeStockList,
     bikeStockSearchPlateNumber,
-    bikeStockSearchBuyFrom,
-    bikeStockSearchBuyTo,
-    bikeStockSearchSellFrom,
-    bikeStockSearchSellTo,
     // ==========================================
     // Function
     bindBikeStock,
@@ -40,50 +36,6 @@ const BikeStockTable = props => {
             value={bikeStockSearchPlateNumber}
             onChange={handleChange}
           />
-        </HorizontalInput>
-
-        <HorizontalInput labelText="Harga Beli">
-          <div className="flex flex-g-1 flex-align-center">
-            <input
-              className="input"
-              name="bikeStockSearchBuyFrom"
-              type="text"
-              value={bikeStockSearchBuyFrom}
-              onChange={handleChange}
-            />
-
-            <span>Hingga</span>
-
-            <input
-              className="input"
-              name="bikeStockSearchBuyTo"
-              type="text"
-              value={bikeStockSearchBuyTo}
-              onChange={handleChange}
-            />
-          </div>
-        </HorizontalInput>
-
-        <HorizontalInput labelText="Harga Jual">
-          <div className="flex flex-g-1 flex-align-center">
-            <input
-              className="input"
-              name="bikeStockSearchSellFrom"
-              type="text"
-              value={bikeStockSearchSellFrom}
-              onChange={handleChange}
-            />
-
-            <span>Hingga</span>
-
-            <input
-              className="input"
-              name="bikeStockSearchSellTo"
-              type="text"
-              value={bikeStockSearchSellTo}
-              onChange={handleChange}
-            />
-          </div>
         </HorizontalInput>
 
         <HorizontalButton

@@ -1,5 +1,4 @@
 import React, { Component } from 'react';
-import numeral from 'numeral';
 
 import BikeStockForm from '../../components/BikeStock/BikeStockForm';
 import { arrayValueWhereInt } from '../../components/_prototype';
@@ -27,8 +26,9 @@ class BikeStockFormView extends Component {
       bikeStockBrandId: '',
       bikeStockBrand: '',
       bikeStockPlateNumber: '',
-      bikeStockSell: '',
-      bikeStockBuy: ''
+      bikeNoRangka: '',
+      bikeNoMesin: '',
+      bikeManufDate: ''
     };
 
     this.handleChange = this.handleChange.bind(this);
@@ -159,8 +159,9 @@ class BikeStockFormView extends Component {
         bikeStockVendorId,
         bikeStockBrandId,
         bikeStockPlateNumber,
-        bikeStockBuy,
-        bikeStockSell
+        bikeNoRangka,
+        bikeNoMesin,
+        bikeManufDate
       } = this.state;
 
       const query = bikeStockId
@@ -170,8 +171,9 @@ class BikeStockFormView extends Component {
             $bikeStockSourceId: ID!, 
             $bikeStockBrandId: ID!, 
             $bikeStockPlateNumber: String!, 
-            $bikeStockBuy: Int!, 
-            $bikeStockSell: Int!
+            $bikeNoRangka: String!,
+            $bikeNoMesin: String!,
+            $bikeManufDate: String!
             ) 
             {
             updateStock(
@@ -179,8 +181,9 @@ class BikeStockFormView extends Component {
               sourceId: $bikeStockSourceId, 
               brandId: $bikeStockBrandId, 
               plateNumber: $bikeStockPlateNumber, 
-              buy: $bikeStockBuy, 
-              sell: $bikeStockSell
+              bikeNoRangka: $bikeNoRangka,
+              bikeNoMesin: $bikeNoMesin,
+              bikeManufDate: $bikeManufDate
             ) { id }
           }
         `
@@ -189,15 +192,14 @@ class BikeStockFormView extends Component {
            $bikeStockSourceId: ID!, 
            $bikeStockBrandId: ID!, 
            $bikeStockPlateNumber: String!, 
-           $bikeStockBuy: Int!, 
-           $bikeStockSell: Int!
+           $bikeNoRangka: String!,
+           $bikeNoMesin: String!,
+           $bikeManufDate: String!
            ) {
             createStock(
               sourceId: $bikeStockSourceId, 
               brandId: $bikeStockBrandId, 
               plateNumber: $bikeStockPlateNumber, 
-              buy: $bikeStockBuy, 
-              sell: $bikeStockSell
             ) { id }
           }
         `;
@@ -216,11 +218,14 @@ class BikeStockFormView extends Component {
       if (Regex.ValidateString(bikeStockPlateNumber))
         errorList.push('Nomor plat tidak boleh kosong');
 
-      if (Regex.ValidateString(bikeStockBuy))
-        errorList.push('Nilai jual tidak boleh kosong');
+      if (Regex.ValidateString(bikeNoRangka))
+        errorList.push('Nomor plat tidak boleh kosong');
 
-      if (Regex.ValidateString(bikeStockSell))
-        errorList.push('Nilai jual tidak boleh kosong');
+      if (Regex.ValidateString(bikeNoMesin))
+        errorList.push('Nomor plat tidak boleh kosong');
+
+      if (Regex.ValidateString(bikeManufDate))
+        errorList.push('Nomor plat tidak boleh kosong');
 
       if (errorList.length > 0) throw new ValidationError(errorList);
 
@@ -230,8 +235,9 @@ class BikeStockFormView extends Component {
         bikeStockBrandId: parseInt(bikeStockBrandId, 10),
         bikeStockVendorId: parseInt(bikeStockVendorId, 10),
         bikeStockPlateNumber,
-        bikeStockBuy: numeral(bikeStockBuy).value(),
-        bikeStockSell: numeral(bikeStockSell).value()
+        bikeNoRangka,
+        bikeNoMesin,
+        bikeManufDate
       });
 
       this.handleClear();
@@ -252,8 +258,9 @@ class BikeStockFormView extends Component {
       bikeStockBrandId: '',
       bikeStockBrand: '',
       bikeStockPlateNumber: '',
-      bikeStockBuy: '',
-      bikeStockSell: ''
+      bikeNoRangka: '',
+      bikeNoMesin: '',
+      bikeManufDate: ''
     });
   }
 
@@ -273,8 +280,9 @@ class BikeStockFormView extends Component {
       bikeStockBrandId,
       bikeStockBrand,
       bikeStockPlateNumber,
-      bikeStockSell,
-      bikeStockBuy
+      bikeNoRangka,
+      bikeNoMesin,
+      bikeManufDate
     } = this.state;
 
     return (
@@ -293,8 +301,9 @@ class BikeStockFormView extends Component {
         bikeStockBrandId={bikeStockBrandId}
         bikeStockBrand={bikeStockBrand}
         bikeStockPlateNumber={bikeStockPlateNumber}
-        bikeStockSell={bikeStockSell}
-        bikeStockBuy={bikeStockBuy}
+        bikeNoRangka={bikeNoRangka}
+        bikeNoMesin={bikeNoMesin}
+        bikeManufDate={bikeManufDate}
         // ==========================================
         // Function
         handleChange={this.handleChange}

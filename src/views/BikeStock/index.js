@@ -1,6 +1,5 @@
 import React, { Component } from 'react';
 import { Link } from 'react-router-dom';
-import numeral from 'numeral';
 
 import BikeStockTable from '../../components/BikeStock/BikeStockTable';
 
@@ -22,11 +21,7 @@ class BikeStock extends Component {
       // ==========================================
       // State
       bikeStockList: [],
-      bikeStockSearchPlateNumber: '',
-      bikeStockSearchBuyFrom: '',
-      bikeStockSearchBuyTo: '',
-      bikeStockSearchSellFrom: '',
-      bikeStockSearchSellTo: ''
+      bikeStockSearchPlateNumber: ''
     };
 
     this.handleChange = this.handleChange.bind(this);
@@ -61,8 +56,6 @@ class BikeStock extends Component {
               stocks {
                   id,
                   plate_number,
-                  buy,
-                  sell,
                   brand {
                     id,
                     name,
@@ -80,14 +73,7 @@ class BikeStock extends Component {
             }
           `;
 
-        const {
-          pagingCount,
-          bikeStockSearchPlateNumber,
-          bikeStockSearchBuyFrom,
-          bikeStockSearchBuyTo,
-          bikeStockSearchSellFrom,
-          bikeStockSearchSellTo
-        } = this.state;
+        const { pagingCount, bikeStockSearchPlateNumber } = this.state;
 
         const {
           stocksConnection: { totalCount, stocks }
@@ -95,33 +81,13 @@ class BikeStock extends Component {
           first: pagingCount,
           offset: pagingIndex * pagingCount,
           filter: {
-            plate_number: { ilike: `%${bikeStockSearchPlateNumber}%` },
-            buy: {
-              between: [
-                bikeStockSearchBuyFrom
-                  ? numeral(bikeStockSearchBuyFrom).value()
-                  : 0,
-                bikeStockSearchBuyTo ? numeral(bikeStockSearchBuyTo).value() : 0
-              ]
-            },
-            sell: {
-              between: [
-                bikeStockSearchSellFrom
-                  ? numeral(bikeStockSearchSellFrom).value()
-                  : 0,
-                bikeStockSearchSellTo
-                  ? numeral(bikeStockSearchSellTo).value()
-                  : 0
-              ]
-            }
+            plate_number: { ilike: `%${bikeStockSearchPlateNumber}%` }
           }
         });
 
         const bikeStockList = stocks.map(item => ({
           bikeStockId: item.id,
           bikeStockPlateNumber: item.plate_number,
-          bikeStockBuy: item.buy,
-          bikeStockSell: item.sell,
           bikeStockSourceId: item.source.id,
           bikeStockSource: item.source.name,
           bikeStockBrandId: item.brand.id,
@@ -219,11 +185,7 @@ class BikeStock extends Component {
       // ==========================================
       // State
       bikeStockList,
-      bikeStockSearchPlateNumber,
-      bikeStockSearchBuyFrom,
-      bikeStockSearchBuyTo,
-      bikeStockSearchSellFrom,
-      bikeStockSearchSellTo
+      bikeStockSearchPlateNumber
     } = this.state;
 
     return (
@@ -244,10 +206,6 @@ class BikeStock extends Component {
           // State
           bikeStockList={bikeStockList}
           bikeStockSearchPlateNumber={bikeStockSearchPlateNumber}
-          bikeStockSearchBuyFrom={bikeStockSearchBuyFrom}
-          bikeStockSearchBuyTo={bikeStockSearchBuyTo}
-          bikeStockSearchSellFrom={bikeStockSearchSellFrom}
-          bikeStockSearchSellTo={bikeStockSearchSellTo}
           // ==========================================
           // Function
           bindBikeStock={this.bindBikeStock}
