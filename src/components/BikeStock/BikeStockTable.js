@@ -1,5 +1,5 @@
 import React from 'react';
-import numeral from 'numeral';
+import { Link } from 'react-router-dom';
 
 import Loading from '../Loading';
 import TableFootPaging from '../Table/TableFootPaging';
@@ -18,7 +18,6 @@ const BikeStockTable = props => {
     bikeStockSearchPlateNumber,
     // ==========================================
     // Function
-    bindBikeStock,
     handleChange,
     handleDelete,
     handlePaging,
@@ -51,7 +50,6 @@ const BikeStockTable = props => {
             <tr>
               <th>Nomor Plat</th>
               <th>Merk Motor</th>
-              <th>Nilai Jual</th>
               <th>Sumber</th>
               <th>Action</th>
             </tr>
@@ -62,25 +60,29 @@ const BikeStockTable = props => {
                 <tr key={item.bikeStockId}>
                   <td>{item.bikeStockPlateNumber}</td>
                   <td>{`(${item.bikeStockVendor}) ${item.bikeStockBrand}`}</td>
-                  <td>{numeral(item.bikeStockSell).format('0,0')}</td>
                   <td>
                     {item.bikeStockSourceId === '1' ? (
-                      <span className="tag is-warning">Seken</span>
+                      <span className="tag is-warning">
+                        {item.bikeStockSource}
+                      </span>
                     ) : item.bikeStockSourceId === '2' ? (
-                      <span className="tag is-success">Baru</span>
+                      <span className="tag is-success">
+                        {item.bikeStockSource}
+                      </span>
                     ) : (
-                      <span className="tag is-dark">BPKB</span>
+                      <span className="tag is-dark">
+                        {item.bikeStockSource}
+                      </span>
                     )}
                   </td>
                   <td>
                     <div className="flex flex-g-1">
-                      <button
-                        type="button"
+                      <Link
                         className="button is-info"
-                        onClick={() => bindBikeStock(item)}
+                        to={`/bikestock/${item.bikeStockId}`}
                       >
                         <i className="fal fa-pencil-alt" />
-                      </button>
+                      </Link>
 
                       <button
                         type="button"

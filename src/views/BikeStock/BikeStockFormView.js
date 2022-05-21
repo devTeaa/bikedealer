@@ -77,6 +77,36 @@ class BikeStockFormView extends Component {
           }
         `;
 
+        const queryStockDetail = `
+          query StocksConnection(
+            $first: Int!, 
+            $offset: Int!,
+            $filter: StockFilterInputType
+            ) {
+            stocksConnection(first: $first, offset: $offset, isActive: true, filter: $filter) {
+              stocks {
+                  id,
+                  no_mesin,
+                  no_rangka,
+                  plate_number,
+                  manuf_date,
+                  brand {
+                    id,
+                    name,
+                    vendor {
+                      id,
+                      name
+                    }
+                  },
+                  source {
+                    id,
+                    description
+                  }
+                }
+              }
+            }
+          `;
+
         const {
           vendorsConnection: { vendors },
           brandsConnection: { brands },
@@ -105,6 +135,33 @@ class BikeStockFormView extends Component {
           }));
 
         this.setState({ vendorList, brandList, sourceList });
+
+        if (this.props.match.params.id) {
+          const {
+            stocksConnection: {
+              stocks: [stock]
+            }
+          } = await graphQLClient.request(queryStockDetail, {
+            first: 1,
+            offset: 0,
+            filter: {
+              id: { equal: this.props.match.params.id }
+            }
+          });
+
+          this.setState({
+            bikeStockId: stock.id,
+            bikeStockSourceId: stock.source.id,
+            bikeStockVendorId: stock.brand.vendor.id,
+            bikeStockVendor: stock.brand.vendor.name,
+            bikeStockBrandId: stock.brand.id,
+            bikeStockBrand: stock.brand.name,
+            bikeStockPlateNumber: stock.plate_number,
+            bikeNoRangka: stock.no_rangka,
+            bikeNoMesin: stock.no_mesin,
+            bikeManufDate: stock.manuf_date
+          });
+        }
 
         resolve('Completed');
       } catch (ex) {
@@ -181,9 +238,9 @@ class BikeStockFormView extends Component {
               sourceId: $bikeStockSourceId, 
               brandId: $bikeStockBrandId, 
               plateNumber: $bikeStockPlateNumber, 
-              bikeNoRangka: $bikeNoRangka,
-              bikeNoMesin: $bikeNoMesin,
-              bikeManufDate: $bikeManufDate
+              noRangka: $bikeNoRangka,
+              noMesin: $bikeNoMesin,
+              manufDate: $bikeManufDate
             ) { id }
           }
         `
@@ -200,6 +257,9 @@ class BikeStockFormView extends Component {
               sourceId: $bikeStockSourceId, 
               brandId: $bikeStockBrandId, 
               plateNumber: $bikeStockPlateNumber, 
+              noRangka: $bikeNoRangka,
+              noMesin: $bikeNoMesin,
+              manufDate: $bikeManufDate
             ) { id }
           }
         `;

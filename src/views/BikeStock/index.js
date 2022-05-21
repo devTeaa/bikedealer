@@ -89,7 +89,7 @@ class BikeStock extends Component {
           bikeStockId: item.id,
           bikeStockPlateNumber: item.plate_number,
           bikeStockSourceId: item.source.id,
-          bikeStockSource: item.source.name,
+          bikeStockSource: item.source.description,
           bikeStockBrandId: item.brand.id,
           bikeStockBrand: item.brand.name,
           bikeStockVendorId: item.brand.vendor.id,
@@ -130,8 +130,6 @@ class BikeStock extends Component {
         });
 
         await this.populateBikeStock();
-
-        this.handleClear();
 
         ShowSuccess('Berhasil menghapus data');
       } catch (ex) {
@@ -191,7 +189,7 @@ class BikeStock extends Component {
     return (
       <div className="flex flex-as-column flex-g-1">
         <div className="flex">
-          <Link className="button is-primary" to="/bikestock/id">
+          <Link className="button is-primary" to="/bikestock">
             Form Bike Stock
           </Link>
         </div>

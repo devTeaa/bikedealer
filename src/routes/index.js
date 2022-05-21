@@ -47,7 +47,7 @@ const routes = [
     menuIcon: 'fal fa-motorcycle'
   },
   {
-    url: '/bikestock/id',
+    url: '/bikestock/:id?',
     name: 'Bike Stock Form',
     component: BikeStockFormView,
     showOnHeader: false,
