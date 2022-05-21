@@ -30,6 +30,7 @@ const OutstandingTable = props => {
           <th>Pelanggan</th>
           <th>Detail Outstanding</th>
           <th>Cicilan</th>
+          <th>Tanggal Jatuh Tempo</th>
           <th>Action</th>
         </tr>
       </thead>
@@ -41,9 +42,8 @@ const OutstandingTable = props => {
               outstandingId,
               outstandingCustomerName,
               outstandingCustomerPhone,
-              outstandingValue,
-              outstandingDuration,
-              outstandingInterest
+              outstandingAngsuran,
+              outstandingDueDayDate
             } = item;
 
             return (
@@ -97,12 +97,9 @@ const OutstandingTable = props => {
                   </div>
                 </td>
 
-                <td>
-                  Rp{' '}
-                  {numeral(
-                    outstandingValue / outstandingDuration + outstandingInterest
-                  ).format('0,0')}
-                </td>
+                <td>Rp {numeral(outstandingAngsuran).format('0,0')}</td>
+
+                <td>{outstandingDueDayDate}</td>
 
                 <td>
                   <div className="flex flex-g-1">
@@ -120,13 +117,13 @@ const OutstandingTable = props => {
           })
         ) : (
           <tr>
-            <td colSpan="5">No Data</td>
+            <td colSpan="6">No Data</td>
           </tr>
         )}
       </tbody>
       <tfoot>
         <tr>
-          <th colSpan="5">
+          <th colSpan="6">
             <TableFootPaging
               totalCount={totalCount}
               pagingCount={pagingCount}

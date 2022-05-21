@@ -34,8 +34,6 @@ class Login extends Component {
         password: hashedPassword
       };
 
-      console.log(loginData);
-
       // 10 days
       // 60 * 60 * 24 * 7 * 10
       const cookieDuration = 60 * 60 * 24 * 7 * 30;
@@ -45,9 +43,7 @@ class Login extends Component {
       document.cookie = `jwt-token=1;max-age=${cookieDuration}`;
 
       window.location.reload();
-    } catch (ex) {
-      console.log(ex);
-    }
+    } catch (ex) {}
   }
 
   render() {

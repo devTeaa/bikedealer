@@ -52,7 +52,6 @@ class Outstanding extends Component {
                 duration,
                 angsuran,
                 due_day_date,
-                initial_payment,
                 customer {
                   name,
                   phone
@@ -85,11 +84,14 @@ class Outstanding extends Component {
           offset: pagingCount * pagingIndex
         });
 
+        console.log(transactions);
+
         const transactionList = transactions.map(item => ({
           outstandingId: item.id,
           outstandingValue: item.value,
-          outstandingInterest: item.interest,
           outstandingDuration: item.duration,
+          outstandingAngsuran: item.angsuran,
+          outstandingDueDayDate: item.due_day_date,
           outstandingCustomerName: item.customer.name,
           outstandingCustomerPhone: item.customer.phone,
           outstandingDetail: item.transaction_detail.map(child => ({

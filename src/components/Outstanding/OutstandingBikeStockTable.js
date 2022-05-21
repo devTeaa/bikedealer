@@ -1,5 +1,4 @@
 import React from 'react';
-import numeral from 'numeral';
 
 import Loading from '../Loading';
 import { filterOutDifferenceTwoArrayBasedOn } from '../_prototype';
