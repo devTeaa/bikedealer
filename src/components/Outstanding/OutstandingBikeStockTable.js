@@ -53,21 +53,19 @@ const OutstandingBikeStockTable = props => {
                     <span>
                       {item.bikeStockBrand} ({item.bikeStockVendor})
                     </span>
-                  </p>
-
-                  <p className="p-t-2 flex flex-g-1">
                     {item.bikeStockSourceId === '1' ? (
-                      <span className="tag is-warning">Second</span>
+                      <span className="tag is-warning">
+                        {item.bikeStockSource}
+                      </span>
                     ) : item.bikeStockSourceId === '2' ? (
-                      <span className="tag is-success">Baru</span>
+                      <span className="tag is-success">
+                        {item.bikeStockSource}
+                      </span>
                     ) : (
-                      <span className="tag is-dark">BPKB</span>
+                      <span className="tag is-dark">
+                        {item.bikeStockSource}
+                      </span>
                     )}
-
-                    <span>
-                      <i className="fal fa-fa-money-bill-alt" />
-                      Rp. {numeral(item.bikeStockSell).format('0,0')}
-                    </span>
                   </p>
                 </td>
 

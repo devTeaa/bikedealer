@@ -153,7 +153,10 @@ class OutstandingFormView extends Component {
               ) {
               stocks {
                 id,
+                no_mesin,
+                no_rangka,
                 plate_number,
+                manuf_date,
                 brand {
                   name,
                   vendor {
