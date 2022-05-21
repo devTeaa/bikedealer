@@ -7,37 +7,34 @@ import HorizontalInput from '../Form/HorizontalForm';
 const OutstandingDetail = props => {
   const {
     // State
-    outstandingValue,
     outstandingDuration,
-    outstandingInterest,
-    outstandingBillEveryMonth,
+    outstandingAngsuran,
     outstandingDueDate,
+    outstandingInitialPayment,
+    outstandingDetail,
     // ==========================================
     // Function
     handleChange
   } = props;
 
-  // customer_id int
-  // duration int
-  // angsuran int
-  // due_day_date int
-  // initial_payment int
+  const outstandingTotalOTR = outstandingDetail
+    .map(item => parseInt(item.bikeStockOTR))
+    .reduce((a, b) => a + b);
 
   return (
     <form autoComplete="off">
-      <HorizontalInput
-        labelText="Nilai Jual Total"
-        htmlForText="outstandingValue"
-      >
+      <HorizontalInput labelText="Total OTR" htmlForText="outstandingTotalOTR">
         <input
-          name="outstandingValue"
+          name="outstandingTotalOTR"
           className="input"
           type="text"
           disabled
           readOnly
-          value={
-            outstandingValue ? numeral(outstandingValue).format('0,0') : ''
-          }
+          value={`Rp${
+            outstandingTotalOTR
+              ? numeral(outstandingTotalOTR).format('0,0')
+              : ''
+          }`}
         />
       </HorizontalInput>
 
@@ -56,53 +53,28 @@ const OutstandingDetail = props => {
       </HorizontalInput>
 
       <HorizontalInput
-        labelText="Cicilan sebelum bunga"
-        htmlForText="cleanOutstandingBillEveryMonth"
+        labelText="Angsuran"
+        htmlForText="outstandingAngsuran"
         withAddOn="per bulan"
       >
         <input
+          name="outstandingAngsuran"
           className="input"
           type="text"
-          disabled
-          readOnly
-          value={
-            outstandingValue && outstandingDuration
-              ? numeral(
-                  numeral(outstandingValue).value() / outstandingDuration
-                ).format('0,0')
-              : ''
-          }
-        />
-      </HorizontalInput>
-
-      <HorizontalInput
-        labelText="Bunga"
-        htmlForText="outstandingInterest"
-        withAddOn="per bulan"
-      >
-        <input
-          name="outstandingInterest"
-          className="input"
-          type="text"
-          value={
-            outstandingInterest
-              ? numeral(outstandingInterest).format('0,0')
-              : ''
-          }
+          value={outstandingAngsuran || 0}
           onChange={handleChange}
         />
       </HorizontalInput>
 
-      <HorizontalInput labelText="Pembayaran per bulan" htmlForText="">
+      <HorizontalInput
+        labelText="Uang muka"
+        htmlForText="outstandingInitialPayment"
+      >
         <input
-          name="outstandingBillEveryMonth"
+          name="outstandingInitialPayment"
           className="input"
           type="text"
-          value={
-            outstandingBillEveryMonth
-              ? numeral(outstandingBillEveryMonth).format('0,0')
-              : ''
-          }
+          value={outstandingInitialPayment}
           onChange={handleChange}
         />
       </HorizontalInput>

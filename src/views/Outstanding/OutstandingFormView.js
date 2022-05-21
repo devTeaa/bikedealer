@@ -22,7 +22,7 @@ class OutstandingFormView extends Component {
     this.state = {
       // Base
       isLoading: false,
-      outStandingStep: 1,
+      outStandingStep: 0,
       // ==========================================
       // =====================
       // State Customer
@@ -38,10 +38,9 @@ class OutstandingFormView extends Component {
       outstandingId: 0,
       // outstandingTransactionId: 0,
       outstandingDuration: 0,
-      outstandingValue: 0,
-      outstandingInterest: 0,
-      outstandingBillEveryMonth: 0,
+      outstandingAngsuran: 0,
       outstandingDueDate: moment().format('D'),
+      outstandingInitialPayment: 0,
       outstandingDetail: []
     };
 
@@ -221,10 +220,10 @@ class OutstandingFormView extends Component {
               ) {
                 transactions {
                   id,
-                  value,
                   duration,
-                  interest,
+                  angsuran,
                   due_day_date,
+                  initial_payment,
                   customer {
                     id,
                     name,
@@ -234,6 +233,7 @@ class OutstandingFormView extends Component {
                   },
                   transaction_detail {
                     id,
+                    otr,
                     stock {
                       id,
                       plate_number,
@@ -278,10 +278,9 @@ class OutstandingFormView extends Component {
           outstandingId: item.id,
           outstandingCustomer,
           outstandingDuration: item.duration,
-          outstandingValue: item.value,
-          outstandingInterest: item.interest,
           outstandingDueDate: item.due_day_date,
-          outstandingBillEveryMonth: item.value / item.duration + item.interest,
+          outstandingAngsuran: item.angsuran,
+          outstandingInitialPayment: item.initial_payment,
           outstandingDetail: item.transaction_detail.map(child => ({
             id: child.id,
             bikeStockId: child.stock.id,
@@ -289,7 +288,8 @@ class OutstandingFormView extends Component {
             bikeStockBrand: child.stock.brand.name,
             bikeStockVendor: child.stock.brand.vendor.name,
             bikeStockSourceId: child.stock.source.id,
-            bikeStockSource: child.stock.source.description
+            bikeStockSource: child.stock.source.description,
+            bikeStockOTR: child.otr
           }))
         }))[0];
 
@@ -306,36 +306,6 @@ class OutstandingFormView extends Component {
 
   async handleChange(e) {
     this.setState({ [e.target.name]: e.target.value });
-
-    if (e.target.name === 'outstandingDuration') {
-      const { outstandingValue } = this.state;
-
-      const outstandingInterest =
-        ((outstandingValue / parseInt(e.target.value, 10)) * 30) / 100;
-
-      const outstandingBillEveryMonth =
-        outstandingValue / parseInt(e.target.value, 10) + outstandingInterest;
-
-      this.setState({ outstandingInterest, outstandingBillEveryMonth });
-    } else if (e.target.name === 'outstandingBillEveryMonth') {
-      const { outstandingValue, outstandingDuration } = this.state;
-
-      const outstandingInterest = Math.round(
-        (outstandingValue / outstandingDuration -
-          numeral(e.target.value).value()) *
-          -1
-      );
-
-      this.setState({ outstandingInterest });
-    } else if (e.target.name === 'outstandingInterest') {
-      const { outstandingValue, outstandingDuration } = this.state;
-
-      const outstandingBillEveryMonth = Math.round(
-        outstandingValue / outstandingDuration + numeral(e.target.value).value()
-      );
-
-      this.setState({ outstandingBillEveryMonth });
-    }
   }
 
   // #region 1. Select Customer
@@ -470,9 +440,9 @@ class OutstandingFormView extends Component {
         // outstandingTransactionId,
         outstandingCustomer,
         outstandingDuration,
-        outstandingValue,
-        outstandingInterest,
+        outstandingAngsuran,
         outstandingDueDate,
+        outstandingInitialPayment,
         outstandingDetail
       } = this.state;
 
@@ -480,43 +450,39 @@ class OutstandingFormView extends Component {
         ? `
           mutation UpdateTransaction(
               $outstandingId: ID!, 
-              $outstandingTransactionType: ID!, 
               $outstandingCustomerId: ID!, 
               $outstandingDuration: Int!, 
-              $outstandingValue: Int!, 
-              $outstandingInterest: Int!, 
+              $outstandingAngsuran: Int!, 
               $outstandingDueDate: Int!, 
+              $outstandingInitialPayment: Int!, 
               $outstandingDetail: [TransactionDetailInput!]
             ) {
             updateTransaction(
               id: $outstandingId, 
-              transactionTypeId: $outstandingTransactionType,
-              customerId: $outstandingCustomerId, 
-              value: $outstandingValue, 
+              customerId: $outstandingCustomerId,
               duration: $outstandingDuration, 
-              interest: $outstandingInterest, 
+              angsuran: $outstandingAngsuran, 
               dueDayDate: $outstandingDueDate,
+              initialPayment: $outstandingInitialPayment, 
               transactionDetail: $outstandingDetail,
             ) { id }
           }
         `
         : `
           mutation CreateTransaction(
-              $outstandingTransactionType: ID!, 
               $outstandingCustomerId: ID!, 
               $outstandingDuration: Int!, 
-              $outstandingValue: Int!, 
-              $outstandingInterest: Int!, 
+              $outstandingAngsuran: Int!, 
               $outstandingDueDate: Int!, 
+              $outstandingInitialPayment: Int!, 
               $outstandingDetail: [TransactionDetailInput!]
             ) {
             createTransaction(
-              transactionTypeId: $outstandingTransactionType,
-              customerId: $outstandingCustomerId, 
-              value: $outstandingValue, 
+              customerId: $outstandingCustomerId,
               duration: $outstandingDuration, 
-              interest: $outstandingInterest, 
+              angsuran: $outstandingAngsuran, 
               dueDayDate: $outstandingDueDate,
+              initialPayment: $outstandingInitialPayment, 
               transactionDetail: $outstandingDetail,
             ) { id }
           }
@@ -528,14 +494,14 @@ class OutstandingFormView extends Component {
       if (Regex.ValidateNumber(outstandingDuration))
         errorList.push('Durasi Outstanding tidak boleh kosong');
 
-      if (Regex.ValidateNumber(numeral(outstandingValue).value()))
-        errorList.push('Nilai total jual tidak boleh kosong');
-
-      if (Regex.ValidateNumber(numeral(outstandingInterest).value()))
-        errorList.push('Bunga Outstanding tidak boleh kosong');
+      if (Regex.ValidateNumber(numeral(outstandingAngsuran).value()))
+        errorList.push('Angsuran tidak boleh kosong');
 
       if (Regex.ValidateNumber(outstandingDueDate))
         errorList.push('Tanggal jatuh tempo tidak boleh kosong');
+
+      if (Regex.ValidateNumber(numeral(outstandingInitialPayment).value()))
+        errorList.push('Uang muka harus valid');
 
       if (outstandingDetail.length === 0)
         errorList.push('Detail motor tidak boleh kosong');
@@ -545,14 +511,14 @@ class OutstandingFormView extends Component {
       await graphQLClient.request(query, {
         outstandingId: parseInt(outstandingId, 10),
         outstandingCustomerId: parseInt(outstandingCustomer.customerId, 10),
-        outstandingTransactionType: 1,
-        outstandingValue: numeral(outstandingValue).value(),
         outstandingDuration: parseInt(outstandingDuration, 10),
-        outstandingInterest: numeral(outstandingInterest).value(),
-        outstandingDueDate: parseInt(outstandingDueDate, 10),
+        outstandingAngsuran: numeral(outstandingAngsuran).value(),
+        outstandingDueDate: numeral(outstandingDueDate).value(),
+        outstandingInitialPayment: parseInt(outstandingInitialPayment, 10),
         outstandingDetail: outstandingDetail.map(item => ({
           transaction_id: parseInt(item.id, 10),
-          stock_id: item.bikeStockId
+          stock_id: item.bikeStockId,
+          otr: parseInt(item.bikeStockOTR, 10)
         }))
       });
 
@@ -585,9 +551,9 @@ class OutstandingFormView extends Component {
       outstandingDetail,
       outstandingValue,
       outstandingDuration,
-      outstandingInterest,
-      outstandingBillEveryMonth,
-      outstandingDueDate
+      outstandingAngsuran,
+      outstandingDueDate,
+      outstandingInitialPayment
     } = this.state;
 
     return (
@@ -668,9 +634,10 @@ class OutstandingFormView extends Component {
                   // State
                   outstandingValue={outstandingValue}
                   outstandingDuration={outstandingDuration}
-                  outstandingInterest={outstandingInterest}
-                  outstandingBillEveryMonth={outstandingBillEveryMonth}
+                  outstandingAngsuran={outstandingAngsuran}
                   outstandingDueDate={outstandingDueDate}
+                  outstandingInitialPayment={outstandingInitialPayment}
+                  outstandingDetail={outstandingDetail}
                   // ==========================================
                   // Function
                   handleChange={this.handleChange}
