@@ -7,12 +7,14 @@ const OutstandingBikeStockSelectedTable = props => {
   const {
     // Base
     isLoading,
+    outStandingStep,
     // ==========================================
     // State
     outstandingDetail,
     // ==========================================
     // Function
-    handleRemove
+    handleRemove,
+    handleChangeStockBikeOTR
   } = props;
 
   if (isLoading) return <Loading />;
@@ -37,11 +39,12 @@ const OutstandingBikeStockSelectedTable = props => {
         <thead>
           <tr>
             <th>Detail Motor</th>
+            <th>OTR</th>
             {handleRemove ? <th>Action</th> : <React.Fragment />}
           </tr>
         </thead>
         <tbody>
-          {outstandingDetail.map(item => (
+          {outstandingDetail.map((item, index) => (
             <tr key={item.bikeStockId}>
               <td>
                 <p className="flex flex-g-1">
@@ -61,6 +64,19 @@ const OutstandingBikeStockSelectedTable = props => {
                     <span className="tag is-dark">{item.bikeStockSource}</span>
                   )}
                 </p>
+              </td>
+              <td>
+                {outStandingStep === 1 ? (
+                  <input
+                    className="input"
+                    type="text"
+                    value={item.bikeStockOTR}
+                    placeholder="Nilai OTR"
+                    onChange={e => handleChangeStockBikeOTR(e, index)}
+                  />
+                ) : (
+                  <span>Rp{numeral(item.bikeStockOTR).format('0,0')}</span>
+                )}
               </td>
               {handleRemove ? (
                 <td>

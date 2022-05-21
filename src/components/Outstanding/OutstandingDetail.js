@@ -17,6 +17,12 @@ const OutstandingDetail = props => {
     handleChange
   } = props;
 
+  // customer_id int
+  // duration int
+  // angsuran int
+  // due_day_date int
+  // initial_payment int
+
   return (
     <form autoComplete="off">
       <HorizontalInput

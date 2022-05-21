@@ -22,7 +22,7 @@ class OutstandingFormView extends Component {
     this.state = {
       // Base
       isLoading: false,
-      outStandingStep: 0,
+      outStandingStep: 1,
       // ==========================================
       // =====================
       // State Customer
@@ -60,6 +60,7 @@ class OutstandingFormView extends Component {
       this
     );
     this.handleSearchBikeStock = this.handleSearchBikeStock.bind(this);
+    this.handleChangeStockBikeOTR = this.handleChangeStockBikeOTR.bind(this);
   }
 
   async componentDidMount() {
@@ -190,7 +191,8 @@ class OutstandingFormView extends Component {
           bikeStockBrand: item.brand.name,
           bikeStockVendor: item.brand.vendor.name,
           bikeStockSourceId: item.source.id,
-          bikeStockSource: item.source.description
+          bikeStockSource: item.source.description,
+          bikeStockOTR: ''
         }));
 
         this.setState({ bikeStockList });
@@ -394,6 +396,14 @@ class OutstandingFormView extends Component {
     }
 
     this.setState({ isLoading: false });
+  }
+
+  handleChangeStockBikeOTR(e, index) {
+    const { outstandingDetail } = this.state;
+
+    outstandingDetail[index].bikeStockOTR = e.target.value;
+
+    this.setState({ outstandingDetail });
   }
 
   // #endregion
@@ -635,12 +645,14 @@ class OutstandingFormView extends Component {
               <OutstandingBikeStockSelectedTable
                 // Base
                 isLoading={isLoading}
+                outStandingStep={outStandingStep}
                 // ==========================================
                 // State
                 outstandingDetail={outstandingDetail}
                 // ==========================================
                 // Function
                 handleRemove={this.handleRemoveBikeStockDetail}
+                handleChangeStockBikeOTR={this.handleChangeStockBikeOTR}
               />
             </div>
           </div>
@@ -669,6 +681,7 @@ class OutstandingFormView extends Component {
               // Base
               // ==========================================
               isLoading={isLoading}
+              outStandingStep={outStandingStep}
               // ==========================================
               // State
               outstandingDetail={outstandingDetail}
