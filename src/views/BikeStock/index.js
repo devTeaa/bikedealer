@@ -189,7 +189,7 @@ class BikeStock extends Component {
     return (
       <div className="flex flex-as-column flex-g-1">
         <div className="flex">
-          <Link className="button is-primary" to="/bikestock">
+          <Link className="button is-primary" to="/bikestock/new">
             Form Bike Stock
           </Link>
         </div>

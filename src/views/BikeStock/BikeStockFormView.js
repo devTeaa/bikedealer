@@ -136,7 +136,7 @@ class BikeStockFormView extends Component {
 
         this.setState({ vendorList, brandList, sourceList });
 
-        if (this.props.match.params.id) {
+        if (this.props.match.params.id && parseInt(this.props.match.params.id)) {
           const {
             stocksConnection: {
               stocks: [stock]
