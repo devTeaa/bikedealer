@@ -177,7 +177,7 @@ class AppUser extends Component {
           appUserId
         });
 
-        this.populateCustomers();
+        this.populateUser();
 
         this.handleClear();
 

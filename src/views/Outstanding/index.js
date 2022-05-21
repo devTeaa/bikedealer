@@ -49,10 +49,10 @@ class Outstanding extends Component {
               totalCount,
               transactions {
                 id,
-                value,
                 duration,
-                interest,
+                angsuran,
                 due_day_date,
+                initial_payment,
                 customer {
                   name,
                   phone

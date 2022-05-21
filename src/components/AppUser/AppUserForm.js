@@ -51,8 +51,8 @@ const AppUserForm = props => {
             onChange={handleChange}
           >
             <option>Silakan Pilih</option>
-            <option value="0">Admin</option>
-            <option value="1">Staff</option>
+            <option value="1">Admin</option>
+            <option value="2">Staff</option>
           </select>
         </span>
       </HorizontalInput>

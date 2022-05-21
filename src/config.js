@@ -1,6 +1,6 @@
 import { GraphQLClient } from 'graphql-request';
 
-const endpoint = 'http://bikedealer-dev.herokuapp.com/graphql';
+const endpoint = 'https://bikedealer-server.herokuapp.com/graphql';
 
 // function getCookie(name) {
 //   const value = `; ${document.cookie}`;
