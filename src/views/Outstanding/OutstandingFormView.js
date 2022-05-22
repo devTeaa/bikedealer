@@ -380,12 +380,7 @@ class OutstandingFormView extends Component {
 
   handleNextStep() {
     try {
-      const {
-        outstandingCustomer,
-        outstandingDuration,
-        outstandingInterest,
-        outstandingDetail
-      } = this.state;
+      const { outstandingCustomer, outstandingDetail } = this.state;
       let { outStandingStep } = this.state;
 
       const errorList = [];
@@ -397,21 +392,6 @@ class OutstandingFormView extends Component {
           errorList.push('Harus memilih 1 motor');
 
         // console.log(_.uniq(outstandingDetail.map(x => x.bikeStockSourceId)));
-      }
-
-      if (outStandingStep === 1) {
-        const outstandingValue = outstandingDetail
-          .map(item => item.bikeStockSell)
-          .reduce((acc, val) => acc + val);
-
-        if (outstandingDuration && outstandingInterest) {
-          const outstandingBillEveryMonth =
-            outstandingValue / outstandingDuration + outstandingInterest;
-
-          this.setState({ outstandingBillEveryMonth });
-        }
-
-        this.setState({ outstandingValue });
       }
 
       if (errorList.length > 0) throw new ValidationError(errorList);
@@ -549,7 +529,6 @@ class OutstandingFormView extends Component {
       // ====================
       outstandingId,
       outstandingDetail,
-      outstandingValue,
       outstandingDuration,
       outstandingAngsuran,
       outstandingDueDate,
@@ -632,7 +611,6 @@ class OutstandingFormView extends Component {
               <div className="column">
                 <OutstandingDetail
                   // State
-                  outstandingValue={outstandingValue}
                   outstandingDuration={outstandingDuration}
                   outstandingAngsuran={outstandingAngsuran}
                   outstandingDueDate={outstandingDueDate}

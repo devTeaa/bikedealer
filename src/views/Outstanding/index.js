@@ -88,7 +88,6 @@ class Outstanding extends Component {
 
         const transactionList = transactions.map(item => ({
           outstandingId: item.id,
-          outstandingValue: item.value,
           outstandingDuration: item.duration,
           outstandingAngsuran: item.angsuran,
           outstandingDueDayDate: item.due_day_date,
