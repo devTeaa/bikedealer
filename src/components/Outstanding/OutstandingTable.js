@@ -110,6 +110,13 @@ const OutstandingTable = props => {
                     >
                       <i className="fal fa-search" />
                     </Link>
+                    <Link
+                      type="button"
+                      className="button is-success"
+                      to={`/payment/${outstandingId}`}
+                    >
+                      <i className="fal fa-comment-dollar" />
+                    </Link>
                   </div>
                 </td>
               </tr>

@@ -517,7 +517,6 @@ class OutstandingFormView extends Component {
       // Base
       isLoading,
       outStandingStep,
-      // ==========================================
       // ====================
       // State Customer
       customerSearch,

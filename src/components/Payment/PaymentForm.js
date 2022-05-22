@@ -1,10 +1,13 @@
 import React from 'react';
 import numeral from 'numeral';
+import moment from 'moment';
 
-import HorizontalInput from '../Form/HorizontalForm';
+import HorizontalInput, { HorizontalButton } from '../Form/HorizontalForm';
 
 const PaymentForm = props => {
   const {
+    isLoading,
+    paymentId,
     transactionCustomer: {
       customerName,
       customerPhone,
@@ -12,18 +15,59 @@ const PaymentForm = props => {
     },
     transactionHeader: {
       transactionId,
-      // transactionValue,
-      // transactionDuration,
-      // transactionInterest,
+      transactionDuration,
+      transactionAngsuran,
       transactionDueDayDate
     },
-    transactionDueBill,
-    handleChange
+    // ====================
+    // State Payment
+    transactionDiscount,
+    transactionDurationPaid,
+    transactionTambahHutang,
+    // ====================
+    handleChange,
+    handleSubmit
   } = props;
+
+  const offsetDay = moment().format('DD') - transactionDueDayDate;
+
+  const interestValue = offsetDay * 0.05;
+
+  const transactionPaidValue =
+    interestValue * transactionAngsuran +
+    transactionAngsuran * transactionDurationPaid -
+    transactionDiscount -
+    transactionTambahHutang;
 
   return (
     <div className="columns is-tablet">
       <form className="column" autoComplete="off">
+        <HorizontalInput
+          labelText="Nomor Transaksi"
+          htmlForText="transactionId"
+        >
+          <input
+            name="transactionId"
+            className="input"
+            type="text"
+            disabled
+            value={transactionId}
+          />
+        </HorizontalInput>
+
+        <HorizontalInput
+          labelText="Nomor KTP"
+          htmlForText="customerIdentityNumber"
+        >
+          <input
+            name="customerIdentityNumber"
+            className="input"
+            type="text"
+            disabled
+            value={customerIdentityNumber}
+          />
+        </HorizontalInput>
+
         <HorizontalInput labelText="Nama" htmlForText="customerName">
           <input
             name="customerName"
@@ -44,31 +88,13 @@ const PaymentForm = props => {
           />
         </HorizontalInput>
 
-        <HorizontalInput
-          labelText="Nomor KTP"
-          htmlForText="customerIdentityNumber"
-        >
+        <HorizontalInput labelText="Durasi" htmlForText="transactionDuration">
           <input
-            name="customerIdentityNumber"
+            name="transactionDuration"
             className="input"
             type="text"
             disabled
-            value={customerIdentityNumber}
-          />
-        </HorizontalInput>
-      </form>
-
-      <form className="column" autoComplete="off">
-        <HorizontalInput
-          labelText="Nomor Transaksi"
-          htmlForText="transactionId"
-        >
-          <input
-            name="transactionId"
-            className="input"
-            type="text"
-            disabled
-            value={transactionId}
+            value={transactionDuration}
           />
         </HorizontalInput>
 
@@ -84,23 +110,78 @@ const PaymentForm = props => {
             value={transactionDueDayDate}
           />
         </HorizontalInput>
+      </form>
 
+      <form className="column" autoComplete="off">
         <HorizontalInput
-          labelText="Nilai Angsuran"
-          htmlForText="transactionDueBill"
+          labelText="Jumlah Tagihan"
+          htmlForText="transactionDueDayDate"
         >
           <input
-            name="transactionDueBill"
+            name="transactionAngsuran"
             className="input"
             type="text"
-            onChange={handleChange}
-            value={
-              transactionDueBill
-                ? numeral(transactionDueBill).format('0,0')
-                : ''
-            }
+            disabled
+            value={`Rp${numeral(
+              transactionAngsuran * transactionDurationPaid
+            ).format('0,0')}`}
           />
         </HorizontalInput>
+
+        <HorizontalInput
+          labelText="Jumlah bayar bulan"
+          htmlForText="transactionDurationPaid"
+        >
+          <input
+            name="transactionDurationPaid"
+            className="input"
+            type="text"
+            value={transactionDurationPaid}
+            onChange={handleChange}
+          />
+        </HorizontalInput>
+
+        <HorizontalInput labelText="Diskon" htmlForText="transactionDiscount">
+          <input
+            name="transactionDiscount"
+            className="input"
+            type="text"
+            value={transactionDiscount}
+            onChange={handleChange}
+          />
+        </HorizontalInput>
+
+        <HorizontalInput
+          labelText="Tambah hutang"
+          htmlForText="transactionTambahHutang"
+        >
+          <input
+            name="transactionTambahHutang"
+            className="input"
+            type="text"
+            value={transactionTambahHutang}
+            onChange={handleChange}
+          />
+        </HorizontalInput>
+
+        <HorizontalInput
+          labelText="Jumlah yang dibayar"
+          htmlForText="transactionPaidValue"
+        >
+          <input
+            name="transactionPaidValue"
+            className="input"
+            type="text"
+            disabled
+            value={`Rp${numeral(transactionPaidValue).format('0,0')}`}
+          />
+        </HorizontalInput>
+
+        <HorizontalButton
+          isLoading={isLoading}
+          stateId={paymentId}
+          handleSubmit={e => handleSubmit(e, transactionPaidValue)}
+        />
       </form>
     </div>
   );
