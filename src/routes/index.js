@@ -6,6 +6,7 @@ import Home from '../views/Home';
 import Outstanding from '../views/Outstanding';
 import OutstandingFormView from '../views/Outstanding/OutstandingFormView';
 import Payment from '../views/Payment';
+import PaymentFormView from '../views/Payment/PaymentFormView';
 import VendorBrand from '../views/VendorBrand';
 
 const Master = 'Master';
@@ -78,13 +79,14 @@ const routes = [
     url: '/payment',
     name: 'Payment',
     component: Payment,
-    showOnHeader: false,
-    menuLabel: false
+    showOnHeader: true,
+    menuLabel: Transaction,
+    menuIcon: 'fal fa-comment-dollar'
   },
   {
     url: '/payment/:id',
     name: 'Payment',
-    component: Payment,
+    component: PaymentFormView,
     showOnHeader: false,
     menuLabel: false
   }

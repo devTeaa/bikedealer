@@ -1,55 +1,36 @@
 import React, { Component } from 'react';
+import { Link } from 'react-router-dom';
 
-import numeral from 'numeral';
 import graphQLClient from '../../config';
-import { ShowSuccess, ShowError } from '../../components/Message';
-import { HandleError, ValidationError } from '../../components/Error';
-import * as Regex from '../../components/Regex';
+import { ShowError } from '../../components/Message';
+import { HandleError } from '../../components/Error';
+// import * as Regex from '../../components/Regex';
+// import PaymentTable from '../../components/PaymentTable/PaymentTable';
+import { handlePaging } from '../../components/Table/TableFootPaging';
 
-import PaymentForm from '../../components/Payment/PaymentForm';
-import OutstandingBikeStockSelectedTable from '../../components/Outstanding/OutstandingBikeStockSelectedTable';
-
-class Payment extends Component {
+class Outstanding extends Component {
   constructor() {
     super();
 
     this.state = {
       // Base
+      isLoading: false,
+      pagingIndex: 0,
+      pagingCount: 5,
+      totalCount: 0,
+      // ==========================================
       // State
-      transactionCustomer: {
-        customerName: '',
-        customerPhone: '',
-        customerIdentityNumber: ''
-      },
-      transactionHeader: {
-        transactionId: '',
-        transactionDuration: '',
-        transactionAngsuran: '',
-        transactionInitialPayment: '',
-        transactionDueDayDate: ''
-      },
-      transactionDiscount: 0,
-      transactionTambahHutang: 0,
-      transactionDurationPaid: 1,
-      transactionDetail: [],
-      paymentId: 0
+      paymentList: []
     };
 
-    this.handleChange = this.handleChange.bind(this);
-    this.handleSubmit = this.handleSubmit.bind(this);
+    this.handlePaging = this.handlePaging.bind(this);
   }
 
   async componentDidMount() {
     this.setState({ isLoading: true });
 
     try {
-      const {
-        match: {
-          params: { id }
-        }
-      } = this.props;
-
-      await this.populateOutstanding(id);
+      await this.populatePayment();
     } catch (ex) {
       ShowError(HandleError(ex));
     }
@@ -57,99 +38,47 @@ class Payment extends Component {
     this.setState({ isLoading: false });
   }
 
-  async populateOutstanding(outstandingId) {
+  async populatePayment(pagingIndex = 0) {
     return new Promise(async (resolve, reject) => {
       try {
-        const transactionQuery = `
-         query TransactionsConnection(
-           $first: Int!, 
-           $offset: Int!, 
-           $filter: TransactionFilterInputType
-           ) {
-            transactionsConnection(
-              first: $first, 
-              offset: $offset, 
-              isActive: true,
-              filter: $filter
-              ) {
-                transactions {
-                  id,
-                  duration,
-                  angsuran,
-                  due_day_date,
-                  initial_payment,
-                  customer {
-                    id,
-                    name,
-                    identity_number,
-                    address,
-                    phone
-                  },
-                  transaction_detail {
-                    id,
-                    otr,
-                    stock {
-                      id,
-                      plate_number,
-                      brand {
-                        name,
-                        vendor {
-                          name
-                        }
-                      },
-                      source {
-                        id,
-                        description
-                      }
-                    }
-                  }
-                }
+        const { pagingCount } = this.state;
+
+        const query = `
+          query TransactionPaymentsConnection($first: Int!, $offset: Int!) {
+            transactionPaymentsConnection(first: $first, offset: $offset, isActive: true) {
+              transactionPayments {
+                is_active
               }
             }
-          `;
+          }
+        `;
 
         const {
-          transactionsConnection: { transactions }
-        } = await graphQLClient.request(transactionQuery, {
-          first: 1,
-          offset: 0,
-          filter: {
-            id: { equal: outstandingId }
-          }
+          transactionPaymentConnection: { transactionPayments }
+        } = await graphQLClient.request(query, {
+          first: pagingCount,
+          offset: pagingCount * pagingIndex
         });
 
-        const { customer } = transactions[0];
+        console.log(transactionPayments);
 
-        const transactionCustomer = {
-          customerName: customer.name,
-          customerPhone: customer.phone,
-          customerIdentityNumber: customer.identity_number
-        };
+        // const transactionList = transactions.map(item => ({
+        //   outstandingId: item.id,
+        //   outstandingDuration: item.duration,
+        //   outstandingAngsuran: item.angsuran,
+        //   outstandingDueDayDate: item.due_day_date,
+        //   outstandingCustomerName: item.customer.name,
+        //   outstandingCustomerPhone: item.customer.phone,
+        //   outstandingDetail: item.transaction_detail.map(child => ({
+        //     bikeStockPlateNumber: child.stock.plate_number,
+        //     bikeStockBrand: child.stock.brand.name,
+        //     bikeStockVendor: child.stock.brand.vendor.name,
+        //     bikeStockSourceId: child.stock.source.id,
+        //     bikeStockSource: child.stock.source.description
+        //   }))
+        // }));
 
-        const transactionData = transactions.map(item => ({
-          transactionCustomer,
-          transactionHeader: {
-            transactionId: item.id,
-            transactionDuration: item.duration,
-            transactionAngsuran: item.angsuran,
-            transactionInitialPayment: item.initial_payment,
-            transactionDueDayDate: item.due_day_date
-          },
-          transactionDetail: item.transaction_detail.map(child => ({
-            id: child.id,
-            bikeStockId: child.stock.id,
-            bikeStockPlateNumber: child.stock.plate_number,
-            bikeStockBrand: child.stock.brand.name,
-            bikeStockVendor: child.stock.brand.vendor.name,
-            bikeStockSourceId: child.stock.source.id,
-            bikeStockSource: child.stock.source.description,
-            bikeStockOTR: child.otr
-          }))
-        }))[0];
-
-        this.setState({
-          ...transactionData
-        });
+        // this.setState({ totalCount, transactionList });
 
         resolve('Completed');
       } catch (ex) {
@@ -158,88 +87,20 @@ class Payment extends Component {
     });
   }
 
-  handleChange(e) {
-    this.setState({ [e.target.name]: e.target.value });
-  }
-
-  async handleSubmit(e, transactionPaidValue) {
-    e.preventDefault();
+  async handlePaging(command) {
     this.setState({ isLoading: true });
 
     try {
-      const {
-        paymentId,
-        transactionHeader,
-        transactionDiscount,
-        transactionTambahHutang,
-        transactionDurationPaid
-      } = this.state;
+      const { pagingCount, totalCount } = this.state;
+      let { pagingIndex } = this.state;
 
-      const query = paymentId
-        ? `
-        mutation UpdateTransactionPayment(
-            $paymentId: ID!,
-            $transactionId: ID!, 
-            $transactionPaidValue: Int!, 
-            $transactionDiscount: Int!, 
-            $transactionTambahHutang: Int!, 
-            $transactionDurationPaid: Int!, 
-          ) {
-          updateTransactionPayment(
-            id: $paymentId,
-            description: "",
-            transactionId: $transactionId,
-            paidValue: $transactionPaidValue, 
-            discount: $transactionDiscount, 
-            tambahHutang: $transactionTambahHutang,
-            durationPaid: $transactionDurationPaid, 
-          ) { id }
-        }
-      `
-        : `
-        mutation CreateTransactionPayment(
-            $transactionId: ID!, 
-            $transactionPaidValue: Int!, 
-            $transactionDiscount: Int!, 
-            $transactionTambahHutang: Int!, 
-            $transactionDurationPaid: Int!, 
-          ) {
-          createTransactionPayment(
-            transactionId: $transactionId,
-            description: "",
-            paidValue: $transactionPaidValue, 
-            discount: $transactionDiscount, 
-            tambahHutang: $transactionTambahHutang,
-            durationPaid: $transactionDurationPaid, 
-          ) { id }
-        }
-      `;
+      pagingIndex = handlePaging(command, totalCount, pagingCount, pagingIndex);
 
-      const errorList = [];
-      if (Regex.ValidateNumber(numeral(transactionDiscount).value()))
-        errorList.push('Discount harus valid');
-
-      if (Regex.ValidateNumber(numeral(transactionTambahHutang).value()))
-        errorList.push('Tambah hutang harus valid');
-
-      if (Regex.ValidateNumber(numeral(transactionDurationPaid).value()))
-        errorList.push('Durasi bayar harus valid');
-
-      if (Regex.ValidateNumber(numeral(transactionPaidValue).value()))
-        errorList.push('Total pembayaran harus valid');
-
-      if (errorList.length > 0) throw new ValidationError(errorList);
-
-      await graphQLClient.request(query, {
-        paymentId: parseInt(paymentId, 10),
-        transactionId: parseInt(transactionHeader.transactionId, 10),
-        transactionPaidValue: parseInt(transactionPaidValue, 10),
-        transactionDiscount: parseInt(transactionDiscount, 10),
-        transactionTambahHutang: parseInt(transactionTambahHutang, 10),
-        transactionDurationPaid: parseInt(transactionDurationPaid, 10)
+      this.setState({
+        pagingIndex
       });
 
-      ShowSuccess(`Berhasil ${paymentId ? 'update' : 'tambah'} payment`);
+      await this.populateOutstanding(pagingIndex);
     } catch (ex) {
       ShowError(HandleError(ex));
     }
@@ -251,45 +112,38 @@ class Payment extends Component {
     const {
       // Base
       isLoading,
-      // ====================
-      // State Detail
-      paymentId,
-      transactionCustomer,
-      transactionHeader,
-      transactionDetail,
-      // ====================
-      // State Payment
-      transactionDiscount,
-      transactionDurationPaid,
-      transactionTambahHutang
+      totalCount,
+      pagingCount,
+      pagingIndex,
+      // ==========================================
+      // State
+      transactionList
     } = this.state;
 
     return (
-      <div className="flex flex-as-column">
-        <PaymentForm
-          isLoading={isLoading}
-          paymentId={paymentId}
-          transactionCustomer={transactionCustomer}
-          transactionHeader={transactionHeader}
-          transactionDiscount={transactionDiscount}
-          transactionDurationPaid={transactionDurationPaid}
-          transactionTambahHutang={transactionTambahHutang}
-          handleChange={this.handleChange}
-          handleSubmit={this.handleSubmit}
-        />
+      <div className="flex flex-as-column flex-g-1">
+        <div className="flex">
+          <Link className="button is-primary" to="/outstandingForm">
+            Form Outstanding
+          </Link>
+        </div>
 
-        <OutstandingBikeStockSelectedTable
+        {/* <OutstandingTable
           // Base
-          // ==========================================
           isLoading={isLoading}
-          outStandingStep={2}
+          totalCount={totalCount}
+          pagingCount={pagingCount}
+          pagingIndex={pagingIndex}
           // ==========================================
           // State
-          outstandingDetail={transactionDetail}
-        />
+          transactionList={transactionList}
+          // ==========================================
+          // Function
+          handlePaging={this.handlePaging}
+        /> */}
       </div>
     );
   }
 }
 
-export default Payment;
+export default Outstanding;
