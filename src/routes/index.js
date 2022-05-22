@@ -7,8 +7,6 @@ import Outstanding from '../views/Outstanding';
 import OutstandingFormView from '../views/Outstanding/OutstandingFormView';
 import Payment from '../views/Payment';
 import VendorBrand from '../views/VendorBrand';
-import Pawn from '../views/Pawn';
-import PawnFormView from '../views/Pawn/PawnFormView';
 
 const Master = 'Master';
 const Transaction = 'Transaction';
@@ -84,27 +82,11 @@ const routes = [
     menuLabel: false
   },
   {
-    url: '/pawn',
-    name: 'Pawn',
-    component: Pawn,
-    showOnHeader: true,
-    menuLabel: Transaction,
-    menuIcon: 'fal fa-balance-scale'
-  },
-  {
-    url: '/pawnForm/:id?',
-    name: 'Pawn',
-    component: PawnFormView,
+    url: '/payment/:id',
+    name: 'Payment',
+    component: Payment,
     showOnHeader: false,
     menuLabel: false
-  },
-  {
-    url: '/pawnForm',
-    name: 'Payment',
-    component: PawnFormView,
-    showOnHeader: true,
-    menuLabel: Transaction,
-    menuIcon: 'fal fa-comment-dollar'
   }
 ];
 
