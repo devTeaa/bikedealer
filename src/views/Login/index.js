@@ -31,16 +31,31 @@ class Login extends Component {
 
       const loginData = {
         username,
-        password: hashedPassword
+        password
       };
+
+      // const query = `
+      //   query UsersConnection($first: Int!, $offset: Int!) {
+      //     usersConnection(first: $first, offset: $offset, isActive: true) {
+
+      //     }
+      //   }
+      // `
 
       // 10 days
       // 60 * 60 * 24 * 7 * 10
       const cookieDuration = 60 * 60 * 24 * 7 * 30;
 
-      document.cookie = `login-state=1;max-age=${cookieDuration}`;
-      document.cookie = `user-level=1;max-age=${cookieDuration}`;
-      document.cookie = `jwt-token=1;max-age=${cookieDuration}`;
+
+      if (loginData.username === 'admin' && loginData.password === 'adminkita') {
+        document.cookie = `login-state=1;max-age=${cookieDuration}`;
+        document.cookie = `user-level=1;max-age=${cookieDuration}`;
+        document.cookie = `jwt-token=1;max-age=${cookieDuration}`;
+      } else if (loginData.username === 'staff' && loginData.state === 'stafftoko') {
+        document.cookie = `login-state=2;max-age=${cookieDuration}`;
+        document.cookie = `user-level=2;max-age=${cookieDuration}`;
+        document.cookie = `jwt-token=2;max-age=${cookieDuration}`;
+      }
 
       window.location.reload();
     } catch (ex) {}

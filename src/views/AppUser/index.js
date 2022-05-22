@@ -54,17 +54,17 @@ class AppUser extends Component {
     return new Promise(async (resolve, reject) => {
       try {
         const query = `
-        query UsersConnection($first: Int!, $offset: Int!) {
-          usersConnection(first: $first, offset: $offset, isActive: true) {
-            totalCount,
-            users {
-              appUserId: id,
-              appUserUsername: username,
-              appUserLevel: level
+          query UsersConnection($first: Int!, $offset: Int!) {
+            usersConnection(first: $first, offset: $offset, isActive: true) {
+              totalCount,
+              users {
+                appUserId: id,
+                appUserUsername: username,
+                appUserLevel: level
+              }
             }
           }
-        }
-      `;
+        `;
 
         const { pagingCount } = this.state;
 
