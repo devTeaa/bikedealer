@@ -14,10 +14,14 @@ const PawnBikeStockForm = props => {
     pawnVendor,
     pawnBrand,
     pawnPlateNumber,
-    pawnValue,
+    pawnNoRangka,
+    pawnNoMesin,
+    pawnManufDate,
+    pawnOTR,
     pawnDuration,
-    pawnInterest,
+    pawnAngsuran,
     pawnDueDate,
+    pawnInitialPayment,
     dropdownVendorList,
     dropdownBrandList,
     // ==========================================
@@ -27,9 +31,6 @@ const PawnBikeStockForm = props => {
     handleSubmit,
     handleClear
   } = props;
-
-  const pawnPayment =
-    numeral(pawnValue).value() / pawnDuration + numeral(pawnInterest).value();
 
   return (
     <form autoComplete="off">
@@ -63,14 +64,38 @@ const PawnBikeStockForm = props => {
         />
       </HorizontalInput>
 
-      <HorizontalInput labelText="Nilai Gadai" htmlForText="pawnValue">
+      <HorizontalInput labelText="Nomor Rangka" htmlForText="pawnNoRangka">
         <input
-          name="pawnValue"
+          name="pawnNoRangka"
           className="input"
           type="text"
-          placeholder="Rupiah"
+          placeholder=""
           disabled={isLoading}
-          value={pawnValue ? numeral(pawnValue).format('0,0') : ''}
+          value={pawnNoRangka}
+          onChange={handleChange}
+        />
+      </HorizontalInput>
+
+      <HorizontalInput labelText="No Mesin" htmlForText="pawnNoMesin">
+        <input
+          name="pawnNoMesin"
+          className="input"
+          type="text"
+          placeholder=""
+          disabled={isLoading}
+          value={pawnNoMesin}
+          onChange={handleChange}
+        />
+      </HorizontalInput>
+
+      <HorizontalInput labelText="Tahun Perakitan" htmlForText="pawnManufDate">
+        <input
+          name="pawnManufDate"
+          className="input"
+          type="text"
+          placeholder=""
+          disabled={isLoading}
+          value={pawnManufDate}
           onChange={handleChange}
         />
       </HorizontalInput>
@@ -91,16 +116,25 @@ const PawnBikeStockForm = props => {
       </HorizontalInput>
 
       <HorizontalInput
-        labelText="Bunga"
-        htmlForText="pawnInterest"
-        withAddOn="bulan"
+        labelText="Angsuran"
+        htmlForText="pawnAngsuran"
+        withAddOn="per bulan"
       >
         <input
-          name="pawnInterest"
+          name="pawnAngsuran"
           className="input"
           type="text"
-          disabled={isLoading}
-          value={pawnInterest ? numeral(pawnInterest).format('0,0') : ''}
+          value={pawnAngsuran || 0}
+          onChange={handleChange}
+        />
+      </HorizontalInput>
+
+      <HorizontalInput labelText="Uang muka" htmlForText="pawnInitialPayment">
+        <input
+          name="pawnInitialPayment"
+          className="input"
+          type="text"
+          value={pawnInitialPayment}
           onChange={handleChange}
         />
       </HorizontalInput>
@@ -116,20 +150,6 @@ const PawnBikeStockForm = props => {
           disabled={isLoading}
           value={pawnDueDate}
           onChange={handleChange}
-        />
-      </HorizontalInput>
-
-      <HorizontalInput labelText="Pembayaran per bulan">
-        <input
-          className="input"
-          type="text"
-          value={
-            pawnPayment > 0 && pawnPayment !== Infinity
-              ? numeral(pawnPayment).format('0,0')
-              : ''
-          }
-          disabled
-          readOnly
         />
       </HorizontalInput>
 

@@ -31,9 +31,14 @@ class PawnFormView extends Component {
       pawnBrandId: '',
       pawnBrand: '',
       pawnPlateNumber: '',
-      pawnValue: '',
+      pawnNoRangka: '',
+      pawnNoMesin: '',
+      pawnManufDate: '',
       pawnDuration: '',
+      pawnAngsuran: '',
       pawnInterest: '',
+      pawnInitialPayment: '',
+      pawnOTR: '',
       pawnDueDate: moment().format('D')
     };
 
@@ -122,10 +127,10 @@ class PawnFormView extends Component {
               ) {
                 transactions {
                   id,
-                  value,
                   duration,
-                  interest,
+                  angsuran,
                   due_day_date,
+                  initial_payment,
                   customer {
                     id,
                     name,
@@ -136,6 +141,7 @@ class PawnFormView extends Component {
                   transaction_detail {
                     stock {
                       id,
+                      otr,
                       plate_number,
                       brand {
                         id,
@@ -184,10 +190,11 @@ class PawnFormView extends Component {
             pawnBrandId: item.transaction_detail[0].stock.brand.id,
             pawnBrand: item.transaction_detail[0].stock.brand.name,
             pawnPlateNumber: item.transaction_detail[0].stock.plate_number,
-            pawnValue: item.value,
             pawnDuration: item.duration,
-            pawnInterest: item.interest,
-            pawnDueDate: item.due_day_date
+            pawnAngsuran: item.angsuran,
+            pawnDueDate: item.due_day_date,
+            pawnInitialPayment: item.initial_payment,
+            pawnOTR: item.otr
           }))[0];
 
           this.setState({
@@ -252,69 +259,75 @@ class PawnFormView extends Component {
         pawnVendorId,
         pawnBrandId,
         pawnPlateNumber,
-        pawnValue,
+        pawnNoRangka,
+        pawnNoMesin,
+        pawnManufDate,
         pawnDuration,
-        pawnInterest,
-        pawnDueDate
+        pawnAngsuran,
+        pawnDueDate,
+        pawnInitialPayment,
+        pawnOTR
       } = this.state;
 
       const { customerId } = pawnCustomer;
 
       const bikeStockQuery = `
-         mutation CreateStock(
-           $bikeStockSourceId: ID!, 
-           $bikeStockBrandId: ID!, 
-           $bikeStockPlateNumber: String!, 
-           ) {
-            createStock(
-              sourceId: $bikeStockSourceId, 
-              brandId: $bikeStockBrandId, 
-              plateNumber: $bikeStockPlateNumber, 
-            ) { id }
-          }
-        `;
+        mutation CreateStock(
+          $bikeStockSourceId: ID!, 
+          $bikeStockBrandId: ID!, 
+          $bikeStockPlateNumber: String!, 
+          $bikeNoRangka: String!,
+          $bikeNoMesin: String!,
+          $bikeManufDate: String!
+          ) {
+          createStock(
+            sourceId: $bikeStockSourceId, 
+            brandId: $bikeStockBrandId, 
+            plateNumber: $bikeStockPlateNumber, 
+            noRangka: $bikeNoRangka,
+            noMesin: $bikeNoMesin,
+            manufDate: $bikeManufDate
+          ) { id }
+        }
+      `;
 
       const pawnQuery = pawnId
         ? `
           mutation UpdateTransaction(
-            $pawnId: ID!, 
-            $pawnTransactionType: ID!, 
-            $pawnCustomerId: ID!, 
-            $pawnDuration: Int!, 
-            $pawnValue: Int!, 
-            $pawnInterest: Int!, 
-            $pawnDueDate: Int!, 
-            $pawnDetail: [TransactionDetailInput!]
-          ) {
+              $pawnId: ID!, 
+              $pawnCustomerId: ID!, 
+              $pawnDuration: Int!, 
+              $pawnAngsuran: Int!, 
+              $pawnDueDate: Int!, 
+              $pawnInitialPayment: Int!, 
+              $pawnDetail: [TransactionDetailInput!]
+            ) {
             updateTransaction(
-              id: $pawnId,
-              transactionTypeId: $pawnTransactionType,
+              id: $pawnId, 
               customerId: $pawnCustomerId,
-              value: $pawnValue,
-              duration: $pawnDuration,
-              interest: $pawnInterest,
+              duration: $pawnDuration, 
+              angsuran: $pawnAngsuran, 
               dueDayDate: $pawnDueDate,
-              transactionDetail: $pawnDetail
+              initialPayment: $pawnInitialPayment, 
+              transactionDetail: $pawnDetail,
             ) { id }
           }
         `
         : `
           mutation CreateTransaction(
-              $pawnTransactionType: ID!, 
               $pawnCustomerId: ID!, 
               $pawnDuration: Int!, 
-              $pawnValue: Int!, 
-              $pawnInterest: Int!, 
+              $pawnAngsuran: Int!, 
               $pawnDueDate: Int!, 
+              $pawnInitialPayment: Int!, 
               $pawnDetail: [TransactionDetailInput!]
             ) {
             createTransaction(
-              transactionTypeId: $pawnTransactionType,
-              customerId: $pawnCustomerId, 
-              value: $pawnValue, 
+              customerId: $pawnCustomerId,
               duration: $pawnDuration, 
-              interest: $pawnInterest, 
+              angsuran: $pawnAngsuran, 
               dueDayDate: $pawnDueDate,
+              initialPayment: $pawnInitialPayment, 
               transactionDetail: $pawnDetail,
             ) { id }
           }
@@ -333,7 +346,7 @@ class PawnFormView extends Component {
       if (Regex.ValidateString(pawnPlateNumber))
         errorList.push('Nomor plat harus di pilih');
 
-      if (Regex.ValidateNumber(numeral(pawnValue).value()))
+      if (Regex.ValidateNumber(numeral(pawnAngsuran).value()))
         errorList.push('Nilai gadai harus di pilih');
 
       if (Regex.ValidateNumber(pawnDuration))
@@ -342,16 +355,22 @@ class PawnFormView extends Component {
       if (Regex.ValidateNumber(pawnDueDate))
         errorList.push('Tanggal jatuh tempo harus di pilih');
 
+      if (Regex.ValidateNumber(pawnInitialPayment))
+        errorList.push('Uang muka harus valid');
+
       if (errorList.length > 0) throw new ValidationError(errorList);
 
       if (!pawnStockId) {
         const {
           createStock: { id: bikeStockId }
         } = await graphQLClient.request(bikeStockQuery, {
-          bikeStockSourceId: 3,
+          bikeStockSourceId: 2,
           bikeStockBrandId: parseInt(pawnBrandId, 10),
           bikeStockVendorId: parseInt(pawnVendorId, 10),
-          bikeStockPlateNumber: pawnPlateNumber
+          bikeStockPlateNumber: pawnPlateNumber,
+          bikeNoRangka: pawnNoRangka,
+          bikeNoMesin: pawnNoMesin,
+          bikeManufDate: pawnManufDate
         });
 
         pawnStockId = bikeStockId;
@@ -361,13 +380,14 @@ class PawnFormView extends Component {
         pawnId: parseInt(pawnId, 10),
         pawnCustomerId: parseInt(customerId, 10),
         pawnTransactionType: 2,
-        pawnValue: numeral(pawnValue).value(),
         pawnDuration: parseInt(pawnDuration, 10),
-        pawnInterest: numeral(pawnInterest).value(),
+        pawnAngsuran: parseInt(pawnAngsuran, 10),
         pawnDueDate: parseInt(pawnDueDate, 10),
+        pawnInitialPayment: parseInt(pawnInitialPayment, 10),
         pawnDetail: [
           {
-            stock_id: parseInt(pawnStockId, 10)
+            stock_id: parseInt(pawnStockId, 10),
+            otr: parseInt(pawnOTR, 10)
           }
         ]
       });
@@ -390,7 +410,14 @@ class PawnFormView extends Component {
       pawnBrandId: '',
       pawnBrand: '',
       pawnPlateNumber: '',
-      pawnValue: ''
+      pawnNoMesin: '',
+      pawnNoRangka: '',
+      pawnManufDate: '',
+      pawnAngsuran: '',
+      pawnDuration: '',
+      pawnDueDate: '',
+      pawnInitialPayment: '',
+      pawnOTR: ''
     });
   }
 
@@ -458,9 +485,13 @@ class PawnFormView extends Component {
       pawnVendor,
       pawnBrand,
       pawnPlateNumber,
-      pawnValue,
+      pawnNoRangka,
+      pawnNoMesin,
+      pawnManufDate,
+      pawnOTR,
       pawnDuration,
-      pawnInterest,
+      pawnAngsuran,
+      pawnInitialPayment,
       pawnDueDate
     } = this.state;
 
@@ -503,10 +534,14 @@ class PawnFormView extends Component {
             pawnVendor={pawnVendor}
             pawnBrand={pawnBrand}
             pawnPlateNumber={pawnPlateNumber}
-            pawnValue={pawnValue}
+            pawnNoMesin={pawnNoMesin}
+            pawnNoRangka={pawnNoRangka}
+            pawnManufDate={pawnManufDate}
+            pawnOTR={pawnOTR}
             pawnDuration={pawnDuration}
-            pawnInterest={pawnInterest}
+            pawnAngsuran={pawnAngsuran}
             pawnDueDate={pawnDueDate}
+            pawnInitialPayment={pawnInitialPayment}
             dropdownVendorList={dropdownVendorList}
             dropdownBrandList={dropdownBrandList}
             // ==========================================
