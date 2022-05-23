@@ -7,6 +7,7 @@ import { HandleError } from '../../components/Error';
 // import * as Regex from '../../components/Regex';
 import OutstandingTable from '../../components/Outstanding/OutstandingTable';
 import { handlePaging } from '../../components/Table/TableFootPaging';
+import HorizontalInput from '../../components/Form/HorizontalForm';
 
 class Outstanding extends Component {
   constructor() {
@@ -20,10 +21,13 @@ class Outstanding extends Component {
       totalCount: 0,
       // ==========================================
       // State
-      transactionList: []
+      transactionList: [],
+      searchCustomerName: ''
     };
 
+    this.handleChange = this.handleChange.bind(this);
     this.handlePaging = this.handlePaging.bind(this);
+    this.handleSearchCustomer = this.handleSearchCustomer.bind(this);
   }
 
   async componentDidMount() {
@@ -41,7 +45,7 @@ class Outstanding extends Component {
   async populateOutstanding(pagingIndex = 0) {
     return new Promise(async (resolve, reject) => {
       try {
-        const { pagingCount } = this.state;
+        const { pagingCount, searchCustomerName } = this.state;
 
         const query = `
           query TransactionsConnection($first: Int!, $offset: Int!) {
@@ -81,10 +85,11 @@ class Outstanding extends Component {
           transactionsConnection: { totalCount, transactions }
         } = await graphQLClient.request(query, {
           first: pagingCount,
-          offset: pagingCount * pagingIndex
+          offset: pagingCount * pagingIndex,
+          filter: {
+            customer_name: { ilike: `%${searchCustomerName}%` }
+          }
         });
-
-        console.log(transactions);
 
         const transactionList = transactions.map(item => ({
           outstandingId: item.id,
@@ -132,6 +137,24 @@ class Outstanding extends Component {
     this.setState({ isLoading: false });
   }
 
+  handleChange(e) {
+    this.setState({ [e.target.name]: e.target.value });
+  }
+
+  async handleSearchCustomer(e) {
+    e.preventDefault();
+
+    this.setState({ isLoading: true });
+
+    try {
+      await this.populateOutstanding();
+    } catch (ex) {
+      ShowError(HandleError(ex));
+    }
+
+    this.setState({ isLoading: false });
+  }
+
   render() {
     const {
       // Base
@@ -141,7 +164,8 @@ class Outstanding extends Component {
       pagingIndex,
       // ==========================================
       // State
-      transactionList
+      transactionList,
+      searchCustomerName
     } = this.state;
 
     return (
@@ -150,6 +174,30 @@ class Outstanding extends Component {
           <Link className="button is-primary" to="/outstandingForm">
             Form Outstanding
           </Link>
+        </div>
+
+        <div className="flex">
+          <HorizontalInput
+            labelText="Cari nama"
+            htmlForText="searchCustomerName"
+          >
+            <input
+              name="searchCustomerName"
+              className="input"
+              type="text"
+              value={searchCustomerName}
+              onChange={this.handleChange}
+            />
+          </HorizontalInput>
+
+          <button
+            type="button"
+            className="button is-success text-with-icon m-l-auto"
+            onClick={this.handleSearchCustomer}
+          >
+            <i className="fal fa-search" />
+            Cari
+          </button>
         </div>
 
         <OutstandingTable
