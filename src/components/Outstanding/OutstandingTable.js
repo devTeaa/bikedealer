@@ -59,7 +59,7 @@ const OutstandingTable = props => {
                 </td>
 
                 <td>
-                  <div className="flex flex-as-column flex-g-2">
+                  <div className="flex flex-as-column flex-g-1">
                     {item.outstandingDetail.map(child => {
                       const {
                         bikeStockPlateNumber,

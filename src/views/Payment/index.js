@@ -1,11 +1,10 @@
 import React, { Component } from 'react';
-import { Link } from 'react-router-dom';
 
 import graphQLClient from '../../config';
-import { ShowError } from '../../components/Message';
+import { ShowSuccess, ShowError, ShowConfirm } from '../../components/Message';
 import { HandleError } from '../../components/Error';
 // import * as Regex from '../../components/Regex';
-// import PaymentTable from '../../components/PaymentTable/PaymentTable';
+import PaymentTable from '../../components/Payment/PaymentTable';
 import { handlePaging } from '../../components/Table/TableFootPaging';
 
 class Outstanding extends Component {
@@ -24,6 +23,7 @@ class Outstanding extends Component {
     };
 
     this.handlePaging = this.handlePaging.bind(this);
+    this.handleDelete = this.handleDelete.bind(this);
   }
 
   async componentDidMount() {
@@ -47,44 +47,106 @@ class Outstanding extends Component {
           query TransactionPaymentsConnection($first: Int!, $offset: Int!) {
             transactionPaymentsConnection(first: $first, offset: $offset, isActive: true) {
               transactionPayments {
-                is_active
+                id,
+                paidValue,
+                discount,
+                tambahHutang,
+                transaction {
+                  id,
+                  angsuran,
+                  due_day_date,
+                  customer {
+                    name,
+                    phone
+                  }
+                  transaction_detail {
+                    stock {
+                      id,
+                      plate_number,
+                      brand {
+                        name,
+                        vendor {
+                          name
+                        }
+                      }
+                      source {
+                        id,
+                        description
+                      }
+                    }
+                  }
+                }
               }
             }
           }
+          
         `;
 
         const {
-          transactionPaymentConnection: { transactionPayments }
+          transactionPaymentsConnection: { totalCount, transactionPayments }
         } = await graphQLClient.request(query, {
           first: pagingCount,
           offset: pagingCount * pagingIndex
         });
 
-        console.log(transactionPayments);
+        const paymentList = transactionPayments.map(item => ({
+          paymentId: item.id,
+          paymentPaidValue: item.paidValue,
+          paymentDiscount: item.discount,
+          paymentTambahHutang: item.tambahHutang,
+          paymentTransactionId: item.transaction.id,
+          paymentAngsuran: item.transaction.angsuran,
+          paymentDueDayDate: item.transaction.due_day_date,
+          paymentCustomer: {
+            customerName: item.transaction.customer.name,
+            customerPhone: item.transaction.customer.phone
+          },
+          paymentDetail: item.transaction.transaction_detail.map(child => ({
+            bikeStockPlateNumber: child.stock.plate_number,
+            bikeStockBrand: child.stock.brand.name,
+            bikeStockVendor: child.stock.brand.vendor.name,
+            bikeStockSourceId: child.stock.source.id,
+            bikeStockSource: child.stock.source.description
+          }))
+        }));
 
-        // const transactionList = transactions.map(item => ({
-        //   outstandingId: item.id,
-        //   outstandingDuration: item.duration,
-        //   outstandingAngsuran: item.angsuran,
-        //   outstandingDueDayDate: item.due_day_date,
-        //   outstandingCustomerName: item.customer.name,
-        //   outstandingCustomerPhone: item.customer.phone,
-        //   outstandingDetail: item.transaction_detail.map(child => ({
-        //     bikeStockPlateNumber: child.stock.plate_number,
-        //     bikeStockBrand: child.stock.brand.name,
-        //     bikeStockVendor: child.stock.brand.vendor.name,
-        //     bikeStockSourceId: child.stock.source.id,
-        //     bikeStockSource: child.stock.source.description
-        //   }))
-        // }));
-
-        // this.setState({ totalCount, transactionList });
+        this.setState({ totalCount, paymentList });
 
         resolve('Completed');
       } catch (ex) {
         reject(ex);
       }
     });
+  }
+
+  async handleDelete(data) {
+    const isConfirm = await ShowConfirm('Apakah anda yakin ingin menghapus?');
+    if (isConfirm) {
+      this.setState({ isLoading: true });
+
+      try {
+        const query = `
+         mutation DeleteTransactionPayment($paymentId: ID!) {
+            deleteTransactionPayment(id: $paymentId) { id }
+          }
+        `;
+
+        const { paymentId } = data;
+
+        await graphQLClient.request(query, {
+          paymentId
+        });
+
+        await this.populatePayment();
+
+        ShowSuccess('Berhasil menghapus data');
+        this.setState({ ...data });
+      } catch (ex) {
+        ShowError(HandleError(ex));
+      }
+
+      this.setState({ isLoading: false });
+    }
   }
 
   async handlePaging(command) {
@@ -117,30 +179,22 @@ class Outstanding extends Component {
       pagingIndex,
       // ==========================================
       // State
-      transactionList
+      paymentList
     } = this.state;
 
     return (
       <div className="flex flex-as-column flex-g-1">
-        <div className="flex">
-          <Link className="button is-primary" to="/outstandingForm">
-            Form Outstanding
-          </Link>
-        </div>
-
-        {/* <OutstandingTable
-          // Base
+        <PaymentTable
           isLoading={isLoading}
           totalCount={totalCount}
-          pagingCount={pagingCount}
           pagingIndex={pagingIndex}
-          // ==========================================
-          // State
-          transactionList={transactionList}
+          pagingCount={pagingCount}
+          paymentList={paymentList}
           // ==========================================
           // Function
           handlePaging={this.handlePaging}
-        /> */}
+          handleDelete={this.handleDelete}
+        />
       </div>
     );
   }
