@@ -48,8 +48,8 @@ class Outstanding extends Component {
         const { pagingCount, searchCustomerName } = this.state;
 
         const query = `
-          query TransactionsConnection($first: Int!, $offset: Int!) {
-            transactionsConnection(first: $first, offset: $offset, isActive: true) {
+          query TransactionsConnection($first: Int!, $offset: Int!, $filter: TransactionFilterInputType!) {
+            transactionsConnection(first: $first, offset: $offset, isActive: true, filter: $filter) {
               totalCount,
               transactions {
                 id,
@@ -177,6 +177,19 @@ class Outstanding extends Component {
         </div>
 
         <div className="flex">
+          <HorizontalInput
+            labelText="Cari nama"
+            htmlForText="searchCustomerName"
+          >
+            <input
+              name="searchCustomerName"
+              className="input"
+              type="text"
+              value={searchCustomerName}
+              onChange={this.handleChange}
+            />
+          </HorizontalInput>
+
           <HorizontalInput
             labelText="Cari nama"
             htmlForText="searchCustomerName"

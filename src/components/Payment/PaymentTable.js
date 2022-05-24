@@ -38,14 +38,14 @@ const PaymentTable = props => {
               paymentList.map(item => (
                 <tr key={item.paymentId}>
                   <td>{item.paymentId}</td>
-                  <td>
+                  {/* <td>
                     <div className="flex flex-as-column">
                       <span>{item.paymentCustomer.customerName}</span>
 
                       <span>{item.paymentCustomer.customerPhone}</span>
                     </div>
-                  </td>
-                  <td>
+                  </td> */}
+                  {/* <td>
                     <div className="flex flex-as-column flex-g-1">
                       {item.paymentDetail.map(child => {
                         const {
@@ -82,15 +82,31 @@ const PaymentTable = props => {
                         );
                       })}
                     </div>
-                  </td>
+                  </td> */}
 
-                  <td>Rp {numeral(item.paymentAngsuran).format('0,0')}</td>
-                  <td>{item.paymentDueDayDate}</td>
+                  {/* <td>Rp {numeral(item.paymentAngsuran).format('0,0')}</td>
+                  <td>{item.paymentDueDayDate}</td> */}
                   <td>
                     <div className="flex flex-as-column">
-                      <span>{item.paymentPaidValue}</span>
-                      <span>Diskon: {item.paymentDiscount}</span>
-                      <span>Tambah Hutang: {item.tambahHutang}</span>
+                      <span>
+                        Rp{numeral(item.paymentPaidValue).format('0,0')}
+                      </span>
+                      {item.paymentDiscount > 0 ? (
+                        <span>
+                          Diskon: Rp
+                          {numeral(item.paymentDiscount).format('0,0')}
+                        </span>
+                      ) : (
+                        <React.Fragment />
+                      )}
+                      {item.tambahHutang > 0 ? (
+                        <span>
+                          Tambah Hutang: Rp
+                          {numeral(item.tambahHutang).format('0,0')}
+                        </span>
+                      ) : (
+                        <React.Fragment />
+                      )}
                     </div>
                   </td>
                   <td>

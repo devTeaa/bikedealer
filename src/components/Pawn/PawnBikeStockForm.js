@@ -1,5 +1,5 @@
 import React from 'react';
-import numeral from 'numeral';
+// import numeral from 'numeral';
 
 import HorizontalInput, { HorizontalButton } from '../Form/HorizontalForm';
 import DropdownSearch from '../DropdownSearch';
@@ -17,7 +17,7 @@ const PawnBikeStockForm = props => {
     pawnNoRangka,
     pawnNoMesin,
     pawnManufDate,
-    pawnOTR,
+    // pawnOTR,
     pawnDuration,
     pawnAngsuran,
     pawnDueDate,

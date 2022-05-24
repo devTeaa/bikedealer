@@ -1,5 +1,6 @@
 import React, { Component } from 'react';
-import pbkdf2 from 'pbkdf2';
+import { ShowError } from '../../components/Message';
+import { HandleError } from '../../components/Error';
 
 class Login extends Component {
   constructor() {
@@ -25,9 +26,9 @@ class Login extends Component {
     try {
       const { username, password } = this.state;
 
-      const hashedPassword = pbkdf2
-        .pbkdf2Sync(password, 'salt', 23, 511, 'sha512')
-        .toString('hex');
+      // const hashedPassword = pbkdf2
+      //   .pbkdf2Sync(password, 'salt', 23, 511, 'sha512')
+      //   .toString('hex');
 
       const loginData = {
         username,
@@ -46,19 +47,26 @@ class Login extends Component {
       // 60 * 60 * 24 * 7 * 10
       const cookieDuration = 60 * 60 * 24 * 7 * 30;
 
-
-      if (loginData.username === 'admin' && loginData.password === 'adminkita') {
+      if (
+        loginData.username === 'admin' &&
+        loginData.password === 'adminkita'
+      ) {
         document.cookie = `login-state=1;max-age=${cookieDuration}`;
         document.cookie = `user-level=1;max-age=${cookieDuration}`;
         document.cookie = `jwt-token=1;max-age=${cookieDuration}`;
-      } else if (loginData.username === 'staff' && loginData.state === 'stafftoko') {
+      } else if (
+        loginData.username === 'staff' &&
+        loginData.state === 'stafftoko'
+      ) {
         document.cookie = `login-state=2;max-age=${cookieDuration}`;
         document.cookie = `user-level=2;max-age=${cookieDuration}`;
         document.cookie = `jwt-token=2;max-age=${cookieDuration}`;
       }
 
       window.location.reload();
-    } catch (ex) {}
+    } catch (ex) {
+      ShowError(HandleError(ex));
+    }
   }
 
   render() {

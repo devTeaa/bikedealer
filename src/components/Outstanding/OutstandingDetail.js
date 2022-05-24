@@ -18,7 +18,7 @@ const OutstandingDetail = props => {
   } = props;
 
   const outstandingTotalOTR = outstandingDetail
-    .map(item => parseInt(item.bikeStockOTR))
+    .map(item => parseInt(item.bikeStockOTR, 10))
     .reduce((a, b) => a + b);
 
   return (

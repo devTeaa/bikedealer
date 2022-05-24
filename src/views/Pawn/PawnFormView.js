@@ -36,7 +36,7 @@ class PawnFormView extends Component {
       pawnManufDate: '',
       pawnDuration: '',
       pawnAngsuran: '',
-      pawnInterest: '',
+      // pawnInterest: '',
       pawnInitialPayment: '',
       pawnOTR: '',
       pawnDueDate: moment().format('D')
