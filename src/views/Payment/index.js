@@ -43,32 +43,6 @@ class Outstanding extends Component {
       try {
         const { pagingCount } = this.state;
 
-        // transactions {
-        //           id,
-        //           angsuran,
-        //           due_day_date,
-        //           customer {
-        //             name,
-        //             phone
-        //           }
-        //           transaction_detail {
-        //             stock {
-        //               id,
-        //               plate_number,
-        //               brand {
-        //                 name,
-        //                 vendor {
-        //                   name
-        //                 }
-        //               }
-        //               source {
-        //                 id,
-        //                 description
-        //               }
-        //             }
-        //           }
-        //         }
-
         const query = `
           query TransactionPaymentsConnection($first: Int!, $offset: Int!) {
             transactionPaymentsConnection(first: $first, offset: $offset, isActive: true) {
@@ -77,10 +51,34 @@ class Outstanding extends Component {
                 paid_value,
                 discount,
                 tambah_hutang,
+                transaction {
+                  id,
+                  angsuran,
+                  due_day_date,
+                  customer {
+                    name,
+                    phone
+                  }
+                  transaction_detail {
+                    stock {
+                      id,
+                      plate_number,
+                      brand {
+                        name,
+                        vendor {
+                          name
+                        }
+                      }
+                      source {
+                        id,
+                        description
+                      }
+                    }
+                  }
+                }
               }
             }
           }
-          
         `;
 
         const {
@@ -94,21 +92,21 @@ class Outstanding extends Component {
           paymentId: item.id,
           paymentPaidValue: item.paid_value,
           paymentDiscount: item.discount,
-          paymentTambahHutang: item.tambah_hutang
-          // paymentTransactionId: item.transaction.id,
-          // paymentAngsuran: item.transaction.angsuran,
-          // paymentDueDayDate: item.transaction.due_day_date,
-          // paymentCustomer: {
-          //   customerName: item.transaction.customer.name,
-          //   customerPhone: item.transaction.customer.phone
-          // },
-          // paymentDetail: item.transaction.transaction_detail.map(child => ({
-          //   bikeStockPlateNumber: child.stock.plate_number,
-          //   bikeStockBrand: child.stock.brand.name,
-          //   bikeStockVendor: child.stock.brand.vendor.name,
-          //   bikeStockSourceId: child.stock.source.id,
-          //   bikeStockSource: child.stock.source.description
-          // }))
+          paymentTambahHutang: item.tambah_hutang,
+          paymentTransactionId: item.transaction.id,
+          paymentAngsuran: item.transaction.angsuran,
+          paymentDueDayDate: item.transaction.due_day_date,
+          paymentCustomer: {
+            customerName: item.transaction.customer.name,
+            customerPhone: item.transaction.customer.phone
+          },
+          paymentDetail: item.transaction.transaction_detail.map(child => ({
+            bikeStockPlateNumber: child.stock.plate_number,
+            bikeStockBrand: child.stock.brand.name,
+            bikeStockVendor: child.stock.brand.vendor.name,
+            bikeStockSourceId: child.stock.source.id,
+            bikeStockSource: child.stock.source.description
+          }))
         }));
 
         this.setState({ totalCount, paymentList });

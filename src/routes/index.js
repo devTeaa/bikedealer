@@ -89,6 +89,13 @@ const routes = [
     component: PaymentFormView,
     showOnHeader: false,
     menuLabel: false
+  },
+  {
+    url: '/payment/:id/:payId',
+    name: 'Payment',
+    component: PaymentFormView,
+    showOnHeader: false,
+    menuLabel: false
   }
 ];
 

@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import numeral from 'numeral';
 
 import Loading from '../Loading';
@@ -38,14 +39,14 @@ const PaymentTable = props => {
               paymentList.map(item => (
                 <tr key={item.paymentId}>
                   <td>{item.paymentId}</td>
-                  {/* <td>
+                  <td>
                     <div className="flex flex-as-column">
                       <span>{item.paymentCustomer.customerName}</span>
 
                       <span>{item.paymentCustomer.customerPhone}</span>
                     </div>
-                  </td> */}
-                  {/* <td>
+                  </td>
+                  <td>
                     <div className="flex flex-as-column flex-g-1">
                       {item.paymentDetail.map(child => {
                         const {
@@ -82,10 +83,10 @@ const PaymentTable = props => {
                         );
                       })}
                     </div>
-                  </td> */}
+                  </td>
 
-                  {/* <td>Rp {numeral(item.paymentAngsuran).format('0,0')}</td>
-                  <td>{item.paymentDueDayDate}</td> */}
+                  <td>Rp {numeral(item.paymentAngsuran).format('0,0')}</td>
+                  <td>{item.paymentDueDayDate}</td>
                   <td>
                     <div className="flex flex-as-column">
                       <span>
@@ -110,13 +111,24 @@ const PaymentTable = props => {
                     </div>
                   </td>
                   <td>
-                    <button
-                      type="button"
-                      className="button is-danger"
-                      onClick={() => handleDelete(item)}
-                    >
-                      <i className="fal fa-times" />
-                    </button>
+                    <div className="flex flex-g-1">
+                      <Link
+                        type="button"
+                        className="button is-info"
+                        to={`/payment/${item.paymentTransactionId}/${
+                          item.paymentId
+                        }`}
+                      >
+                        <i className="fal fa-search" />
+                      </Link>
+                      <button
+                        type="button"
+                        className="button is-danger"
+                        onClick={() => handleDelete(item)}
+                      >
+                        <i className="fal fa-times" />
+                      </button>
+                    </div>
                   </td>
                 </tr>
               ))

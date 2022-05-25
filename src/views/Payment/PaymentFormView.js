@@ -50,6 +50,7 @@ class Payment extends Component {
       } = this.props;
 
       await this.populateOutstanding(id);
+      await this.populatePayment();
     } catch (ex) {
       ShowError(HandleError(ex));
     }
@@ -149,6 +150,45 @@ class Payment extends Component {
 
         this.setState({
           ...transactionData
+        });
+
+        resolve('Completed');
+      } catch (ex) {
+        reject(ex);
+      }
+    });
+  }
+
+  async populatePayment(paymentId) {
+    return new Promise(async (resolve, reject) => {
+      try {
+        const query = `
+          query TransactionPaymentsConnection($first: Int!, $offset: Int!) {
+            transactionPaymentsConnection(first: $first, offset: $offset, isActive: true) {
+              transactionPayments {
+                id,
+                paid_value,
+                discount,
+                tambah_hutang,
+              }
+            }
+          }
+        `;
+
+        const {
+          transactionPaymentsConnection: { transactionPayments }
+        } = await graphQLClient.request(query, {
+          first: 1,
+          offset: 0,
+          filter: {
+            id: { equal: paymentId }
+          }
+        });
+
+        this.setState({
+          transactionDiscount: transactionPayments[0].discount,
+          transactionTambahHutang: transactionPayments[0].tambah_hutang
+          // transactionDurationPaid: transactionPayments[0].duration_paid,
         });
 
         resolve('Completed');
