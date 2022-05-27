@@ -134,7 +134,8 @@ class Payment extends Component {
             transactionDuration: item.duration,
             transactionAngsuran: item.angsuran,
             transactionInitialPayment: item.initial_payment,
-            transactionDueDayDate: item.due_day_date
+            transactionDueDayDate: item.due_day_date,
+            transactionDurationPaid: item.duration_paid
           },
           transactionDetail: item.transaction_detail.map(child => ({
             id: child.id,
@@ -169,6 +170,7 @@ class Payment extends Component {
                 id,
                 paid_value,
                 discount,
+                duration_paid,
                 tambah_hutang,
               }
             }
@@ -187,8 +189,8 @@ class Payment extends Component {
 
         this.setState({
           transactionDiscount: transactionPayments[0].discount,
-          transactionTambahHutang: transactionPayments[0].tambah_hutang
-          // transactionDurationPaid: transactionPayments[0].duration_paid,
+          transactionTambahHutang: transactionPayments[0].tambah_hutang,
+          transactionDurationPaid: transactionPayments[0].duration_paid
         });
 
         resolve('Completed');

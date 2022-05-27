@@ -43,7 +43,8 @@ const OutstandingTable = props => {
               outstandingCustomerName,
               outstandingCustomerPhone,
               outstandingAngsuran,
-              outstandingDueDayDate
+              outstandingDueDayDate,
+              outstandingPaymentCount
             } = item;
 
             return (
@@ -97,7 +98,12 @@ const OutstandingTable = props => {
                   </div>
                 </td>
 
-                <td>Rp {numeral(outstandingAngsuran).format('0,0')}</td>
+                <td>
+                  <div className="flex flex-as-column">
+                    <span>Rp {numeral(outstandingAngsuran).format('0,0')}</span>
+                    <span>Lunas: {`${outstandingPaymentCount} bulan`}</span>
+                  </div>
+                </td>
 
                 <td>{outstandingDueDayDate}</td>
 

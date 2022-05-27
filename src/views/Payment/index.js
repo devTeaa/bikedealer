@@ -50,6 +50,7 @@ class Outstanding extends Component {
                 id,
                 paid_value,
                 discount,
+                duration_paid,
                 tambah_hutang,
                 transaction {
                   id,
@@ -92,6 +93,7 @@ class Outstanding extends Component {
           paymentId: item.id,
           paymentPaidValue: item.paid_value,
           paymentDiscount: item.discount,
+          paymentDurationPaid: item.duration_paid,
           paymentTambahHutang: item.tambah_hutang,
           paymentTransactionId: item.transaction.id,
           paymentAngsuran: item.transaction.angsuran,

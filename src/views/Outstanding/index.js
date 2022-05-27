@@ -75,6 +75,10 @@ class Outstanding extends Component {
                       description
                     }
                   }
+                },
+                transaction_payment {
+                  id,
+                  duration_paid
                 }
               }
             }
@@ -104,7 +108,10 @@ class Outstanding extends Component {
             bikeStockVendor: child.stock.brand.vendor.name,
             bikeStockSourceId: child.stock.source.id,
             bikeStockSource: child.stock.source.description
-          }))
+          })),
+          outstandingPaymentCount: item.transaction_payment
+            .map(child => child.duration_paid)
+            .reduce((a, b) => a + b, 0)
         }));
 
         this.setState({ totalCount, transactionList });

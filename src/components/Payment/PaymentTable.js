@@ -108,6 +108,7 @@ const PaymentTable = props => {
                       ) : (
                         <React.Fragment />
                       )}
+                      <span>{`(${item.paymentDurationPaid} bulan)`}</span>
                     </div>
                   </td>
                   <td>
