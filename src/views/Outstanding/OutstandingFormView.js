@@ -480,7 +480,11 @@ class OutstandingFormView extends Component {
       if (Regex.ValidateNumber(outstandingDueDate))
         errorList.push('Tanggal jatuh tempo tidak boleh kosong');
 
-      if (Regex.ValidateNumber(numeral(outstandingInitialPayment).value()))
+      if (
+        Regex.ValidateNumberAllowZero(
+          numeral(outstandingInitialPayment).value()
+        )
+      )
         errorList.push('Uang muka harus valid');
 
       if (outstandingDetail.length === 0)

@@ -17,7 +17,8 @@ const OutstandingTable = props => {
     transactionList,
     // ==========================================
     // Function
-    handlePaging
+    handlePaging,
+    handleDelete
   } = props;
 
   if (isLoading) return <Loading />;
@@ -123,6 +124,13 @@ const OutstandingTable = props => {
                     >
                       <i className="fal fa-comment-dollar" />
                     </Link>
+                    <button
+                      type="button"
+                      className="button is-danger"
+                      onClick={() => handleDelete(item)}
+                    >
+                      <i className="fal fa-times" />
+                    </button>
                   </div>
                 </td>
               </tr>

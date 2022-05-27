@@ -2,7 +2,7 @@ import React, { Component } from 'react';
 import { Link } from 'react-router-dom';
 
 import graphQLClient from '../../config';
-import { ShowError } from '../../components/Message';
+import { ShowSuccess, ShowError, ShowConfirm } from '../../components/Message';
 import { HandleError } from '../../components/Error';
 // import * as Regex from '../../components/Regex';
 import OutstandingTable from '../../components/Outstanding/OutstandingTable';
@@ -26,6 +26,7 @@ class Outstanding extends Component {
     };
 
     this.handleChange = this.handleChange.bind(this);
+    this.handleDelete = this.handleDelete.bind(this);
     this.handlePaging = this.handlePaging.bind(this);
     this.handleSearchCustomer = this.handleSearchCustomer.bind(this);
   }
@@ -121,6 +122,36 @@ class Outstanding extends Component {
         reject(ex);
       }
     });
+  }
+
+  async handleDelete(data) {
+    const isConfirm = await ShowConfirm('Apakah anda yakin ingin menghapus?');
+    if (isConfirm) {
+      this.setState({ isLoading: true });
+
+      try {
+        const query = `
+         mutation DeleteTransaction($outstandingId: ID!) {
+            deleteTransaction(id: $outstandingId) { id }
+          }
+        `;
+
+        const { outstandingId } = data;
+
+        await graphQLClient.request(query, {
+          outstandingId
+        });
+
+        await this.populateOutstanding();
+
+        ShowSuccess('Berhasil menghapus data');
+        this.setState({ ...data });
+      } catch (ex) {
+        ShowError(HandleError(ex));
+      }
+
+      this.setState({ isLoading: false });
+    }
   }
 
   async handlePaging(command) {
@@ -231,6 +262,7 @@ class Outstanding extends Component {
           transactionList={transactionList}
           // ==========================================
           // Function
+          handleDelete={this.handleDelete}
           handlePaging={this.handlePaging}
         />
       </div>
