@@ -48,9 +48,8 @@ const BikeStockTable = props => {
         <table className="table is-fullwidth">
           <thead>
             <tr>
-              <th>Nomor Plat</th>
-              <th>Merk Motor</th>
-              <th>Sumber</th>
+              <th>Motor</th>
+              <th>Detail</th>
               <th>Action</th>
             </tr>
           </thead>
@@ -58,22 +57,34 @@ const BikeStockTable = props => {
             {bikeStockList.length > 0 ? (
               bikeStockList.map(item => (
                 <tr key={item.bikeStockId}>
-                  <td>{item.bikeStockPlateNumber}</td>
-                  <td>{`(${item.bikeStockVendor}) ${item.bikeStockBrand}`}</td>
                   <td>
-                    {item.bikeStockSourceId === '1' ? (
-                      <span className="tag is-warning">
-                        {item.bikeStockSource}
-                      </span>
-                    ) : item.bikeStockSourceId === '2' ? (
-                      <span className="tag is-success">
-                        {item.bikeStockSource}
-                      </span>
-                    ) : (
-                      <span className="tag is-dark">
-                        {item.bikeStockSource}
-                      </span>
-                    )}
+                    <div className="flex flex-as-column">
+                      <strong>{item.bikeStockPlateNumber}</strong>
+                      <span>{`(${item.bikeStockVendor}) ${
+                        item.bikeStockBrand
+                      }`}</span>
+                      <span>{item.bikeStockManufDate}</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div className="flex flex-as-column">
+                      {item.bikeStockSourceId === '1' ? (
+                        <span className="tag is-warning m-r-auto">
+                          {item.bikeStockSource}
+                        </span>
+                      ) : item.bikeStockSourceId === '2' ? (
+                        <span className="tag is-success m-r-auto">
+                          {item.bikeStockSource}
+                        </span>
+                      ) : (
+                        <span className="tag is-dark m-r-auto">
+                          {item.bikeStockSource}
+                        </span>
+                      )}
+
+                      <span>Rangka: {item.bikeStockNoRangka}</span>
+                      <span>No Mesin: {item.bikeStockNoMesin}</span>
+                    </div>
                   </td>
                   <td>
                     <div className="flex flex-g-1">

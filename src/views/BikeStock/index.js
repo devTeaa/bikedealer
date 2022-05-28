@@ -56,6 +56,9 @@ class BikeStock extends Component {
               stocks {
                   id,
                   plate_number,
+                  no_rangka,
+                  no_mesin,
+                  manuf_date,
                   brand {
                     id,
                     name,
@@ -88,6 +91,9 @@ class BikeStock extends Component {
         const bikeStockList = stocks.map(item => ({
           bikeStockId: item.id,
           bikeStockPlateNumber: item.plate_number,
+          bikeStockNoRangka: item.no_rangka,
+          bikeStockNoMesin: item.no_mesin,
+          bikeStockManufDate: item.manuf_date,
           bikeStockSourceId: item.source.id,
           bikeStockSource: item.source.description,
           bikeStockBrandId: item.brand.id,

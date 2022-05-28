@@ -281,17 +281,14 @@ class BikeStockFormView extends Component {
       if (Regex.ValidateString(bikeStockBrandId))
         errorList.push('Brand tidak boleh kosong');
 
-      if (Regex.ValidateString(bikeStockPlateNumber))
-        errorList.push('Nomor plat tidak boleh kosong');
-
       if (Regex.ValidateString(bikeNoRangka))
-        errorList.push('Nomor plat tidak boleh kosong');
+        errorList.push('Nomor rangka tidak boleh kosong');
 
       if (Regex.ValidateString(bikeNoMesin))
-        errorList.push('Nomor plat tidak boleh kosong');
+        errorList.push('Nomor mesin tidak boleh kosong');
 
       if (Regex.ValidateString(bikeManufDate))
-        errorList.push('Nomor plat tidak boleh kosong');
+        errorList.push('Tahun perakitan tidak boleh kosong');
 
       if (errorList.length > 0) throw new ValidationError(errorList);
 
