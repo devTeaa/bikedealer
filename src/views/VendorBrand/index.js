@@ -34,12 +34,14 @@ class VendorBrand extends Component {
       // Vendor State
       vendorId: '',
       vendorName: '',
+      vendorSearch: '',
       // ==========================================
       // Brand State
       brandId: '',
       brandVendor: '',
       brandVendorId: '',
-      brandName: ''
+      brandName: '',
+      brandSearch: ''
     };
 
     this.handleChange = this.handleChange.bind(this);
@@ -50,12 +52,14 @@ class VendorBrand extends Component {
     this.handleClearVendor = this.handleClearVendor.bind(this);
     this.handleDeleteVendor = this.handleDeleteVendor.bind(this);
     this.handlePagingVendor = this.handlePagingVendor.bind(this);
+    this.handleSearchVendor = this.handleSearchVendor.bind(this);
 
     this.handleSubmitBrand = this.handleSubmitBrand.bind(this);
     this.bindBrand = this.bindBrand.bind(this);
     this.handleClearBrand = this.handleClearBrand.bind(this);
     this.handleDeleteBrand = this.handleDeleteBrand.bind(this);
     this.handlePagingBrand = this.handlePagingBrand.bind(this);
+    this.handleSearchBrand = this.handleSearchBrand.bind(this);
   }
 
   async componentDidMount() {
@@ -98,8 +102,17 @@ class VendorBrand extends Component {
     return new Promise(async (resolve, reject) => {
       try {
         const query = `
-          query VendorsConnection($first: Int!, $offset: Int!) {
-            vendorsConnection(first: $first, offset: $offset, isActive: true) {
+          query VendorsConnection(
+            $first: Int!,
+            $offset: Int!,
+            $filter: VendorFilterInputType!
+            ) {
+            vendorsConnection(
+              first: $first,
+              offset: $offset,
+              isActive: true,
+              filter: $filter
+              ) {
               totalCount,
               vendors {
                 vendorId: id,
@@ -109,7 +122,7 @@ class VendorBrand extends Component {
           }
         `;
 
-        const { pagingCountVendor } = this.state;
+        const { vendorSearch, pagingCountVendor } = this.state;
 
         const {
           vendorsConnection: {
@@ -118,7 +131,10 @@ class VendorBrand extends Component {
           }
         } = await graphQLClient.request(query, {
           first: pagingCountVendor,
-          offset: pagingIndex * pagingCountVendor
+          offset: pagingIndex * pagingCountVendor,
+          filter: {
+            name: { ilike: `%${vendorSearch}%` }
+          }
         });
 
         this.setState({ totalCountVendor, vendorList });
@@ -239,6 +255,20 @@ class VendorBrand extends Component {
     this.setState({ isLoadingVendor: false });
   }
 
+  async handleSearchVendor(e) {
+    e.preventDefault();
+
+    this.setState({ isLoadingVendor: true });
+
+    try {
+      await this.populateVendor();
+    } catch (ex) {
+      ShowError(HandleError(ex));
+    }
+
+    this.setState({ isLoadingVendor: false });
+  }
+
   // #endregion
 
   // #region Brand
@@ -247,8 +277,17 @@ class VendorBrand extends Component {
     return new Promise(async (resolve, reject) => {
       try {
         const query = `
-          query BrandsConnection($first: Int!, $offset: Int!) {
-            brandsConnection(first: $first, offset: $offset, isActive: true) {
+          query BrandsConnection(
+            $first: Int!,
+            $offset: Int!,
+            $filter: BrandFilterInputType!
+            ) {
+            brandsConnection(
+              first: $first,
+              offset: $offset,
+              isActive: true,
+              filter: $filter
+              ) {
               totalCount,
               brands {
                 id
@@ -262,13 +301,16 @@ class VendorBrand extends Component {
           }
         `;
 
-        const { pagingCountBrand } = this.state;
+        const { brandSearch, pagingCountBrand } = this.state;
 
         const {
           brandsConnection: { totalCount: totalCountBrand, brands }
         } = await graphQLClient.request(query, {
           first: pagingCountBrand,
-          offset: pagingIndex * pagingCountBrand
+          offset: pagingIndex * pagingCountBrand,
+          filter: {
+            name: { ilike: `%${brandSearch}%` }
+          }
         });
 
         const brandList = brands.map(item => ({
@@ -403,6 +445,20 @@ class VendorBrand extends Component {
     this.setState({ isLoadingBrand: false });
   }
 
+  async handleSearchBrand(e) {
+    e.preventDefault();
+
+    this.setState({ isLoadingBrand: true });
+
+    try {
+      await this.populateBrand();
+    } catch (ex) {
+      ShowError(HandleError(ex));
+    }
+
+    this.setState({ isLoadingBrand: false });
+  }
+
   // #endregion
 
   render() {
@@ -422,9 +478,11 @@ class VendorBrand extends Component {
       brandList,
       vendorId,
       vendorName,
+      vendorSearch,
       brandId,
       brandVendor,
-      brandName
+      brandName,
+      brandSearch
     } = this.state;
 
     return (
@@ -451,10 +509,13 @@ class VendorBrand extends Component {
             pagingIndex={pagingIndexVendor}
             // ==========================================
             // State
+            vendorSearch={vendorSearch}
             vendorList={vendorList}
             // ==========================================
             // Function
             bindVendor={this.bindVendor}
+            handleChange={this.handleChange}
+            handleSearch={this.handleSearchVendor}
             handleDelete={this.handleDeleteVendor}
             handlePaging={this.handlePagingVendor}
           />
@@ -484,10 +545,13 @@ class VendorBrand extends Component {
             pagingIndex={pagingIndexBrand}
             // ==========================================
             // State
+            brandSearch={brandSearch}
             brandList={brandList}
             // ==========================================
             // Function
             bindBrand={this.bindBrand}
+            handleChange={this.handleChange}
+            handleSearch={this.handleSearchBrand}
             handleDelete={this.handleDeleteBrand}
             handlePaging={this.handlePagingBrand}
           />
