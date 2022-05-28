@@ -31,7 +31,7 @@ class OutstandingFormView extends Component {
       outstandingCustomer: {},
       // =====================
       // StateBikeStock
-      plateNumberSearch: '',
+      bikeStockSearch: '',
       bikeStockList: [],
       // =====================
       // State
@@ -172,7 +172,7 @@ class OutstandingFormView extends Component {
           }
         `;
 
-        const { plateNumberSearch } = this.state;
+        const { bikeStockSearch } = this.state;
 
         const {
           stocksConnection: { stocks }
@@ -180,13 +180,18 @@ class OutstandingFormView extends Component {
           first: 10,
           offset: 0,
           filter: {
-            plate_number: { ilike: `%${plateNumberSearch}%` }
+            plate_number: { ilike: `%${bikeStockSearch}%` },
+            no_rangka: { ilike: `%${bikeStockSearch}%` },
+            no_mesin: { ilike: `%${bikeStockSearch}%` }
           }
         });
 
         const bikeStockList = stocks.map(item => ({
           bikeStockId: item.id,
           bikeStockPlateNumber: item.plate_number,
+          bikeStockNoRangka: item.no_rangka,
+          bikeStockNoMesin: item.no_mesin,
+          bikeStockManufDate: item.manuf_date,
           bikeStockBrand: item.brand.name,
           bikeStockVendor: item.brand.vendor.name,
           bikeStockSourceId: item.source.id,
@@ -527,7 +532,7 @@ class OutstandingFormView extends Component {
       customerList,
       outstandingCustomer,
       // State BikeStock
-      plateNumberSearch,
+      bikeStockSearch,
       bikeStockList,
       // ====================
       outstandingId,
@@ -578,7 +583,7 @@ class OutstandingFormView extends Component {
                 isLoading={isLoading}
                 // ==========================================
                 // State
-                plateNumberSearch={plateNumberSearch}
+                bikeStockSearch={bikeStockSearch}
                 bikeStockList={bikeStockList}
                 outstandingDetail={outstandingDetail}
                 // ==========================================

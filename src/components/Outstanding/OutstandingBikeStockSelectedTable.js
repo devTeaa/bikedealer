@@ -47,23 +47,29 @@ const OutstandingBikeStockSelectedTable = props => {
           {outstandingDetail.map((item, index) => (
             <tr key={item.bikeStockId}>
               <td>
-                <p className="flex flex-g-1">
+                <div className="flex flex-as-column">
                   <strong>{item.bikeStockPlateNumber}</strong>
-                  <span>
-                    {item.bikeStockBrand} ({item.bikeStockVendor})
-                  </span>
-                  {item.bikeStockSourceId === '1' ? (
-                    <span className="tag is-warning">
-                      {item.bikeStockSource}
+                  <p className="flex flex-g-1">
+                    <span>
+                      ({item.bikeStockVendor}) {item.bikeStockBrand}
                     </span>
-                  ) : item.bikeStockSourceId === '2' ? (
-                    <span className="tag is-success">
-                      {item.bikeStockSource}
-                    </span>
-                  ) : (
-                    <span className="tag is-dark">{item.bikeStockSource}</span>
-                  )}
-                </p>
+                    {item.bikeStockSourceId === '1' ? (
+                      <span className="tag is-warning">
+                        {item.bikeStockSource}
+                      </span>
+                    ) : item.bikeStockSourceId === '2' ? (
+                      <span className="tag is-success">
+                        {item.bikeStockSource}
+                      </span>
+                    ) : (
+                      <span className="tag is-dark">
+                        {item.bikeStockSource}
+                      </span>
+                    )}
+                  </p>
+                  <span>Rangka: {item.bikeStockNoRangka}</span>
+                  <span>No Mesin: {item.bikeStockNoMesin}</span>
+                </div>
               </td>
               <td>
                 {outStandingStep === 1 ? (

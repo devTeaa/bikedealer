@@ -65,6 +65,9 @@ class Outstanding extends Component {
                   id,
                   stock {
                     plate_number,
+                    no_rangka,
+                    no_mesin,
+                    manuf_date,
                     brand {
                       name,
                       vendor {
@@ -105,6 +108,9 @@ class Outstanding extends Component {
           outstandingCustomerPhone: item.customer.phone,
           outstandingDetail: item.transaction_detail.map(child => ({
             bikeStockPlateNumber: child.stock.plate_number,
+            bikeStockNoRangka: child.stock.no_rangka,
+            bikeStockNoMesin: child.stock.no_mesin,
+            bikeStockManufDate: child.stock.manuf_date,
             bikeStockBrand: child.stock.brand.name,
             bikeStockVendor: child.stock.brand.vendor.name,
             bikeStockSourceId: child.stock.source.id,
