@@ -25,11 +25,9 @@ const PaymentTable = props => {
         <table className="table is-fullwidth">
           <thead>
             <tr>
-              <th>No ID</th>
-              <th>Pelanggan</th>
-              <th>Detail Outstanding</th>
-              <th>Cicilan</th>
-              <th>Tanggal Jatuh Tempo</th>
+              <th>ID</th>
+              <th>Pelanggan dan Detail</th>
+              <th>Jatuh Tempo</th>
               <th>Yang di bayar</th>
               <th>Action</th>
             </tr>
@@ -45,12 +43,12 @@ const PaymentTable = props => {
 
                       <span>{item.paymentCustomer.customerPhone}</span>
                     </div>
-                  </td>
-                  <td>
                     <div className="flex flex-as-column flex-g-1">
                       {item.paymentDetail.map(child => {
                         const {
                           bikeStockPlateNumber,
+                          bikeStockNoRangka,
+                          bikeStockNoMesin,
                           bikeStockVendor,
                           bikeStockBrand,
                           bikeStockSource,
@@ -63,34 +61,41 @@ const PaymentTable = props => {
                             className="flex flex-as-column"
                           >
                             <strong>{bikeStockPlateNumber}</strong>
-                            <span>
-                              {bikeStockBrand} ({bikeStockVendor})
+                            <span className="flex flex-g-1">
+                              <span>
+                                {bikeStockBrand} ({bikeStockVendor})
+                              </span>
+                              {bikeStockSourceId === '1' ? (
+                                <span className="tag is-warning">
+                                  {bikeStockSource}
+                                </span>
+                              ) : bikeStockSourceId === '2' ? (
+                                <span className="tag is-success">
+                                  {bikeStockSource}
+                                </span>
+                              ) : (
+                                <span className="tag is-dark">
+                                  {bikeStockSource}
+                                </span>
+                              )}
                             </span>
-                            {bikeStockSourceId === '1' ? (
-                              <span className="tag is-warning m-r-auto">
-                                {bikeStockSource}
-                              </span>
-                            ) : bikeStockSourceId === '2' ? (
-                              <span className="tag is-success m-r-auto">
-                                {bikeStockSource}
-                              </span>
-                            ) : (
-                              <span className="tag is-dark m-r-auto">
-                                {bikeStockSource}
-                              </span>
-                            )}
+                            <span>Rangka: {bikeStockNoRangka}</span>
+                            <span>No Mesin: {bikeStockNoMesin}</span>
                           </div>
                         );
                       })}
                     </div>
                   </td>
 
-                  <td>Rp {numeral(item.paymentAngsuran).format('0,0')}</td>
                   <td>{item.paymentDueDayDate}</td>
                   <td>
                     <div className="flex flex-as-column">
                       <span>
                         Rp{numeral(item.paymentPaidValue).format('0,0')}
+                      </span>
+                      <span>
+                        Angsuran: Rp
+                        {numeral(item.paymentAngsuran).format('0,0')}
                       </span>
                       {item.paymentDiscount > 0 ? (
                         <span>
@@ -100,10 +105,10 @@ const PaymentTable = props => {
                       ) : (
                         <React.Fragment />
                       )}
-                      {item.tambahHutang > 0 ? (
+                      {item.paymentTambahHutang > 0 ? (
                         <span>
                           Tambah Hutang: Rp
-                          {numeral(item.tambahHutang).format('0,0')}
+                          {numeral(item.paymentTambahHutang).format('0,0')}
                         </span>
                       ) : (
                         <React.Fragment />

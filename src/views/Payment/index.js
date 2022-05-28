@@ -54,6 +54,7 @@ class Outstanding extends Component {
                 tambah_hutang,
                 transaction {
                   id,
+                  duration,
                   angsuran,
                   due_day_date,
                   customer {
@@ -64,6 +65,9 @@ class Outstanding extends Component {
                     stock {
                       id,
                       plate_number,
+                      no_rangka,
+                      no_mesin,
+                      manuf_date,
                       brand {
                         name,
                         vendor {
@@ -96,6 +100,7 @@ class Outstanding extends Component {
           paymentDurationPaid: item.duration_paid,
           paymentTambahHutang: item.tambah_hutang,
           paymentTransactionId: item.transaction.id,
+          paymentTransactionDuration: item.transaction.duration,
           paymentAngsuran: item.transaction.angsuran,
           paymentDueDayDate: item.transaction.due_day_date,
           paymentCustomer: {
@@ -104,6 +109,9 @@ class Outstanding extends Component {
           },
           paymentDetail: item.transaction.transaction_detail.map(child => ({
             bikeStockPlateNumber: child.stock.plate_number,
+            bikeStockNoRangka: child.stock.no_rangka,
+            bikeStockNoMesin: child.stock.no_mesin,
+            bikeStockManufDate: child.stock.manuf_date,
             bikeStockBrand: child.stock.brand.name,
             bikeStockVendor: child.stock.brand.vendor.name,
             bikeStockSourceId: child.stock.source.id,
