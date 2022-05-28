@@ -24,6 +24,7 @@ const PaymentForm = props => {
     transactionDiscount,
     transactionDurationPaid,
     transactionTambahHutang,
+    completePaymentList,
     // ====================
     handleChange,
     handleSubmit
@@ -38,6 +39,12 @@ const PaymentForm = props => {
     transactionAngsuran * transactionDurationPaid -
     transactionDiscount -
     transactionTambahHutang;
+
+  const totalWithTambahHutang =
+    transactionPaidValue +
+    completePaymentList
+      .map(item => item.listTambahHutang)
+      .reduce((a, b) => a + b, 0);
 
   return (
     <div className="columns is-tablet">
@@ -174,6 +181,19 @@ const PaymentForm = props => {
             type="text"
             disabled
             value={`Rp${numeral(transactionPaidValue).format('0,0')}`}
+          />
+        </HorizontalInput>
+
+        <HorizontalInput
+          labelText="Total dgn hutang"
+          htmlForText="totalWithTambahHutang"
+        >
+          <input
+            name="totalWithTambahHutang"
+            className="input"
+            type="text"
+            disabled
+            value={`Rp${numeral(totalWithTambahHutang).format('0,0')}`}
           />
         </HorizontalInput>
 

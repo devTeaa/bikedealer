@@ -48,12 +48,15 @@ class Payment extends Component {
     try {
       const {
         match: {
-          params: { id }
+          params: { id, payId }
         }
       } = this.props;
 
       await this.populateOutstanding(id);
-      await this.populatePayment();
+
+      if (payId) {
+        await this.populatePayment(payId);
+      }
     } catch (ex) {
       ShowError(HandleError(ex));
     }
@@ -351,6 +354,7 @@ class Payment extends Component {
           transactionDiscount={transactionDiscount}
           transactionDurationPaid={transactionDurationPaid}
           transactionTambahHutang={transactionTambahHutang}
+          completePaymentList={completePaymentList}
           handleChange={this.handleChange}
           handleSubmit={this.handleSubmit}
         />
