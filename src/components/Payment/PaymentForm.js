@@ -32,10 +32,14 @@ const PaymentForm = props => {
 
   const offsetDay = moment().format('DD') - transactionDueDayDate;
 
-  const interestValue = offsetDay * 0.05;
+  let interestValue = 0;
+
+  if (offsetDay > 5) {
+    interestValue = ((1 * 0.5) / 100) * offsetDay * transactionAngsuran;
+  }
 
   const transactionPaidValue =
-    interestValue * transactionAngsuran +
+    interestValue +
     transactionAngsuran * transactionDurationPaid -
     transactionDiscount -
     transactionTambahHutang;
@@ -132,6 +136,16 @@ const PaymentForm = props => {
             value={`Rp${numeral(
               transactionAngsuran * transactionDurationPaid
             ).format('0,0')}`}
+          />
+        </HorizontalInput>
+
+        <HorizontalInput labelText="Bunga" htmlForText="interestValue">
+          <input
+            name="interestValue"
+            className="input"
+            type="text"
+            disabled
+            value={`Rp${numeral(interestValue).format('0,0')}`}
           />
         </HorizontalInput>
 
