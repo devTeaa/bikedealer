@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 
 import Loading from '../Loading';
 import TableFootPaging from '../Table/TableFootPaging';
-import HorizontalInput, { HorizontalButton } from '../Form/HorizontalForm';
 
 const BikeStockTable = props => {
   const {
@@ -15,7 +14,7 @@ const BikeStockTable = props => {
     // ==========================================
     // State
     bikeStockList,
-    bikeStockSearchPlateNumber,
+    bikeStockSearch,
     // ==========================================
     // Function
     handleChange,
@@ -26,20 +25,14 @@ const BikeStockTable = props => {
 
   return (
     <div className="flex flex-as-column flex-g-1">
-      <form onSubmit={handleSearchBikeStock}>
-        <HorizontalInput labelText="Cari nomor plat">
-          <input
-            className="input"
-            name="bikeStockSearchPlateNumber"
-            type="text"
-            value={bikeStockSearchPlateNumber}
-            onChange={handleChange}
-          />
-        </HorizontalInput>
-
-        <HorizontalButton
-          isLoading={isLoading}
-          handleSubmit={handleSearchBikeStock}
+      <form onSubmit={handleSearchBikeStock} className="flex">
+        <input
+          className="input"
+          name="bikeStockSearch"
+          type="text"
+          placeholder="Cari brand/vendor/nomor plat/no rangka/no mesin"
+          value={bikeStockSearch}
+          onChange={handleChange}
         />
       </form>
       {isLoading ? (

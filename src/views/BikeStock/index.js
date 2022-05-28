@@ -21,7 +21,7 @@ class BikeStock extends Component {
       // ==========================================
       // State
       bikeStockList: [],
-      bikeStockSearchPlateNumber: ''
+      bikeStockSearch: ''
     };
 
     this.handleChange = this.handleChange.bind(this);
@@ -76,7 +76,7 @@ class BikeStock extends Component {
             }
           `;
 
-        const { pagingCount, bikeStockSearchPlateNumber } = this.state;
+        const { pagingCount, bikeStockSearch } = this.state;
 
         const {
           stocksConnection: { totalCount, stocks }
@@ -84,7 +84,11 @@ class BikeStock extends Component {
           first: pagingCount,
           offset: pagingIndex * pagingCount,
           filter: {
-            plate_number: { ilike: `%${bikeStockSearchPlateNumber}%` }
+            brand_name: { ilike: `%${bikeStockSearch}%` },
+            vendor_name: { ilike: `%${bikeStockSearch}%` },
+            plate_number: { ilike: `%${bikeStockSearch}%` },
+            no_rangka: { ilike: `%${bikeStockSearch}%` },
+            no_mesin: { ilike: `%${bikeStockSearch}%` }
           }
         });
 
@@ -189,7 +193,7 @@ class BikeStock extends Component {
       // ==========================================
       // State
       bikeStockList,
-      bikeStockSearchPlateNumber
+      bikeStockSearch
     } = this.state;
 
     return (
@@ -209,7 +213,7 @@ class BikeStock extends Component {
           // ==========================================
           // State
           bikeStockList={bikeStockList}
-          bikeStockSearchPlateNumber={bikeStockSearchPlateNumber}
+          bikeStockSearch={bikeStockSearch}
           // ==========================================
           // Function
           bindBikeStock={this.bindBikeStock}

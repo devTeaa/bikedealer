@@ -180,6 +180,8 @@ class OutstandingFormView extends Component {
           first: 10,
           offset: 0,
           filter: {
+            brand_name: { ilike: `%${bikeStockSearch}%` },
+            vendor_name: { ilike: `%${bikeStockSearch}%` },
             plate_number: { ilike: `%${bikeStockSearch}%` },
             no_rangka: { ilike: `%${bikeStockSearch}%` },
             no_mesin: { ilike: `%${bikeStockSearch}%` }

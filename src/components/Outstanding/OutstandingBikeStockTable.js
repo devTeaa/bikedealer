@@ -27,7 +27,7 @@ const OutstandingBikeStockTable = props => {
           name="bikeStockSearch"
           type="text"
           value={bikeStockSearch}
-          placeholder="Cari berdasarkan nomor plat/no mesin/no rangka"
+          placeholder="Cari berdasarkan brand/vendor/nomor plat/no mesin/no rangka"
           onChange={handleChange}
         />
       </form>
