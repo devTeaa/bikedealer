@@ -2,6 +2,7 @@ import React from 'react';
 
 import 'bulma-extensions/bulma-steps/dist/css/bulma-steps.min.css';
 import 'bulma-extensions/bulma-steps/dist/js/bulma-steps';
+import { getCookie } from '../_prototype';
 
 const OutstandingSteps = props => {
   const stepsList = [
@@ -33,6 +34,9 @@ const OutstandingSteps = props => {
     handleSubmit
   } = props;
 
+  const disableEdit =
+    parseInt(getCookie('login-state'), 10) !== 1 && outstandingId;
+
   return (
     <div className="flex flex-as-column flex-g-1 m-b-1">
       <div className="flex">
@@ -58,7 +62,7 @@ const OutstandingSteps = props => {
           Selanjutnya
         </button>
 
-        {stepActive === 2 ? (
+        {stepActive === 2 && !disableEdit ? (
           <button
             type="button"
             disabled={isLoading}

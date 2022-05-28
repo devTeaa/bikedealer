@@ -2,6 +2,7 @@
 /* eslint-disable jsx-a11y/interactive-supports-focus */
 import React, { Component } from 'react';
 import { Link } from 'react-router-dom';
+import { getCookie } from '../_prototype';
 
 class Header extends Component {
   constructor() {
@@ -19,15 +20,19 @@ class Header extends Component {
   }
 
   render() {
+    const loginState = getCookie('login-state');
+
     const { menuOpen } = this.state;
     const { routesProps } = this.props;
 
-    const routes = routesProps.filter(x => x.showOnHeader);
+    const routes = routesProps
+      .filter(x => x.showOnHeader)
+      .filter(x => x.level >= parseInt(loginState, 10));
 
     const handleLogout = () => {
-      document.cookie = `login-state=0;expires=Thu, 01 Jan 1970 00:00:01 GMT;`;
-      document.cookie = `user-level=0;expires=Thu, 01 Jan 1970 00:00:01 GMT;`;
-      document.cookie = `jwt-token=0;expires=Thu, 01 Jan 1970 00:00:01 GMT;`;
+      document.cookie = `login-state=0;expires=Thu, 01 Jan 1970 00:00:01 GMT;path=/`;
+      document.cookie = `user-level=0;expires=Thu, 01 Jan 1970 00:00:01 GMT;path=/`;
+      document.cookie = `jwt-token=0;expires=Thu, 01 Jan 1970 00:00:01 GMT;path=/`;
 
       window.location.reload();
     };

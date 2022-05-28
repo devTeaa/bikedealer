@@ -19,7 +19,8 @@ const routes = [
     component: Home,
     showOnHeader: true,
     menuLabel: false,
-    menuIcon: 'fal fa-home'
+    menuIcon: 'fal fa-home',
+    level: 2
   },
   {
     url: '/customer',
@@ -27,7 +28,8 @@ const routes = [
     component: Customer,
     showOnHeader: true,
     menuLabel: Master,
-    menuIcon: 'fal fa-user'
+    menuIcon: 'fal fa-user',
+    level: 2
   },
   {
     url: '/vendorbrand',
@@ -35,7 +37,8 @@ const routes = [
     component: VendorBrand,
     showOnHeader: true,
     menuLabel: Master,
-    menuIcon: 'fal fa-store-alt'
+    menuIcon: 'fal fa-store-alt',
+    level: 2
   },
   {
     url: '/bikestock',
@@ -43,14 +46,16 @@ const routes = [
     component: BikeStock,
     showOnHeader: true,
     menuLabel: Master,
-    menuIcon: 'fal fa-motorcycle'
+    menuIcon: 'fal fa-motorcycle',
+    level: 2
   },
   {
     url: '/bikestock/:id?',
     name: 'Bike Stock Form',
     component: BikeStockFormView,
     showOnHeader: false,
-    menuLabel: false
+    menuLabel: false,
+    level: 2
   },
   {
     url: '/appuser',
@@ -58,7 +63,8 @@ const routes = [
     component: AppUser,
     showOnHeader: true,
     menuLabel: Master,
-    menuIcon: 'fal fa-user-circle'
+    menuIcon: 'fal fa-user-circle',
+    level: 1
   },
   {
     url: '/outstanding',
@@ -66,14 +72,16 @@ const routes = [
     component: Outstanding,
     showOnHeader: true,
     menuLabel: Transaction,
-    menuIcon: 'fal fa-credit-card-front'
+    menuIcon: 'fal fa-credit-card-front',
+    level: 2
   },
   {
     url: '/outstandingForm/:id?',
     name: 'Oustanding Form',
     component: OutstandingFormView,
     showOnHeader: false,
-    menuLabel: false
+    menuLabel: false,
+    level: 2
   },
   {
     url: '/payment',
@@ -81,21 +89,24 @@ const routes = [
     component: Payment,
     showOnHeader: true,
     menuLabel: Transaction,
-    menuIcon: 'fal fa-comment-dollar'
+    menuIcon: 'fal fa-comment-dollar',
+    level: 2
   },
   {
     url: '/payment/:id',
     name: 'Payment',
     component: PaymentFormView,
     showOnHeader: false,
-    menuLabel: false
+    menuLabel: false,
+    level: 2
   },
   {
     url: '/payment/:id/:payId',
     name: 'Payment',
     component: PaymentFormView,
     showOnHeader: false,
-    menuLabel: false
+    menuLabel: false,
+    level: 2
   }
 ];
 

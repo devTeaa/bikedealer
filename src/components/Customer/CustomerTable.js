@@ -2,6 +2,7 @@ import React from 'react';
 
 import Loading from '../Loading';
 import TableFootPaging from '../Table/TableFootPaging';
+import { getCookie } from '../_prototype';
 
 const CustomerTable = props => {
   const {
@@ -22,6 +23,8 @@ const CustomerTable = props => {
     handlePaging,
     handleSearch
   } = props;
+
+  const disableDelete = parseInt(getCookie('login-state'), 10) !== 1;
 
   return (
     <React.Fragment>
@@ -67,13 +70,15 @@ const CustomerTable = props => {
                         <i className="fal fa-pencil-alt" />
                       </button>
 
-                      <button
-                        type="button"
-                        className="button is-danger"
-                        onClick={() => handleDelete(item)}
-                      >
-                        <i className="fal fa-times" />
-                      </button>
+                      {!disableDelete && (
+                        <button
+                          type="button"
+                          className="button is-danger"
+                          onClick={() => handleDelete(item)}
+                        >
+                          <i className="fal fa-times" />
+                        </button>
+                      )}
                     </div>
                   </td>
                 </tr>

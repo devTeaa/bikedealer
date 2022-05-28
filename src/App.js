@@ -23,7 +23,9 @@ import SideBar from './components/Sidebar';
 function App() {
   const loginState = getCookie('login-state');
 
-  if (parseInt(loginState, 10) !== 1) return <Login />;
+  console.log(loginState);
+  if (parseInt(loginState, 10) !== 1 && parseInt(loginState, 10) !== 2)
+    return <Login />;
 
   return (
     <LoginProvider value={loginState}>

@@ -4,6 +4,7 @@ import numeral from 'numeral';
 
 import Loading from '../Loading';
 import TableFootPaging from '../Table/TableFootPaging';
+import { getCookie } from '../_prototype';
 
 const PaymentTable = props => {
   const {
@@ -16,6 +17,8 @@ const PaymentTable = props => {
     handleDelete,
     handlePaging
   } = props;
+
+  const disableEditDelete = parseInt(getCookie('login-state'), 10) !== 1;
 
   return (
     <div className="flex flex-as-column flex-g-1">
@@ -117,24 +120,26 @@ const PaymentTable = props => {
                     </div>
                   </td>
                   <td>
-                    <div className="flex flex-g-1">
-                      <Link
-                        type="button"
-                        className="button is-info"
-                        to={`/payment/${item.paymentTransactionId}/${
-                          item.paymentId
-                        }`}
-                      >
-                        <i className="fal fa-search" />
-                      </Link>
-                      <button
-                        type="button"
-                        className="button is-danger"
-                        onClick={() => handleDelete(item)}
-                      >
-                        <i className="fal fa-times" />
-                      </button>
-                    </div>
+                    {!disableEditDelete && (
+                      <div className="flex flex-g-1">
+                        <Link
+                          type="button"
+                          className="button is-info"
+                          to={`/payment/${item.paymentTransactionId}/${
+                            item.paymentId
+                          }`}
+                        >
+                          <i className="fal fa-search" />
+                        </Link>
+                        <button
+                          type="button"
+                          className="button is-danger"
+                          onClick={() => handleDelete(item)}
+                        >
+                          <i className="fal fa-times" />
+                        </button>
+                      </div>
+                    )}
                   </td>
                 </tr>
               ))

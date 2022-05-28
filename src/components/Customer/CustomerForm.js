@@ -1,6 +1,7 @@
 import React from 'react';
 
 import HorizontalInput, { HorizontalButton } from '../Form/HorizontalForm';
+import { getCookie } from '../_prototype';
 
 const CustomerForm = props => {
   const {
@@ -20,6 +21,9 @@ const CustomerForm = props => {
     handleClear
   } = props;
 
+  const disableEdit =
+    parseInt(getCookie('login-state'), 10) !== 1 && customerId;
+
   return (
     <form autoComplete="off">
       <HorizontalInput labelText="Name" htmlForText="customerName">
@@ -28,7 +32,7 @@ const CustomerForm = props => {
           className="input"
           type="text"
           placeholder="Nama Pelanggan"
-          disabled={isLoading}
+          disabled={isLoading || disableEdit}
           value={customerName}
           onChange={handleChange}
         />
@@ -40,7 +44,7 @@ const CustomerForm = props => {
           className="input"
           type="text"
           placeholder="No KTP"
-          disabled={isLoading}
+          disabled={isLoading || disableEdit}
           value={customerIdentityNumber}
           onChange={handleChange}
         />
@@ -52,7 +56,7 @@ const CustomerForm = props => {
           className="input"
           type="text"
           placeholder="Alamat Pelanggan"
-          disabled={isLoading}
+          disabled={isLoading || disableEdit}
           value={customerAddress}
           onChange={handleChange}
         />
@@ -64,18 +68,20 @@ const CustomerForm = props => {
           className="input"
           type="text"
           placeholder="customerPhone"
-          disabled={isLoading}
+          disabled={isLoading || disableEdit}
           value={customerPhone}
           onChange={handleChange}
         />
       </HorizontalInput>
 
-      <HorizontalButton
-        isLoading={isLoading}
-        stateId={customerId}
-        handleSubmit={handleSubmit}
-        handleClear={handleClear}
-      />
+      {!disableEdit && (
+        <HorizontalButton
+          isLoading={isLoading}
+          stateId={customerId}
+          handleSubmit={handleSubmit}
+          handleClear={handleClear}
+        />
+      )}
     </form>
   );
 };

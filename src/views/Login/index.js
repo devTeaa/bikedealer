@@ -56,7 +56,7 @@ class Login extends Component {
         document.cookie = `jwt-token=1;max-age=${cookieDuration}`;
       } else if (
         loginData.username === 'staff' &&
-        loginData.state === 'stafftoko'
+        loginData.password === 'stafftoko'
       ) {
         document.cookie = `login-state=2;max-age=${cookieDuration}`;
         document.cookie = `user-level=2;max-age=${cookieDuration}`;

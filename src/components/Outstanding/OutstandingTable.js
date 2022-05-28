@@ -4,6 +4,7 @@ import numeral from 'numeral';
 
 import Loading from '../Loading';
 import TableFootPaging from '../Table/TableFootPaging';
+import { getCookie } from '../_prototype';
 
 const OutstandingTable = props => {
   const {
@@ -22,6 +23,8 @@ const OutstandingTable = props => {
   } = props;
 
   if (isLoading) return <Loading />;
+
+  const disableEditDelete = parseInt(getCookie('login-state'), 10) !== 1;
 
   return (
     <table className="table table-with-action is-hoverable">
@@ -120,13 +123,15 @@ const OutstandingTable = props => {
 
                 <td>
                   <div className="flex flex-g-1">
-                    <Link
-                      type="button"
-                      className="button is-info"
-                      to={`/outstandingform/${outstandingId}`}
-                    >
-                      <i className="fal fa-search" />
-                    </Link>
+                    {!disableEditDelete && (
+                      <Link
+                        type="button"
+                        className="button is-info"
+                        to={`/outstandingform/${outstandingId}`}
+                      >
+                        <i className="fal fa-search" />
+                      </Link>
+                    )}
                     <Link
                       type="button"
                       className="button is-success"
@@ -134,13 +139,15 @@ const OutstandingTable = props => {
                     >
                       <i className="fal fa-comment-dollar" />
                     </Link>
-                    <button
-                      type="button"
-                      className="button is-danger"
-                      onClick={() => handleDelete(item)}
-                    >
-                      <i className="fal fa-times" />
-                    </button>
+                    {!disableEditDelete && (
+                      <button
+                        type="button"
+                        className="button is-danger"
+                        onClick={() => handleDelete(item)}
+                      >
+                        <i className="fal fa-times" />
+                      </button>
+                    )}
                   </div>
                 </td>
               </tr>
