@@ -1,6 +1,7 @@
 import React, { Component } from 'react';
 
 import numeral from 'numeral';
+import moment from 'moment';
 import graphQLClient from '../../config';
 import { ShowSuccess, ShowError } from '../../components/Message';
 import { HandleError, ValidationError } from '../../components/Error';
@@ -8,6 +9,7 @@ import * as Regex from '../../components/Regex';
 
 import PaymentForm from '../../components/Payment/PaymentForm';
 import OutstandingBikeStockSelectedTable from '../../components/Outstanding/OutstandingBikeStockSelectedTable';
+import CompletePaymentListTable from '../../components/Outstanding/CompletePaymentListTable';
 
 class Payment extends Component {
   constructor() {
@@ -32,7 +34,8 @@ class Payment extends Component {
       transactionTambahHutang: 0,
       transactionDurationPaid: 1,
       transactionDetail: [],
-      paymentId: 0
+      paymentId: 0,
+      completePaymentList: []
     };
 
     this.handleChange = this.handleChange.bind(this);
@@ -92,6 +95,9 @@ class Payment extends Component {
                     stock {
                       id,
                       plate_number,
+                      no_rangka,
+                      no_mesin,
+                      manuf_date,
                       brand {
                         name,
                         vendor {
@@ -103,6 +109,15 @@ class Payment extends Component {
                         description
                       }
                     }
+                  },
+                  transaction_payment {
+                    id,
+                    created_date,
+                    modified_date,
+                    paid_value,
+                    discount,
+                    tambah_hutang,
+                    duration_paid
                   }
                 }
               }
@@ -134,19 +149,36 @@ class Payment extends Component {
             transactionDuration: item.duration,
             transactionAngsuran: item.angsuran,
             transactionInitialPayment: item.initial_payment,
-            transactionDueDayDate: item.due_day_date,
-            transactionDurationPaid: item.duration_paid
+            transactionDueDayDate: item.due_day_date
           },
           transactionDetail: item.transaction_detail.map(child => ({
             id: child.id,
             bikeStockId: child.stock.id,
             bikeStockPlateNumber: child.stock.plate_number,
+            bikeStockNoRangka: child.stock.no_rangka,
+            bikeStockNoMesin: child.stock.no_mesin,
+            bikeStockManufDate: child.stock.manuf_date,
             bikeStockBrand: child.stock.brand.name,
             bikeStockVendor: child.stock.brand.vendor.name,
             bikeStockSourceId: child.stock.source.id,
             bikeStockSource: child.stock.source.description,
             bikeStockOTR: child.otr
-          }))
+          })),
+          completePaymentList: item.transaction_payment
+            .map(child => ({
+              listId: child.id,
+              listInputDate: child.modified_date || child.created_date,
+              listPaidValue: child.paid_value,
+              listDiscount: child.discount,
+              listTambahHutang: child.tambah_hutang,
+              listDurationPaid: child.duration_paid
+            }))
+            .map(child => ({
+              ...child,
+              listInputDate: moment(parseInt(child.listInputDate, 10)).format(
+                'd MMM YYYY'
+              )
+            }))
         }))[0];
 
         this.setState({
@@ -258,10 +290,12 @@ class Payment extends Component {
       `;
 
       const errorList = [];
-      if (Regex.ValidateNumber(numeral(transactionDiscount).value()))
+      if (Regex.ValidateNumberAllowZero(numeral(transactionDiscount).value()))
         errorList.push('Discount harus valid');
 
-      if (Regex.ValidateNumber(numeral(transactionTambahHutang).value()))
+      if (
+        Regex.ValidateNumberAllowZero(numeral(transactionTambahHutang).value())
+      )
         errorList.push('Tambah hutang harus valid');
 
       if (Regex.ValidateNumber(numeral(transactionDurationPaid).value()))
@@ -303,7 +337,8 @@ class Payment extends Component {
       // State Payment
       transactionDiscount,
       transactionDurationPaid,
-      transactionTambahHutang
+      transactionTambahHutang,
+      completePaymentList
     } = this.state;
 
     return (
@@ -320,15 +355,26 @@ class Payment extends Component {
           handleSubmit={this.handleSubmit}
         />
 
-        <OutstandingBikeStockSelectedTable
-          // Base
-          // ==========================================
-          isLoading={isLoading}
-          outStandingStep={2}
-          // ==========================================
-          // State
-          outstandingDetail={transactionDetail}
-        />
+        <div className="flex flex-g-1">
+          <OutstandingBikeStockSelectedTable
+            // Base
+            // ==========================================
+            isLoading={isLoading}
+            outStandingStep={2}
+            // ==========================================
+            // State
+            outstandingDetail={transactionDetail}
+          />
+
+          <CompletePaymentListTable
+            // Base
+            // ==========================================
+            isLoading={isLoading}
+            // ==========================================
+            // State
+            completePaymentList={completePaymentList}
+          />
+        </div>
       </div>
     );
   }
