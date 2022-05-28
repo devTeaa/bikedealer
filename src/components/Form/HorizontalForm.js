@@ -1,12 +1,16 @@
 import React from 'react';
 
 const HorizontalInput = props => {
-  const { labelText, htmlForText, children, withAddOn } = props;
+  const { labelText, htmlForText, children, withAddOn, isFull = false } = props;
 
   return (
-    <div className="field is-horizontal">
+    <div
+      className={
+        isFull ? 'field is-horizontal flex-el-1' : 'field is-horizontal'
+      }
+    >
       <div className="field-label is-normal">
-        <label htmlFor={htmlForText} className="label">
+        <label htmlFor={htmlForText} className="label whitespace-nowrap">
           {labelText}
         </label>
       </div>

@@ -22,13 +22,14 @@ class Outstanding extends Component {
       // ==========================================
       // State
       transactionList: [],
-      searchCustomerName: ''
+      searchCustomer: '',
+      searchBikeStock: ''
     };
 
     this.handleChange = this.handleChange.bind(this);
     this.handleDelete = this.handleDelete.bind(this);
     this.handlePaging = this.handlePaging.bind(this);
-    this.handleSearchCustomer = this.handleSearchCustomer.bind(this);
+    this.handleSearch = this.handleSearch.bind(this);
   }
 
   async componentDidMount() {
@@ -46,7 +47,7 @@ class Outstanding extends Component {
   async populateOutstanding(pagingIndex = 0) {
     return new Promise(async (resolve, reject) => {
       try {
-        const { pagingCount, searchCustomerName } = this.state;
+        const { pagingCount, searchCustomer } = this.state;
 
         const query = `
           query TransactionsConnection($first: Int!, $offset: Int!, $filter: TransactionFilterInputType!) {
@@ -95,7 +96,8 @@ class Outstanding extends Component {
           first: pagingCount,
           offset: pagingCount * pagingIndex,
           filter: {
-            customer_name: { ilike: `%${searchCustomerName}%` }
+            customer_name: { ilike: `%${searchCustomer}%` },
+            customer_phone: { ilike: `%${searchCustomer}%` }
           }
         });
 
@@ -185,7 +187,7 @@ class Outstanding extends Component {
     this.setState({ [e.target.name]: e.target.value });
   }
 
-  async handleSearchCustomer(e) {
+  async handleSearch(e) {
     e.preventDefault();
 
     this.setState({ isLoading: true });
@@ -209,7 +211,8 @@ class Outstanding extends Component {
       // ==========================================
       // State
       transactionList,
-      searchCustomerName
+      searchCustomer,
+      searchBikeStock
     } = this.state;
 
     return (
@@ -220,42 +223,45 @@ class Outstanding extends Component {
           </Link>
         </div>
 
-        <div className="flex">
+        <form onSubmit={e => this.handleSearch(e)} className="flex flex-g-1">
           <HorizontalInput
-            labelText="Cari nama"
-            htmlForText="searchCustomerName"
+            labelText="Cari customer"
+            htmlForText="searchCustomer"
           >
             <input
-              name="searchCustomerName"
+              name="searchCustomer"
               className="input"
               type="text"
-              value={searchCustomerName}
+              placeholder="Nama/No HP"
+              value={searchCustomer}
               onChange={this.handleChange}
             />
           </HorizontalInput>
 
           <HorizontalInput
-            labelText="Cari nama"
-            htmlForText="searchCustomerName"
+            labelText="Cari detail"
+            htmlForText="searchCustomer"
+            isFull
           >
             <input
-              name="searchCustomerName"
+              name="searchBikeStock"
               className="input"
               type="text"
-              value={searchCustomerName}
+              placeholder="Vendor/Brand/No Plat/No Rangka/No Mesin"
+              value={searchBikeStock}
               onChange={this.handleChange}
             />
           </HorizontalInput>
 
           <button
-            type="button"
+            type="submit"
             className="button is-success text-with-icon m-l-auto"
-            onClick={this.handleSearchCustomer}
+            onClick={this.handleSearch}
           >
             <i className="fal fa-search" />
             Cari
           </button>
-        </div>
+        </form>
 
         <OutstandingTable
           // Base

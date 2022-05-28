@@ -21,3 +21,7 @@
 .border-radius-8px {
   border-radius: 8px;
 }
+
+.whitespace-nowrap {
+  white-space: nowrap;
+}
