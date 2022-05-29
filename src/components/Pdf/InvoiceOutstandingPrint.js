@@ -66,23 +66,27 @@ const invoiceOutstandingPrint = props => {
   // eslint-disable-next-line new-cap
   const doc = new jsPDF('l', 'mm', 'a5');
 
-  const pageContent = data => {
-    // HEADER
+  // const pageContent = data => {
+  //   // HEADER
 
-    // HEADER LOGO
-    // doc.addImage(TransactionLogo, 'png', data.settings.margin.left, 10, 10, 10);
-    // doc.text('Wishy Washy Laundry', data.settings.margin.left + 15, 15);
+  //   // HEADER LOGO
+  //   // doc.addImage(TransactionLogo, 'png', data.settings.margin.left, 10, 10, 10);
+  //   // doc.text('Wishy Washy Laundry', data.settings.margin.left + 15, 15);
 
-    doc.setFontSize(24);
-    doc.setTextColor('#808080');
-    doc.setFontStyle('normal');
-    doc.text('Kwitansi', data.settings.margin.left + 60, 15);
-    // ================================================
-  };
+  //   doc.setFontSize(24);
+  //   doc.setTextColor('#000');
+  //   doc.setFontStyle('normal');
+  //   doc.text('Kwitansi', data.settings.margin.left + 60, 15);
+  //   // ================================================
+  // };
+
+  doc.setFontSize(24);
+  doc.setTextColor('#000');
+  doc.setFontStyle('normal');
+  doc.setFont('courier');
+  doc.text('Kwitansi', 75, 15);
 
   doc.setFontSize(12);
-  doc.setTextColor('#000');
-  doc.setFont('courier');
 
   const invoiceCreatedDate = moment(parseInt(outstandingCreatedDate, 10));
 
@@ -135,7 +139,7 @@ const invoiceOutstandingPrint = props => {
 
   window.open(doc.output('bloburl'));
 
-  doc.autoTable(jspdfStyle(pageContent));
+  // doc.autoTable(jspdfStyle(pageContent));
 
   return (
     <embed
