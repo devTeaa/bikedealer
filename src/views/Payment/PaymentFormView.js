@@ -56,6 +56,7 @@ class Payment extends Component {
 
       if (payId) {
         await this.populatePayment(payId);
+        this.setState({ paymentId: payId });
       }
     } catch (ex) {
       ShowError(HandleError(ex));
@@ -139,6 +140,12 @@ class Payment extends Component {
 
         const { customer } = transactions[0];
 
+        const {
+          match: {
+            params: { payId }
+          }
+        } = this.props;
+
         const transactionCustomer = {
           customerName: customer.name,
           customerPhone: customer.phone,
@@ -176,6 +183,7 @@ class Payment extends Component {
               listTambahHutang: child.tambah_hutang,
               listDurationPaid: child.duration_paid
             }))
+            .filter(child => child.listId !== payId)
             .map(child => ({
               ...child,
               listInputDate: moment(parseInt(child.listInputDate, 10)).format(

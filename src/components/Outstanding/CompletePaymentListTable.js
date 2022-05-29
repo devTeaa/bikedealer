@@ -21,6 +21,7 @@ const CompletePaymentListTable = props => {
       <table className="table is-fullwidth">
         <thead>
           <tr>
+            <th>ID</th>
             <th>Tanggal pembayaran</th>
             <th>Tambah Hutang</th>
           </tr>
@@ -28,6 +29,7 @@ const CompletePaymentListTable = props => {
         <tbody>
           {completePaymentList.map(item => (
             <tr key={item.listId}>
+              <td>{item.listId}</td>
               <td>{item.listInputDate}</td>
               <td>Rp{numeral(item.listTambahHutang).format('0,0')}</td>
             </tr>

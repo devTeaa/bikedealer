@@ -1,4 +1,5 @@
 import { GraphQLClient } from 'graphql-request';
+import moment from 'moment';
 
 const endpoint = 'https://bikedealer-server.herokuapp.com/graphql';
 const companyAbbr = 'SBP';
@@ -22,5 +23,48 @@ const graphQLClient = new GraphQLClient(endpoint, {
 
 const loginGraphQLClient = new GraphQLClient(endpoint);
 
+const formulaTransactionPaidValue = ({
+  paymentId,
+  transactionAngsuran,
+  transactionDiscount,
+  transactionDueDayDate,
+  transactionDurationPaid,
+  transactionTambahHutang,
+  completePaymentList
+}) => {
+  const offsetDay = moment().format('DD') - transactionDueDayDate;
+
+  let interestValue = 0;
+
+  if (offsetDay > 5) {
+    interestValue = ((1 * 0.5) / 100) * offsetDay * transactionAngsuran;
+  }
+
+  const transactionPaidValue =
+    interestValue +
+    transactionAngsuran * transactionDurationPaid -
+    transactionDiscount -
+    transactionTambahHutang;
+
+  const totalTambahHutang = completePaymentList
+    .map(item => item.listTambahHutang)
+    .reduce((a, b) => a + b, 0);
+
+  const totalAngsuran = transactionAngsuran * transactionDurationPaid;
+
+  const angsuranKe = completePaymentList
+    .map((item, index) => [item, index + 1])
+    .find(item => item[0].listId === paymentId)[1];
+
+  return {
+    offsetDay,
+    interestValue,
+    angsuranKe,
+    transactionPaidValue,
+    totalTambahHutang,
+    totalAngsuran
+  };
+};
+
 export default graphQLClient;
-export { loginGraphQLClient, companyAbbr };
+export { loginGraphQLClient, companyAbbr, formulaTransactionPaidValue };

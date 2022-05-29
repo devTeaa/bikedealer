@@ -138,6 +138,15 @@ const PaymentTable = props => {
                         >
                           <i className="fal fa-times" />
                         </button>
+                        <Link
+                          type="button"
+                          className="button is-warning"
+                          to={`/payment/print/${item.paymentTransactionId}/${
+                            item.paymentId
+                          }`}
+                        >
+                          <i className="fal fa-print" />
+                        </Link>
                       </div>
                     )}
                   </td>

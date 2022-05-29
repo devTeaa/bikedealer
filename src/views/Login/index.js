@@ -51,16 +51,16 @@ class Login extends Component {
         loginData.username === 'admin' &&
         loginData.password === 'adminkita'
       ) {
-        document.cookie = `login-state=1;max-age=${cookieDuration}`;
-        document.cookie = `user-level=1;max-age=${cookieDuration}`;
-        document.cookie = `jwt-token=1;max-age=${cookieDuration}`;
+        document.cookie = `login-state=1;max-age=${cookieDuration};path=/`;
+        document.cookie = `user-level=1;max-age=${cookieDuration};path=/`;
+        document.cookie = `jwt-token=1;max-age=${cookieDuration};path=/`;
       } else if (
         loginData.username === 'staff' &&
         loginData.password === 'stafftoko'
       ) {
-        document.cookie = `login-state=2;max-age=${cookieDuration}`;
-        document.cookie = `user-level=2;max-age=${cookieDuration}`;
-        document.cookie = `jwt-token=2;max-age=${cookieDuration}`;
+        document.cookie = `login-state=2;max-age=${cookieDuration};path=/`;
+        document.cookie = `user-level=2;max-age=${cookieDuration};path=/`;
+        document.cookie = `jwt-token=2;max-age=${cookieDuration};path=/`;
       }
 
       window.location.reload();

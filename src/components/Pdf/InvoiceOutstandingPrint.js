@@ -95,7 +95,7 @@ const invoiceOutstandingPrint = props => {
   doc.text(`${outstandingCustomer.customerIdentityNumber}`, 65, 36);
 
   doc.text(
-    `Uang sebanyak: Rp${numeral(outstandingInitialPayment).format(
+    `Uang muka sebanyak: Rp${numeral(outstandingInitialPayment).format(
       '0,0'
     )} # ${angkaTerbilangJs(outstandingInitialPayment)} rupiah #`,
     12,

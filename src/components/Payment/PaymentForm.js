@@ -1,8 +1,8 @@
 import React from 'react';
 import numeral from 'numeral';
-import moment from 'moment';
 
 import HorizontalInput, { HorizontalButton } from '../Form/HorizontalForm';
+import { formulaTransactionPaidValue } from '../../config';
 
 const PaymentForm = props => {
   const {
@@ -30,25 +30,20 @@ const PaymentForm = props => {
     handleSubmit
   } = props;
 
-  const offsetDay = moment().format('DD') - transactionDueDayDate;
-
-  let interestValue = 0;
-
-  if (offsetDay > 5) {
-    interestValue = ((1 * 0.5) / 100) * offsetDay * transactionAngsuran;
-  }
-
-  const transactionPaidValue =
-    interestValue +
-    transactionAngsuran * transactionDurationPaid -
-    transactionDiscount -
-    transactionTambahHutang;
-
-  const totalTambahHutang = completePaymentList
-    .map(item => item.listTambahHutang)
-    .reduce((a, b) => a + b, 0);
-
-  const totalAngsuran = transactionAngsuran * transactionDurationPaid;
+  const {
+    interestValue,
+    transactionPaidValue,
+    totalTambahHutang,
+    totalAngsuran
+  } = formulaTransactionPaidValue({
+    paymentId,
+    transactionAngsuran,
+    transactionDiscount,
+    transactionDueDayDate,
+    transactionDurationPaid,
+    transactionTambahHutang,
+    completePaymentList
+  });
 
   return (
     <div className="columns is-tablet">
