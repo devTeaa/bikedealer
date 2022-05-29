@@ -3,7 +3,6 @@ import numeral from 'numeral';
 import moment from 'moment';
 
 import HorizontalInput, { HorizontalButton } from '../Form/HorizontalForm';
-import OutstandingPdf from '../Report/OutstandingPdf';
 
 const PaymentForm = props => {
   const {
@@ -210,10 +209,6 @@ const PaymentForm = props => {
           handleSubmit={e => handleSubmit(e, transactionPaidValue)}
         />
       </form>
-
-      {/* <OutstandingPdf 
-        totalWithTambahHutang={totalWithTambahHutang}
-      /> */}
     </div>
   );
 };

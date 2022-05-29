@@ -148,6 +148,13 @@ const OutstandingTable = props => {
                         <i className="fal fa-times" />
                       </button>
                     )}
+                    <Link
+                      type="button"
+                      className="button is-warning"
+                      to={`/outstanding/print/${outstandingId}`}
+                    >
+                      <i className="fal fa-print" />
+                    </Link>
                   </div>
                 </td>
               </tr>

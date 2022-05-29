@@ -8,6 +8,7 @@ import OutstandingFormView from '../views/Outstanding/OutstandingFormView';
 import Payment from '../views/Payment';
 import PaymentFormView from '../views/Payment/PaymentFormView';
 import VendorBrand from '../views/VendorBrand';
+import OutstandingInvoice from '../views/Report/OutstandingInvoice';
 
 const Master = 'Master';
 const Transaction = 'Transaction';
@@ -104,6 +105,14 @@ const routes = [
     url: '/payment/:id/:payId',
     name: 'Payment',
     component: PaymentFormView,
+    showOnHeader: false,
+    menuLabel: false,
+    level: 2
+  },
+  {
+    url: '/outstanding/print/:id',
+    name: 'OutstandingInvoice',
+    component: OutstandingInvoice,
     showOnHeader: false,
     menuLabel: false,
     level: 2

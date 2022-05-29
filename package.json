@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
+    "@develoka/angka-terbilang-js": "^1.4.2",
     "@fortawesome/fontawesome-free": "^5.8.2",
     "bulma": "^0.7.5",
     "bulma-calendar": "^5.1.4",

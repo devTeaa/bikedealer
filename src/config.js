@@ -1,6 +1,7 @@
 import { GraphQLClient } from 'graphql-request';
 
 const endpoint = 'https://bikedealer-server.herokuapp.com/graphql';
+const companyAbbr = 'SBP';
 
 // function getCookie(name) {
 //   const value = `; ${document.cookie}`;
@@ -22,4 +23,4 @@ const graphQLClient = new GraphQLClient(endpoint, {
 const loginGraphQLClient = new GraphQLClient(endpoint);
 
 export default graphQLClient;
-export { loginGraphQLClient };
+export { loginGraphQLClient, companyAbbr };
