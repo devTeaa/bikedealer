@@ -179,7 +179,7 @@ class Payment extends Component {
             .map(child => ({
               ...child,
               listInputDate: moment(parseInt(child.listInputDate, 10)).format(
-                'd MMM YYYY'
+                'D MMM YYYY'
               )
             }))
         }))[0];

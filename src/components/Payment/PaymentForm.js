@@ -3,6 +3,7 @@ import numeral from 'numeral';
 import moment from 'moment';
 
 import HorizontalInput, { HorizontalButton } from '../Form/HorizontalForm';
+import OutstandingPdf from '../Report/OutstandingPdf';
 
 const PaymentForm = props => {
   const {
@@ -44,11 +45,11 @@ const PaymentForm = props => {
     transactionDiscount -
     transactionTambahHutang;
 
-  const totalWithTambahHutang =
-    transactionPaidValue +
-    completePaymentList
-      .map(item => item.listTambahHutang)
-      .reduce((a, b) => a + b, 0);
+  const totalTambahHutang = completePaymentList
+    .map(item => item.listTambahHutang)
+    .reduce((a, b) => a + b, 0);
+
+  const totalAngsuran = transactionAngsuran * transactionDurationPaid;
 
   return (
     <div className="columns is-tablet">
@@ -110,7 +111,7 @@ const PaymentForm = props => {
         </HorizontalInput>
 
         <HorizontalInput
-          labelText="Tanggal Jatuh Tempo"
+          labelText="Jatuh Tempo"
           htmlForText="transactionDueDayDate"
         >
           <input
@@ -133,9 +134,7 @@ const PaymentForm = props => {
             className="input"
             type="text"
             disabled
-            value={`Rp${numeral(
-              transactionAngsuran * transactionDurationPaid
-            ).format('0,0')}`}
+            value={`Rp${numeral(totalAngsuran).format('0,0')}`}
           />
         </HorizontalInput>
 
@@ -150,7 +149,7 @@ const PaymentForm = props => {
         </HorizontalInput>
 
         <HorizontalInput
-          labelText="Jumlah bayar bulan"
+          labelText="Jumlah bulan"
           htmlForText="transactionDurationPaid"
         >
           <input
@@ -185,10 +184,17 @@ const PaymentForm = props => {
           />
         </HorizontalInput>
 
-        <HorizontalInput
-          labelText="Jumlah yang dibayar"
-          htmlForText="transactionPaidValue"
-        >
+        <HorizontalInput labelText="Hutang" htmlForText="totalTambahHutang">
+          <input
+            name="totalTambahHutang"
+            className="input"
+            type="text"
+            disabled
+            value={`Rp${numeral(totalTambahHutang).format('0,0')}`}
+          />
+        </HorizontalInput>
+
+        <HorizontalInput labelText="Total" htmlForText="transactionPaidValue">
           <input
             name="transactionPaidValue"
             className="input"
@@ -198,25 +204,16 @@ const PaymentForm = props => {
           />
         </HorizontalInput>
 
-        <HorizontalInput
-          labelText="Total dgn hutang"
-          htmlForText="totalWithTambahHutang"
-        >
-          <input
-            name="totalWithTambahHutang"
-            className="input"
-            type="text"
-            disabled
-            value={`Rp${numeral(totalWithTambahHutang).format('0,0')}`}
-          />
-        </HorizontalInput>
-
         <HorizontalButton
           isLoading={isLoading}
           stateId={paymentId}
           handleSubmit={e => handleSubmit(e, transactionPaidValue)}
         />
       </form>
+
+      {/* <OutstandingPdf 
+        totalWithTambahHutang={totalWithTambahHutang}
+      /> */}
     </div>
   );
 };
