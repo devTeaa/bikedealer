@@ -14,6 +14,8 @@ const CustomerForm = props => {
     customerIdentityNumber,
     customerAddress,
     customerPhone,
+    customerKK,
+    customerComment,
     // ==========================================
     // Function
     handleChange,
@@ -67,9 +69,30 @@ const CustomerForm = props => {
           name="customerPhone"
           className="input"
           type="text"
-          placeholder="customerPhone"
           disabled={isLoading || disableEdit}
           value={customerPhone}
+          onChange={handleChange}
+        />
+      </HorizontalInput>
+
+      <HorizontalInput labelText="No KK" htmlForText="customerKK">
+        <input
+          name="customerKK"
+          className="input"
+          type="text"
+          disabled={isLoading || disableEdit}
+          value={customerKK}
+          onChange={handleChange}
+        />
+      </HorizontalInput>
+
+      <HorizontalInput labelText="Comment" htmlForText="customerComment">
+        <input
+          name="customerComment"
+          className="input"
+          type="text"
+          disabled={isLoading || disableEdit}
+          value={customerComment}
           onChange={handleChange}
         />
       </HorizontalInput>

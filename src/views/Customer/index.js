@@ -28,6 +28,8 @@ class Customer extends Component {
       customerIdentityNumber: '',
       customerAddress: '',
       customerPhone: '',
+      customerKK: '',
+      customerComment: '',
       customerList: []
     };
 
@@ -70,11 +72,13 @@ class Customer extends Component {
               ) {
                 totalCount,
                 customers {
-                  customerId: id,
-                  customerName: name,
-                  customerAddress: address,
-                  customerIdentityNumber: identity_number,
-                  customerPhone: phone
+                  id,
+                  name,
+                  address,
+                  identity_number,
+                  phone,
+                  kk_id,
+                  comment
                 }
               }
             }
@@ -83,7 +87,7 @@ class Customer extends Component {
         const { pagingCount, customerSearch } = this.state;
 
         const {
-          customersConnection: { totalCount, customers: customerList }
+          customersConnection: { totalCount, customers }
         } = await graphQLClient.request(query, {
           first: pagingCount,
           offset: pagingIndex * pagingCount,
@@ -94,6 +98,16 @@ class Customer extends Component {
             phone: { ilike: `%${customerSearch}%` }
           }
         });
+
+        const customerList = customers.map(item => ({
+          customerId: item.id,
+          customerName: item.name,
+          customerAddress: item.address,
+          customerIdentityNumber: item.identity_number,
+          customerPhone: item.phone,
+          customerKK: item.kk_id,
+          customerComment: item.comment || ''
+        }));
 
         this.setState({ totalCount, customerList });
 
@@ -119,7 +133,9 @@ class Customer extends Component {
         customerName,
         customerIdentityNumber,
         customerAddress,
-        customerPhone
+        customerPhone,
+        customerKK,
+        customerComment
       } = this.state;
 
       const query = customerId
@@ -129,14 +145,18 @@ class Customer extends Component {
             $customerName: String!, 
             $customerAddress: String!, 
             $customerPhone: String!,
-            $customerIdentityNumber: String!
+            $customerIdentityNumber: String!,
+            $customerKK: String!,
+            $customerComment: String!
             ) {
             updateCustomer(
               id: $customerId, 
               name: $customerName, 
               address: $customerAddress, 
               phone: $customerPhone, 
-              identityNumber: $customerIdentityNumber
+              identityNumber: $customerIdentityNumber,
+              kkId: $customerKK,
+              comment: $customerComment
             ) { id }
           }
         `
@@ -145,13 +165,17 @@ class Customer extends Component {
             $customerName: String!, 
             $customerAddress: String!, 
             $customerPhone: String!, 
-            $customerIdentityNumber: String!
+            $customerIdentityNumber: String!,
+            $customerKK: String!,
+            $customerComment: String!
             ) {
             createCustomer(
               name: $customerName, 
               address: $customerAddress, 
               phone: $customerPhone, 
-              identityNumber: $customerIdentityNumber
+              identityNumber: $customerIdentityNumber,
+              kkId: $customerKK,
+              comment: $customerComment
             ) { id }
           }
         `;
@@ -176,7 +200,9 @@ class Customer extends Component {
         customerName,
         customerIdentityNumber,
         customerAddress,
-        customerPhone
+        customerPhone,
+        customerKK,
+        customerComment
       });
 
       await this.populateCustomers();
@@ -201,7 +227,9 @@ class Customer extends Component {
       customerName: '',
       customerIdentityNumber: '',
       customerAddress: '',
-      customerPhone: ''
+      customerPhone: '',
+      customerKK: '',
+      customerComment: ''
     });
   }
 
@@ -285,50 +313,50 @@ class Customer extends Component {
       customerIdentityNumber,
       customerAddress,
       customerPhone,
+      customerKK,
+      customerComment,
       customerList
     } = this.state;
 
     return (
-      <div className="columns is-desktop">
-        <div className="column is-4-desktop">
-          <CustomerForm
-            // Base
-            isLoading={isLoading}
-            // ==========================================
-            // State
-            customerId={customerId}
-            customerName={customerName}
-            customerIdentityNumber={customerIdentityNumber}
-            customerAddress={customerAddress}
-            customerPhone={customerPhone}
-            // ==========================================
-            // Function
-            handleChange={this.handleChange}
-            handleSubmit={this.handleSubmit}
-            handleClear={this.handleClear}
-            handleDelete={this.handleDelete}
-          />
-        </div>
-        <div className="column flex flex-as-column flex-g-1">
-          <CustomerTable
-            // Base
-            isLoading={isLoading}
-            totalCount={totalCount}
-            pagingIndex={pagingIndex}
-            pagingCount={pagingCount}
-            // ==========================================
-            // State
-            customerSearch={customerSearch}
-            customerList={customerList}
-            // ==========================================
-            // Function
-            bindCustomer={this.bindCustomer}
-            handleChange={this.handleChange}
-            handleDelete={this.handleDelete}
-            handlePaging={this.handlePaging}
-            handleSearch={this.handleSearch}
-          />
-        </div>
+      <div className="flex flex-as-column flex-g-1">
+        <CustomerForm
+          // Base
+          isLoading={isLoading}
+          // ==========================================
+          // State
+          customerId={customerId}
+          customerName={customerName}
+          customerIdentityNumber={customerIdentityNumber}
+          customerAddress={customerAddress}
+          customerPhone={customerPhone}
+          customerKK={customerKK}
+          customerComment={customerComment}
+          // ==========================================
+          // Function
+          handleChange={this.handleChange}
+          handleSubmit={this.handleSubmit}
+          handleClear={this.handleClear}
+          handleDelete={this.handleDelete}
+        />
+        <CustomerTable
+          // Base
+          isLoading={isLoading}
+          totalCount={totalCount}
+          pagingIndex={pagingIndex}
+          pagingCount={pagingCount}
+          // ==========================================
+          // State
+          customerSearch={customerSearch}
+          customerList={customerList}
+          // ==========================================
+          // Function
+          bindCustomer={this.bindCustomer}
+          handleChange={this.handleChange}
+          handleDelete={this.handleDelete}
+          handlePaging={this.handlePaging}
+          handleSearch={this.handleSearch}
+        />
       </div>
     );
   }

@@ -49,6 +49,7 @@ const CustomerTable = props => {
               <th>Nama</th>
               <th>Alamat</th>
               <th>No Hp</th>
+              <th>KK</th>
               <th>Action</th>
             </tr>
           </thead>
@@ -57,9 +58,17 @@ const CustomerTable = props => {
               customerList.map(item => (
                 <tr key={item.customerId}>
                   <td>{item.customerIdentityNumber}</td>
-                  <td>{item.customerName}</td>
+                  <td>
+                    <div className="flex flex-as-column">
+                      <span>{item.customerName}</span>
+                      {item.customerComment && (
+                        <span>({item.customerComment})</span>
+                      )}
+                    </div>
+                  </td>
                   <td>{item.customerAddress}</td>
                   <td>{item.customerPhone}</td>
+                  <td>{item.customerKK}</td>
                   <td>
                     <div className="flex flex-g-1">
                       <button
@@ -85,13 +94,13 @@ const CustomerTable = props => {
               ))
             ) : (
               <tr>
-                <td colSpan="5">No Data</td>
+                <td colSpan="6">No Data</td>
               </tr>
             )}
           </tbody>
           <tfoot>
             <tr>
-              <th colSpan="5">
+              <th colSpan="6">
                 <TableFootPaging
                   totalCount={totalCount}
                   pagingCount={pagingCount}
