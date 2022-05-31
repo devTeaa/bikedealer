@@ -79,10 +79,7 @@ const OutstandingDetail = props => {
         />
       </HorizontalInput>
 
-      <HorizontalInput
-        labelText="Tanggal Jatuh Tempo"
-        htmlForText="outstandingDueDate"
-      >
+      <HorizontalInput labelText="Jatuh Tempo" htmlForText="outstandingDueDate">
         <input
           name="outstandingDueDate"
           className="input"

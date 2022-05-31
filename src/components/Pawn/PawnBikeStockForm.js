@@ -139,10 +139,7 @@ const PawnBikeStockForm = props => {
         />
       </HorizontalInput>
 
-      <HorizontalInput
-        labelText="Tanggal jatuh tempo"
-        htmlForText="pawnDueDate"
-      >
+      <HorizontalInput labelText="Jatuh tempo" htmlForText="pawnDueDate">
         <input
           name="pawnDueDate"
           className="input"

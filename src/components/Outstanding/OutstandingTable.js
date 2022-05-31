@@ -69,6 +69,8 @@ const OutstandingTable = props => {
                     {item.outstandingDetail.map(child => {
                       const {
                         bikeStockPlateNumber,
+                        bikeStockBpkpId,
+                        bikeStockWarna,
                         bikeStockNoRangka,
                         bikeStockNoMesin,
                         bikeStockVendor,
@@ -83,10 +85,11 @@ const OutstandingTable = props => {
                           className="flex flex-as-column"
                         >
                           <strong>{bikeStockPlateNumber}</strong>
-                          <span className="flex flex-g-1">
-                            <span>
-                              {bikeStockBrand} ({bikeStockVendor})
-                            </span>
+                          <span>
+                            {bikeStockBrand} ({bikeStockVendor}){' '}
+                            {bikeStockWarna}
+                          </span>
+                          <div>
                             {bikeStockSourceId === '1' ? (
                               <span className="tag is-warning">
                                 {bikeStockSource}
@@ -100,9 +103,12 @@ const OutstandingTable = props => {
                                 {bikeStockSource}
                               </span>
                             )}
-                          </span>
+                          </div>
                           <span>Rangka: {bikeStockNoRangka}</span>
                           <span>No Mesin: {bikeStockNoMesin}</span>
+                          {bikeStockSourceId === '2' && (
+                            <span>No Bpkp: {bikeStockBpkpId}</span>
+                          )}
                         </div>
                       );
                     })}

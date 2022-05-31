@@ -353,7 +353,7 @@ class PawnFormView extends Component {
         errorList.push('Masa durasi harus di pilih');
 
       if (Regex.ValidateNumber(pawnDueDate))
-        errorList.push('Tanggal jatuh tempo harus di pilih');
+        errorList.push('Jatuh tempo harus di pilih');
 
       if (Regex.ValidateNumber(pawnInitialPayment))
         errorList.push('Uang muka harus valid');

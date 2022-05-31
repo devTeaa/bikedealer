@@ -45,6 +45,10 @@ const PaymentForm = props => {
     completePaymentList
   });
 
+  if (isLoading) {
+    return <React.Fragment />;
+  }
+
   return (
     <div className="columns is-tablet">
       <form className="column" autoComplete="off">

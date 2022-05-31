@@ -46,15 +46,22 @@ const formulaTransactionPaidValue = ({
     transactionDiscount -
     transactionTambahHutang;
 
-  const totalTambahHutang = completePaymentList
-    .map(item => item.listTambahHutang)
-    .reduce((a, b) => a + b, 0);
-
   const totalAngsuran = transactionAngsuran * transactionDurationPaid;
 
-  const angsuranKe = completePaymentList
-    .map((item, index) => [item, index + 1])
-    .find(item => item[0].listId === paymentId)[1];
+  let totalTambahHutang = 0;
+  let angsuranKe = 0;
+
+  if (completePaymentList.length > 0) {
+    totalTambahHutang = completePaymentList
+      .map(item => item.listTambahHutang)
+      .reduce((a, b) => a + b, 0);
+
+    angsuranKe = [
+      ...completePaymentList
+        .map((item, index) => [item, index + 1])
+        .find(item => item[0].listId === paymentId)[1]
+    ];
+  }
 
   return {
     offsetDay,

@@ -69,6 +69,8 @@ class Outstanding extends Component {
                     no_rangka,
                     no_mesin,
                     manuf_date,
+                    no_bpkp,
+                    warna,
                     brand {
                       name,
                       vendor {
@@ -113,6 +115,8 @@ class Outstanding extends Component {
             bikeStockNoRangka: child.stock.no_rangka,
             bikeStockNoMesin: child.stock.no_mesin,
             bikeStockManufDate: child.stock.manuf_date,
+            bikeStockBpkpId: child.stock.no_bpkp,
+            bikeStockWarna: child.stock.warna,
             bikeStockBrand: child.stock.brand.name,
             bikeStockVendor: child.stock.brand.vendor.name,
             bikeStockSourceId: child.stock.source.id,

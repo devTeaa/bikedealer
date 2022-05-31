@@ -17,6 +17,7 @@ class Payment extends Component {
 
     this.state = {
       // Base
+      isLoading: true,
       // State
       transactionCustomer: {
         customerName: '',
@@ -43,8 +44,6 @@ class Payment extends Component {
   }
 
   async componentDidMount() {
-    this.setState({ isLoading: true });
-
     try {
       const {
         match: {
@@ -62,7 +61,9 @@ class Payment extends Component {
       ShowError(HandleError(ex));
     }
 
-    this.setState({ isLoading: false });
+    setTimeout(() => {
+      this.setState({ isLoading: false });
+    }, 500);
   }
 
   async populateOutstanding(outstandingId) {

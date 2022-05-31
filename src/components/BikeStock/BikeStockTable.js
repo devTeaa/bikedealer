@@ -57,6 +57,7 @@ const BikeStockTable = props => {
                         item.bikeStockBrand
                       }`}</span>
                       <span>{item.bikeStockManufDate}</span>
+                      <span>{item.bikeStockWarna}</span>
                     </div>
                   </td>
                   <td>
@@ -77,6 +78,9 @@ const BikeStockTable = props => {
 
                       <span>Rangka: {item.bikeStockNoRangka}</span>
                       <span>No Mesin: {item.bikeStockNoMesin}</span>
+                      {item.bikeStockSourceId === '2' && (
+                        <span>No Bpkp: {item.bikeStockBpkpId}</span>
+                      )}
                     </div>
                   </td>
                   <td>

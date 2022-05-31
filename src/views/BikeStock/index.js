@@ -59,6 +59,8 @@ class BikeStock extends Component {
                   no_rangka,
                   no_mesin,
                   manuf_date,
+                  no_bpkp,
+                  warna,
                   brand {
                     id,
                     name,
@@ -98,6 +100,8 @@ class BikeStock extends Component {
           bikeStockNoRangka: item.no_rangka,
           bikeStockNoMesin: item.no_mesin,
           bikeStockManufDate: item.manuf_date,
+          bikeStockBpkpId: item.no_bpkp,
+          bikeStockWarna: item.warna,
           bikeStockSourceId: item.source.id,
           bikeStockSource: item.source.description,
           bikeStockBrandId: item.brand.id,
