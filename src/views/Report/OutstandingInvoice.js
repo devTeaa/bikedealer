@@ -7,6 +7,7 @@ import { ShowError } from '../../components/Message';
 import { HandleError } from '../../components/Error';
 
 import InvoiceOutstandingPrint from '../../components/Pdf/InvoiceOutstandingPrint';
+import InvoiceOutstandingGadaiPrint from '../../components/Pdf/InvoiceOutstandingGadaiPrint';
 
 class OutstandingInvoice extends Component {
   constructor() {
@@ -30,7 +31,8 @@ class OutstandingInvoice extends Component {
       outstandingDueDate: moment().format('D'),
       outstandingInitialPayment: 0,
       outstandingDetail: [],
-      outstandingCreatedDate: 0
+      outstandingCreatedDate: 0,
+      outstandingHasBpkp: null
     };
   }
 
@@ -53,7 +55,7 @@ class OutstandingInvoice extends Component {
 
     setTimeout(() => {
       this.setState({ isLoading: false });
-    }, 500);
+    }, 2000);
   }
 
   async populateOutstanding(outstandingId) {
@@ -93,6 +95,8 @@ class OutstandingInvoice extends Component {
                       no_rangka,
                       no_mesin,
                       manuf_date,
+                      no_bpkp,
+                      warna,
                       brand {
                         name,
                         vendor {
@@ -145,6 +149,8 @@ class OutstandingInvoice extends Component {
             bikeStockNoMesin: child.stock.no_mesin,
             bikeStockPlateNumber: child.stock.plate_number,
             bikeStockManufDate: child.stock.manuf_date,
+            bikeStockBpkpId: child.stock.no_bpkp,
+            bikeStockWarna: child.stock.warna,
             bikeStockBrand: child.stock.brand.name,
             bikeStockVendor: child.stock.brand.vendor.name,
             bikeStockSourceId: child.stock.source.id,
@@ -157,6 +163,14 @@ class OutstandingInvoice extends Component {
         this.setState({
           ...transactionData
         });
+
+        setTimeout(() => {
+          this.setState({
+            outstandingHasBpkp: transactionData.outstandingDetail
+              .map(item => item.bikeStockSourceId)
+              .some(value => value === '2')
+          });
+        }, 2000);
 
         resolve('Completed');
       } catch (ex) {
@@ -179,12 +193,13 @@ class OutstandingInvoice extends Component {
       outstandingAngsuran,
       outstandingDueDate,
       outstandingInitialPayment,
-      outstandingCreatedDate
+      outstandingCreatedDate,
+      outstandingHasBpkp
     } = this.state;
 
     return (
       <React.Fragment>
-        {!isLoading && (
+        {!isLoading && outstandingHasBpkp !== null ? (
           <InvoiceOutstandingPrint
             isLoading={isLoading}
             outstandingId={outstandingId}
@@ -196,6 +211,20 @@ class OutstandingInvoice extends Component {
             outstandingDetail={outstandingDetail}
             outstandingCreatedDate={outstandingCreatedDate}
           />
+        ) : outstandingHasBpkp === false ? (
+          <InvoiceOutstandingGadaiPrint
+            isLoading={isLoading}
+            outstandingId={outstandingId}
+            outstandingCustomer={outstandingCustomer}
+            outstandingDuration={outstandingDuration}
+            outstandingAngsuran={outstandingAngsuran}
+            outstandingDueDate={outstandingDueDate}
+            outstandingInitialPayment={outstandingInitialPayment}
+            outstandingDetail={outstandingDetail}
+            outstandingCreatedDate={outstandingCreatedDate}
+          />
+        ) : (
+          <React.Fragment />
         )}
       </React.Fragment>
     );

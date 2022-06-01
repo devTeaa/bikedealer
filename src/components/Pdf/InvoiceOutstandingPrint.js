@@ -4,7 +4,7 @@ import numeral from 'numeral';
 import jsPDF from 'jspdf';
 import angkaTerbilangJs from '@develoka/angka-terbilang-js';
 import 'jspdf-autotable';
-import { companyAbbr } from '../../config';
+import { companyAbbr, prependNumbers } from '../../config';
 
 const invoiceOutstandingPrint = props => {
   const {
@@ -46,44 +46,47 @@ const invoiceOutstandingPrint = props => {
   const invoiceCreatedDate = moment(parseInt(outstandingCreatedDate, 10));
 
   doc.text(
-    `${outstandingId}/${companyAbbr}/${invoiceCreatedDate.format('MMM/YYYY')}`,
+    `${prependNumbers(
+      outstandingId
+    )}/${companyAbbr}/${invoiceCreatedDate.format('MMM/YYYY')}`,
     160,
     10
   );
   doc.text(`Sudah diterima dari: ${outstandingCustomer.customerName}`, 12, 30);
-  doc.text(`${outstandingCustomer.customerIdentityNumber}`, 65, 36);
+  outstandingCustomer.customerPhone &&
+    doc.text(`${outstandingCustomer.customerPhone}`, 65, 36);
+  outstandingCustomer.address &&
+    doc.text(`${outstandingCustomer.address}`, 65, 42);
 
   doc.text(
-    `Uang muka sebanyak: Rp${numeral(outstandingInitialPayment).format(
-      '0,0'
-    )} # ${angkaTerbilangJs(outstandingInitialPayment)} rupiah #`,
+    `Uang sebanyak: Rp${numeral(outstandingInitialPayment).format('0,0')}`,
     12,
-    45
+    48
   );
-  doc.text(
-    `Dengan angsuran: Rp${numeral(outstandingAngsuran).format(
-      '0,0'
-    )} # ${angkaTerbilangJs(outstandingAngsuran)} rupiah #`,
-    12,
-    51
-  );
-  doc.text(
-    `selama ${outstandingDuration} bulan setiap tanggal ${outstandingDueDate} (${angkaTerbilangJs(
-      outstandingDueDate
-    )})`,
-    55,
-    57
-  );
-  doc.text(`Untuk pembayaran:`, 12, 70);
 
+  doc.text(`# ${angkaTerbilangJs(outstandingInitialPayment)} rupiah #`, 50, 54);
   outstandingDetail.forEach((item, index) => {
+    let baseString = `Untuk pembayaran: Uang muka 1 unit motor ${
+      item.bikeStockBrand
+    }`;
+
+    if (item.bikeStockManufDate) {
+      baseString += ` Tahun ${item.bikeStockManufDate}`;
+    }
+
+    if (item.bikeStockWarna) {
+      baseString += ` Warna: ${item.bikeStockWarna}`;
+    }
+    doc.text(baseString, 12, 70 + index * 18);
+    item.bikeStockPlateNumber &&
+      doc.text(`No Polisi: ${item.bikeStockPlateNumber}`, 58, 76 + index * 18);
     doc.text(
-      `- ${item.bikeStockBrand} (${item.bikeStockManufDate})`,
+      `Angsuran: Rp${numeral(outstandingAngsuran).format(
+        '0,0'
+      )},-/${outstandingDuration} Bulan per tanggal ${outstandingDueDate}`,
       12,
-      77 + index * 18
+      82 + index * 18
     );
-    doc.text(`No rangka: ${item.bikeStockNoRangka}`, 17, 83 + index * 18);
-    doc.text(`No mesin: ${item.bikeStockNoMesin}`, 17, 89 + index * 18);
   });
 
   doc.text(
@@ -92,7 +95,7 @@ const invoiceOutstandingPrint = props => {
     115
   );
 
-  window.open(doc.output('bloburl'));
+  // window.open(doc.output('bloburl'));
 
   // doc.autoTable(jspdfStyle(pageContent));
 

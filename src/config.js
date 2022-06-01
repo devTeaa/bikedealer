@@ -2,7 +2,7 @@ import { GraphQLClient } from 'graphql-request';
 import moment from 'moment';
 
 const endpoint = 'https://bikedealer-server.herokuapp.com/graphql';
-const companyAbbr = 'SBP';
+const companyAbbr = 'SBM';
 
 // function getCookie(name) {
 //   const value = `; ${document.cookie}`;
@@ -22,6 +22,13 @@ const graphQLClient = new GraphQLClient(endpoint, {
 });
 
 const loginGraphQLClient = new GraphQLClient(endpoint);
+
+const prependNumbers = value => {
+  return parseInt(value).toLocaleString('en-US', {
+    minimumIntegerDigits: 3,
+    useGrouping: false
+  });
+};
 
 const formulaTransactionPaidValue = ({
   paymentId,
@@ -51,16 +58,22 @@ const formulaTransactionPaidValue = ({
   let totalTambahHutang = 0;
   let angsuranKe = 0;
 
-  if (completePaymentList.length > 0) {
-    totalTambahHutang = completePaymentList
+  const filteredCompletePaymentList = completePaymentList.filter(
+    item => item.listid === paymentId
+  );
+
+  if (filteredCompletePaymentList.length > 0) {
+    totalTambahHutang = filteredCompletePaymentList
       .map(item => item.listTambahHutang)
       .reduce((a, b) => a + b, 0);
+  }
 
-    angsuranKe = [
-      ...completePaymentList
-        .map((item, index) => [item, index + 1])
-        .find(item => item[0].listId === paymentId)[1]
-    ];
+  const foundData = completePaymentList
+    .map((item, index) => [item, index + 1])
+    .find(item => parseInt(item[0].listId, 10) === parseInt(paymentId, 10));
+
+  if (foundData) {
+    angsuranKe = foundData[1];
   }
 
   return {
@@ -74,4 +87,9 @@ const formulaTransactionPaidValue = ({
 };
 
 export default graphQLClient;
-export { loginGraphQLClient, companyAbbr, formulaTransactionPaidValue };
+export {
+  loginGraphQLClient,
+  companyAbbr,
+  formulaTransactionPaidValue,
+  prependNumbers
+};

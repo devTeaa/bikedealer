@@ -4,7 +4,11 @@ import numeral from 'numeral';
 import jsPDF from 'jspdf';
 import angkaTerbilangJs from '@develoka/angka-terbilang-js';
 import 'jspdf-autotable';
-import { companyAbbr, formulaTransactionPaidValue } from '../../config';
+import {
+  companyAbbr,
+  formulaTransactionPaidValue,
+  prependNumbers
+} from '../../config';
 
 const invoiceOutstandingPrint = props => {
   const {
@@ -12,6 +16,7 @@ const invoiceOutstandingPrint = props => {
     transactionCustomer: { customerName, customerIdentityNumber },
     transactionHeader: {
       transactionId,
+      transactionDuration,
       transactionAngsuran,
       transactionDueDayDate
     },
@@ -61,15 +66,15 @@ const invoiceOutstandingPrint = props => {
   const invoiceCreatedDate = moment(parseInt(transactionCreatedDate, 10));
 
   doc.text(
-    `${transactionId}/${paymentId}/${companyAbbr}/${invoiceCreatedDate.format(
-      'MMM/YYYY'
-    )}`,
-    160,
+    `${prependNumbers(transactionId)}/${prependNumbers(
+      paymentId
+    )}/${companyAbbr}/${invoiceCreatedDate.format('MMM/YYYY')}`,
+    155,
     10
   );
 
   doc.text(`Sudah diterima dari: ${customerName}`, 12, 30);
-  doc.text(`${customerIdentityNumber}`, 65, 36);
+  // doc.text(`${customerIdentityNumber}`, 65, 36);
 
   doc.text(
     `Uang sebanyak: Rp${numeral(transactionPaidValue).format('0,0')}`,
@@ -79,18 +84,23 @@ const invoiceOutstandingPrint = props => {
 
   doc.text(`# ${angkaTerbilangJs(transactionPaidValue)} rupiah #`, 50, 51);
 
-  doc.text(`Angsuran ke ${angsuranKe}`, 50, 57);
-
-  doc.text(`Untuk pembayaran:`, 12, 70);
+  doc.text(
+    `Untuk pembayaran: Angsuran ke ${prependNumbers(
+      angsuranKe
+    )} dari ${prependNumbers(transactionDuration)} bulan`,
+    12,
+    70
+  );
 
   outstandingDetail.forEach((item, index) => {
     doc.text(
-      `- ${item.bikeStockBrand} (${item.bikeStockManufDate})`,
-      12,
-      77 + index * 18
+      `atas 1 unit ${item.bikeStockBrand} ${item.bikeStockWarna || ''} tahun ${
+        item.bikeStockManufDate
+      }`,
+      58,
+      76 + index * 18
     );
-    doc.text(`No rangka: ${item.bikeStockNoRangka}`, 17, 83 + index * 18);
-    doc.text(`No mesin: ${item.bikeStockNoMesin}`, 17, 89 + index * 18);
+    doc.text(`No Polisi: ${item.bikeStockPlateNumber}`, 58, 82 + index * 18);
   });
 
   doc.text(
@@ -99,7 +109,7 @@ const invoiceOutstandingPrint = props => {
     115
   );
 
-  window.open(doc.output('bloburl'));
+  // window.open(doc.output('bloburl'));
 
   // doc.autoTable(jspdfStyle(pageContent));
 

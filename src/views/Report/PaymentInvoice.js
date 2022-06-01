@@ -2,7 +2,7 @@ import React, { Component } from 'react';
 import moment from 'moment';
 // import _ from 'lodash';
 
-import graphQLClient from '../../config';
+import graphQLClient, { formulaTransactionPaidValue } from '../../config';
 import { ShowError } from '../../components/Message';
 import { HandleError } from '../../components/Error';
 
@@ -94,6 +94,8 @@ class Payment extends Component {
                       no_rangka,
                       no_mesin,
                       manuf_date,
+                      no_bpkp,
+                      warna,
                       brand {
                         name,
                         vendor {
@@ -155,6 +157,8 @@ class Payment extends Component {
             bikeStockNoRangka: child.stock.no_rangka,
             bikeStockNoMesin: child.stock.no_mesin,
             bikeStockManufDate: child.stock.manuf_date,
+            bikeStockBpkpId: child.stock.no_bpkp,
+            bikeStockWarna: child.stock.warna,
             bikeStockBrand: child.stock.brand.name,
             bikeStockVendor: child.stock.brand.vendor.name,
             bikeStockSourceId: child.stock.source.id,
@@ -217,11 +221,25 @@ class Payment extends Component {
           }
         });
 
+        // const { transactionHeader, completePaymentList } = this.state
+
         this.setState({
           transactionDiscount: transactionPayments[0].discount,
           transactionTambahHutang: transactionPayments[0].tambah_hutang,
           transactionDurationPaid: transactionPayments[0].duration_paid
         });
+
+        // const {
+        //   angsuranKe
+        // } = formulaTransactionPaidValue({
+        //   paymentId: this.state.paymentId,
+        //   transactionAngsuran: transactionHeader.transactionAngsuran,
+        //   transactionDueDayDate: transactionHeader.transactionDueDayDate,
+        //   transactionDiscount: transactionPayments[0].discount,
+        //   transactionDurationPaid: transactionPayments[0].tambah_hutang,
+        //   transactionTambahHutang: transactionPayments[0].duration_paid,
+        //   completePaymentList: completePaymentList
+        // })
 
         resolve('Completed');
       } catch (ex) {

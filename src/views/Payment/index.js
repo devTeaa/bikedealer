@@ -1,6 +1,6 @@
 import React, { Component } from 'react';
 
-import graphQLClient from '../../config';
+import graphQLClient, { formulaTransactionPaidValue } from '../../config';
 import { ShowSuccess, ShowError, ShowConfirm } from '../../components/Message';
 import { HandleError } from '../../components/Error';
 // import * as Regex from '../../components/Regex';
