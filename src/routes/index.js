@@ -7,6 +7,7 @@ import Outstanding from '../views/Outstanding';
 import OutstandingFormView from '../views/Outstanding/OutstandingFormView';
 import Payment from '../views/Payment';
 import PaymentFormView from '../views/Payment/PaymentFormView';
+import Spending from '../views/Spending';
 import VendorBrand from '../views/VendorBrand';
 import OutstandingInvoice from '../views/Report/OutstandingInvoice';
 import PaymentInvoice from '../views/Report/PaymentInvoice';
@@ -67,6 +68,15 @@ const routes = [
     menuLabel: Master,
     menuIcon: 'fal fa-user-circle',
     level: 1
+  },
+  {
+    url: '/spending',
+    name: 'Spending',
+    component: Spending,
+    showOnHeader: true,
+    menuLabel: Transaction,
+    menuIcon: 'fal fa-money-bill-alt',
+    level: 2
   },
   {
     url: '/outstanding',
