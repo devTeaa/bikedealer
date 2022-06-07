@@ -165,6 +165,12 @@ class OutstandingInvoice extends Component {
         });
 
         setTimeout(() => {
+          console.log(
+            transactionData.outstandingDetail
+              .map(item => item.bikeStockSourceId)
+              .some(value => value === '2')
+          );
+
           this.setState({
             outstandingHasBpkp: transactionData.outstandingDetail
               .map(item => item.bikeStockSourceId)
@@ -199,7 +205,7 @@ class OutstandingInvoice extends Component {
 
     return (
       <React.Fragment>
-        {!isLoading && outstandingHasBpkp !== null ? (
+        {!isLoading && outstandingHasBpkp === false ? (
           <InvoiceOutstandingPrint
             isLoading={isLoading}
             outstandingId={outstandingId}
@@ -211,7 +217,7 @@ class OutstandingInvoice extends Component {
             outstandingDetail={outstandingDetail}
             outstandingCreatedDate={outstandingCreatedDate}
           />
-        ) : outstandingHasBpkp === false ? (
+        ) : outstandingHasBpkp === true ? (
           <InvoiceOutstandingGadaiPrint
             isLoading={isLoading}
             outstandingId={outstandingId}

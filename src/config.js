@@ -23,9 +23,9 @@ const graphQLClient = new GraphQLClient(endpoint, {
 
 const loginGraphQLClient = new GraphQLClient(endpoint);
 
-const prependNumbers = value => {
+const prependNumbers = (value, digit = 3) => {
   return parseInt(value).toLocaleString('en-US', {
-    minimumIntegerDigits: 3,
+    minimumIntegerDigits: digit,
     useGrouping: false
   });
 };

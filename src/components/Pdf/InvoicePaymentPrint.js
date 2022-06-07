@@ -73,35 +73,33 @@ const invoiceOutstandingPrint = props => {
     10
   );
 
-  doc.text(`Sudah diterima dari: ${customerName}`, 12, 30);
+  doc.text(`Sudah diterima dari: sdr. ${customerName}`, 12, 30);
   // doc.text(`${customerIdentityNumber}`, 65, 36);
 
-  doc.text(
-    `Uang sebanyak: Rp${numeral(transactionPaidValue).format('0,0')}`,
-    12,
-    45
-  );
+  doc.text(`Uang sebanyak:`, 12, 45);
 
-  doc.text(`# ${angkaTerbilangJs(transactionPaidValue)} rupiah #`, 50, 51);
+  doc.text(`# ${angkaTerbilangJs(transactionPaidValue)} rupiah #`, 66, 45);
+
+  doc.text(`Untuk pembayaran:`, 12, 70);
 
   doc.text(
-    `Untuk pembayaran: Angsuran ke ${prependNumbers(
-      angsuranKe
-    )} dari ${prependNumbers(transactionDuration)} bulan`,
-    12,
+    `Angsuran ke ${prependNumbers(angsuranKe, 2)} dari ${prependNumbers(
+      transactionDuration,
+      2
+    )} bulan`,
+    66,
     70
   );
 
   outstandingDetail.forEach((item, index) => {
-    doc.text(
-      `atas 1 unit ${item.bikeStockBrand} ${item.bikeStockWarna || ''} tahun ${
-        item.bikeStockManufDate
-      }`,
-      58,
-      76 + index * 18
-    );
-    doc.text(`No Polisi: ${item.bikeStockPlateNumber}`, 58, 82 + index * 18);
+    doc.text(`atas 1 unit ${item.bikeStockBrand}`, 139, 70 + index * 18);
+    doc.text(`${item.bikeStockPlateNumber}`, 66, 76 + index * 18);
+    const JTO = (transactionDueDayDate + 5) % 30;
+    doc.text(`JTO. ${JTO}`, 140, 76 + index * 18);
   });
+
+  doc.text(`Jumlah:`, 12, 105);
+  doc.text(`Rp${numeral(transactionPaidValue).format('0,0')}`, 66, 105);
 
   doc.text(
     `Tanjungpinang, ${invoiceCreatedDate.format('D MMM YYYY')}`,
