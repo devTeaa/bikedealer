@@ -37,3 +37,8 @@ body {
     display: none;
   }
 }
+
+/* Disable resize textarea */
+.textarea {
+  resize: none;
+}

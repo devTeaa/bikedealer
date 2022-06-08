@@ -30,15 +30,20 @@ const SpendingForm = props => {
       </HorizontalInput>
 
       <HorizontalInput labelText="Keterangan" htmlForText="spendingDescription">
-        <input
+        {/* <input
           name="spendingDescription"
           className="input"
-          disabled={isLoading}
           type="text"
           placeholder="Deskripsi"
+        /> */}
+
+        <textarea
+          name="spendingDescription"
+          className="textarea"
+          disabled={isLoading}
           value={spendingDescription}
           onChange={handleChange}
-        />
+        ></textarea>
       </HorizontalInput>
 
       <HorizontalInput labelText="Nilai" htmlForText="spendingValue">
