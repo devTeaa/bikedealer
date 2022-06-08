@@ -58,9 +58,7 @@ const invoiceOutstandingPrint = props => {
     .reduce((a, b) => a + b, 0);
   const totalBike = outstandingDetail.map(
     item =>
-      `${item.bikeStockVendor} ${item.bikeStockBrand} ${
-        item.bikeStockPlateNumber
-      } ${item.bikeStockManufDate} ${item.bikeStockWarna}`
+      `${item.bikeStockVendor} ${item.bikeStockBrand} ${item.bikeStockManufDate} ${item.bikeStockWarna}`
   );
   const totalNoRangka = outstandingDetail
     .map(item => item.bikeStockNoRangka)
@@ -76,25 +74,22 @@ const invoiceOutstandingPrint = props => {
     15
   );
 
-  doc.text(`Nama: ${outstandingCustomer.customerName}`, 12, 30);
-  doc.text(
-    `Nilai: Rp${numeral(totalOTR).format('0,0')} # ${angkaTerbilangJs(
-      totalOTR
-    )} rupiah #`,
-    12,
-    36
-  );
-  doc.text(`Phone: ${outstandingCustomer.customerPhone}`, 12, 42);
+  doc.text(`Dibayar kepada: ${outstandingCustomer.customerName}`, 12, 30);
+  doc.text(`Sejumlah:`, 12, 36);
+  doc.text(`Rp${numeral(totalOTR).format('0,0')}`, 53, 36);
+  doc.text(`# ${angkaTerbilangJs(totalOTR)} rupiah #`, 53, 42);
+  // doc.text(`Phone: ${outstandingCustomer.customerPhone}`, 12, 42);
 
-  doc.text(`Gadai BPKP a/n ${outstandingCustomer.customerName}`, 12, 48);
-  doc.text(`${totalBike}`, 12, 54);
-  doc.text(`No Rangka: ${totalNoRangka}`, 12, 60);
-  doc.text(`No Mesin: ${totalNoMesin}`, 12, 66);
+  doc.text(`Keterangan:`, 12, 48);
+  doc.text(`Gadai BPKP a/n ${outstandingCustomer.customerName} ${outstandingDetail[0].bikeStockPlateNumber}`, 53, 48);
+  doc.text(`${totalBike}`, 53, 54);
+  doc.text(`No Rangka: ${totalNoRangka}`, 53, 60);
+  doc.text(`No Mesin: ${totalNoMesin}`, 53, 66);
   doc.text(
     `Angsuran: Rp${numeral(outstandingAngsuran).format(
       '0,0'
     )}/${outstandingDuration} bulan per tanggal ${JTO}`,
-    12,
+    53,
     72
   );
 
