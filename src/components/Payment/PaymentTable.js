@@ -127,7 +127,7 @@ const PaymentTable = props => {
                   </td>
                   <td>
                     {!disableEditDelete && (
-                      <div className="flex flex-g-1">
+                      <React.Fragment>
                         <Link
                           type="button"
                           className="button is-info"
@@ -144,17 +144,20 @@ const PaymentTable = props => {
                         >
                           <i className="fal fa-times" />
                         </button>
-                        <Link
-                          type="button"
-                          className="button is-warning"
-                          to={`/payment/print/${item.paymentTransactionId}/${
-                            item.paymentId
-                          }`}
-                        >
-                          <i className="fal fa-print" />
-                        </Link>
-                      </div>
+                      </React.Fragment>
                     )}
+
+                    <div className="flex flex-g-1">
+                      <Link
+                        type="button"
+                        className="button is-warning"
+                        to={`/payment/print/${item.paymentTransactionId}/${
+                          item.paymentId
+                        }`}
+                      >
+                        <i className="fal fa-print" />
+                      </Link>
+                    </div>
                   </td>
                 </tr>
               ))
