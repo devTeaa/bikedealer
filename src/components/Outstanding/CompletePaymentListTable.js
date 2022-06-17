@@ -1,6 +1,7 @@
 import React from 'react';
 import numeral from 'numeral';
 
+import moment from 'moment';
 import Loading from '../Loading';
 
 const CompletePaymentListTable = props => {
@@ -30,7 +31,9 @@ const CompletePaymentListTable = props => {
           {completePaymentList.map(item => (
             <tr key={item.listId}>
               <td>{item.listId}</td>
-              <td>{item.listInputDate}</td>
+              <td>
+                {moment(parseInt(item.listInputDate, 10)).format('D MMM YYYY')}
+              </td>
               <td>Rp{numeral(item.listTambahHutang).format('0,0')}</td>
             </tr>
           ))}

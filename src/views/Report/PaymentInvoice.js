@@ -165,21 +165,14 @@ class Payment extends Component {
             bikeStockSource: child.stock.source.description,
             bikeStockOTR: child.otr
           })),
-          completePaymentList: item.transaction_payment
-            .map(child => ({
-              listId: child.id,
-              listInputDate: child.modified_date || child.created_date,
-              listPaidValue: child.paid_value,
-              listDiscount: child.discount,
-              listTambahHutang: child.tambah_hutang,
-              listDurationPaid: child.duration_paid
-            }))
-            .map(child => ({
-              ...child,
-              listInputDate: moment(parseInt(child.listInputDate, 10)).format(
-                'D MMM YYYY'
-              )
-            })),
+          completePaymentList: item.transaction_payment.map(child => ({
+            listId: child.id,
+            listInputDate: child.modified_date || child.created_date,
+            listPaidValue: child.paid_value,
+            listDiscount: child.discount,
+            listTambahHutang: child.tambah_hutang,
+            listDurationPaid: child.duration_paid
+          })),
           transactionCreatedDate: item.created_date
         }))[0];
 

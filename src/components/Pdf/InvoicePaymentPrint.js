@@ -63,7 +63,12 @@ const invoiceOutstandingPrint = props => {
 
   doc.setFontSize(12);
 
-  const invoiceCreatedDate = moment(parseInt(transactionCreatedDate, 10));
+  const invoiceCreatedDate = moment(
+    parseInt(
+      completePaymentList.find(item => item.listId === paymentId).listInputDate,
+      10
+    )
+  );
 
   doc.text(
     `${prependNumbers(transactionId)}/${prependNumbers(
