@@ -4,8 +4,10 @@ import BikeStockForm from '../../components/BikeStock/BikeStockForm';
 import { arrayValueWhereInt } from '../../components/_prototype';
 import { ValidationError, HandleError } from '../../components/Error';
 import * as Regex from '../../components/Regex';
-import { ShowSuccess, ShowError } from '../../components/Message';
+import { ShowSuccess, ShowError, ShowConfirm } from '../../components/Message';
 import graphQLClient from '../../config';
+import CustomerTable from '../../components/Customer/CustomerTable';
+import { handlePaging } from '../../components/Table/TableFootPaging';
 
 class BikeStockFormView extends Component {
   constructor(props) {
@@ -30,18 +32,33 @@ class BikeStockFormView extends Component {
       bikeNoMesin: '',
       bikeManufDate: '',
       bikeBpkpId: '',
-      bikeWarna: ''
+      bikeWarna: '',
+      // Customer
+      pagingIndex: 0,
+      pagingCount: 3,
+      totalCount: 0,
+      customerSearch: '',
+      customerList: []
     };
 
     this.handleChange = this.handleChange.bind(this);
     this.handleDropdownSearch = this.handleDropdownSearch.bind(this);
     this.handleSubmit = this.handleSubmit.bind(this);
     this.handleClear = this.handleClear.bind(this);
+
+    // Customer
+    this.bindCustomer = this.bindCustomer.bind(this);
+    this.handleClear = this.handleClear.bind(this);
+    this.handleDelete = this.handleDelete.bind(this);
+    this.handleSearch = this.handleSearch.bind(this);
+
+    this.handlePaging = this.handlePaging.bind(this);
   }
 
   async componentDidMount() {
     try {
       await this.populateBikeStock();
+      this.populateCustomers();
     } catch (ex) {
       ShowError(HandleError(ex));
     }
@@ -347,6 +364,141 @@ class BikeStockFormView extends Component {
     });
   }
 
+  // Customer
+  // ==========================================
+
+  async populateCustomers(pagingIndex = 0) {
+    return new Promise(async (resolve, reject) => {
+      try {
+        const query = `
+          query CustomersConnection(
+            $first: Int!, 
+            $offset: Int!, 
+            $filter: CustomerFilterInputType!
+            ) {
+            customersConnection(
+              first: $first, 
+              offset: $offset, 
+              isActive: true, 
+              filter: $filter
+              ) {
+                totalCount,
+                customers {
+                  id,
+                  name,
+                  address,
+                  identity_number,
+                  phone,
+                  kk_id,
+                  comment
+                }
+              }
+            }
+          `;
+
+        const { pagingCount, customerSearch } = this.state;
+
+        const {
+          customersConnection: { totalCount, customers }
+        } = await graphQLClient.request(query, {
+          first: pagingCount,
+          offset: pagingIndex * pagingCount,
+          filter: {
+            name: { ilike: `%${customerSearch}%` },
+            address: { ilike: `%${customerSearch}%` },
+            identity_number: { ilike: `%${customerSearch}%` },
+            phone: { ilike: `%${customerSearch}%` }
+          }
+        });
+
+        const customerList = customers.map(item => ({
+          customerId: item.id,
+          customerName: item.name,
+          customerAddress: item.address,
+          customerIdentityNumber: item.identity_number,
+          customerPhone: item.phone,
+          customerKK: item.kk_id,
+          customerComment: item.comment || ''
+        }));
+
+        this.setState({ totalCount, customerList });
+
+        resolve('Completed');
+      } catch (ex) {
+        reject(ex);
+      }
+    });
+  }
+
+  bindCustomer(data) {}
+
+  async handleSearch(e) {
+    e.preventDefault();
+
+    this.setState({ isLoading: true });
+
+    try {
+      await this.populateCustomers();
+    } catch (ex) {
+      ShowError(HandleError(ex));
+    }
+
+    this.setState({ isLoading: false });
+  }
+
+  async handleDelete(data) {
+    const isConfirm = await ShowConfirm('Apakah anda yakin ingin menghapus?');
+    if (isConfirm) {
+      this.setState({ isLoading: true });
+
+      try {
+        const query = `
+         mutation DeleteCustomer($customerId: ID!) {
+            deleteCustomer(id: $customerId) { id }
+          }
+        `;
+
+        const { customerId } = data;
+
+        await graphQLClient.request(query, {
+          customerId
+        });
+
+        await this.populateCustomers();
+
+        this.handleClear();
+
+        ShowSuccess('Berhasil menghapus data');
+        this.setState({ ...data });
+      } catch (ex) {
+        ShowError(HandleError(ex));
+      }
+
+      this.setState({ isLoading: false });
+    }
+  }
+
+  async handlePaging(command) {
+    this.setState({ isLoading: true });
+
+    try {
+      const { pagingCount, totalCount } = this.state;
+      let { pagingIndex } = this.state;
+
+      pagingIndex = handlePaging(command, totalCount, pagingCount, pagingIndex);
+
+      this.setState({
+        pagingIndex
+      });
+
+      await this.populateCustomers(pagingIndex);
+    } catch (ex) {
+      ShowError(HandleError(ex));
+    }
+
+    this.setState({ isLoading: false });
+  }
+
   render() {
     const {
       // Base
@@ -367,37 +519,62 @@ class BikeStockFormView extends Component {
       bikeNoMesin,
       bikeManufDate,
       bikeBpkpId,
-      bikeWarna
+      bikeWarna,
+      // Customer
+      pagingIndex,
+      pagingCount,
+      totalCount,
+      customerSearch,
+      customerList
     } = this.state;
 
     return (
-      <BikeStockForm
-        // Base
-        isLoading={isLoading}
-        // ==========================================
-        // State
-        vendorList={vendorList}
-        brandList={brandList}
-        sourceList={sourceList}
-        bikeStockId={bikeStockId}
-        bikeStockSourceId={bikeStockSourceId}
-        bikeStockVendorId={bikeStockVendorId}
-        bikeStockVendor={bikeStockVendor}
-        bikeStockBrandId={bikeStockBrandId}
-        bikeStockBrand={bikeStockBrand}
-        bikeStockPlateNumber={bikeStockPlateNumber}
-        bikeNoRangka={bikeNoRangka}
-        bikeNoMesin={bikeNoMesin}
-        bikeManufDate={bikeManufDate}
-        bikeBpkpId={bikeBpkpId}
-        bikeWarna={bikeWarna}
-        // ==========================================
-        // Function
-        handleChange={this.handleChange}
-        handleDropdownSearch={this.handleDropdownSearch}
-        handleSubmit={this.handleSubmit}
-        handleClear={this.handleClear}
-      />
+      <div className="flex flex-as-column flex-g-1">
+        <CustomerTable
+          // Base
+          isLoading={isLoading}
+          totalCount={totalCount}
+          pagingIndex={pagingIndex}
+          pagingCount={pagingCount}
+          // ==========================================
+          // State
+          customerSearch={customerSearch}
+          customerList={customerList}
+          // ==========================================
+          // Function
+          handleChange={this.handleChange}
+          handlePaging={this.handlePaging}
+          handleSearch={this.handleSearch}
+        />
+
+        <BikeStockForm
+          // Base
+          isLoading={isLoading}
+          // ==========================================
+          // State
+          vendorList={vendorList}
+          brandList={brandList}
+          sourceList={sourceList}
+          bikeStockId={bikeStockId}
+          bikeStockSourceId={bikeStockSourceId}
+          bikeStockVendorId={bikeStockVendorId}
+          bikeStockVendor={bikeStockVendor}
+          bikeStockBrandId={bikeStockBrandId}
+          bikeStockBrand={bikeStockBrand}
+          bikeStockPlateNumber={bikeStockPlateNumber}
+          bikeNoRangka={bikeNoRangka}
+          bikeNoMesin={bikeNoMesin}
+          bikeManufDate={bikeManufDate}
+          bikeBpkpId={bikeBpkpId}
+          bikeWarna={bikeWarna}
+          // ==========================================
+          // Function
+          handleChange={this.handleChange}
+          handleDropdownSearch={this.handleDropdownSearch}
+          handleSubmit={this.handleSubmit}
+          handleClear={this.handleClear}
+        />
+      </div>
     );
   }
 }

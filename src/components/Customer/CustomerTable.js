@@ -24,7 +24,9 @@ const CustomerTable = props => {
     handleSearch
   } = props;
 
-  const disableDelete = parseInt(getCookie('login-state'), 10) !== 1;
+  const disableDelete =
+    parseInt(getCookie('login-state'), 10) !== 1 || !handleDelete;
+  const disableEdit = !bindCustomer;
 
   return (
     <React.Fragment>
@@ -71,13 +73,15 @@ const CustomerTable = props => {
                   <td>{item.customerKK}</td>
                   <td>
                     <div className="flex flex-g-1">
-                      <button
-                        type="button"
-                        className="button is-info"
-                        onClick={() => bindCustomer(item)}
-                      >
-                        <i className="fal fa-pencil-alt" />
-                      </button>
+                      {!disableEdit && (
+                        <button
+                          type="button"
+                          className="button is-info"
+                          onClick={() => bindCustomer(item)}
+                        >
+                          <i className="fal fa-pencil-alt" />
+                        </button>
+                      )}
 
                       {!disableDelete && (
                         <button
