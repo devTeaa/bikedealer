@@ -38,10 +38,10 @@ const PaymentForm = props => {
   } = formulaTransactionPaidValue({
     paymentId,
     transactionAngsuran,
-    transactionDiscount,
+    transactionDiscount: numeral(transactionDiscount).value(),
     transactionDueDayDate,
     transactionDurationPaid,
-    transactionTambahHutang,
+    transactionTambahHutang: numeral(transactionTambahHutang).value(),
     completePaymentList
   });
 
@@ -164,7 +164,11 @@ const PaymentForm = props => {
             name="transactionDiscount"
             className="input"
             type="text"
-            value={transactionDiscount}
+            value={
+              transactionDiscount
+                ? numeral(transactionDiscount).format('0,0')
+                : 0
+            }
             onChange={handleChange}
           />
         </HorizontalInput>
@@ -177,7 +181,11 @@ const PaymentForm = props => {
             name="transactionTambahHutang"
             className="input"
             type="text"
-            value={transactionTambahHutang}
+            value={
+              transactionTambahHutang
+                ? numeral(transactionTambahHutang).format('0,0')
+                : 0
+            }
             onChange={handleChange}
           />
         </HorizontalInput>

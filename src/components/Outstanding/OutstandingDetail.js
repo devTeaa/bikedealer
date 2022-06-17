@@ -18,7 +18,7 @@ const OutstandingDetail = props => {
   } = props;
 
   const outstandingTotalOTR = outstandingDetail
-    .map(item => parseInt(item.bikeStockOTR, 10))
+    .map(item => numeral(item.bikeStockOTR).value())
     .reduce((a, b) => a + b);
 
   return (
@@ -61,7 +61,9 @@ const OutstandingDetail = props => {
           name="outstandingAngsuran"
           className="input"
           type="text"
-          value={outstandingAngsuran || 0}
+          value={
+            outstandingAngsuran ? numeral(outstandingAngsuran).format('0,0') : 0
+          }
           onChange={handleChange}
         />
       </HorizontalInput>
@@ -74,7 +76,11 @@ const OutstandingDetail = props => {
           name="outstandingInitialPayment"
           className="input"
           type="text"
-          value={outstandingInitialPayment}
+          value={
+            outstandingInitialPayment
+              ? numeral(outstandingInitialPayment).format('0,0')
+              : 0
+          }
           onChange={handleChange}
         />
       </HorizontalInput>

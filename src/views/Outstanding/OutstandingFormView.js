@@ -505,11 +505,11 @@ class OutstandingFormView extends Component {
         outstandingDuration: parseInt(outstandingDuration, 10),
         outstandingAngsuran: numeral(outstandingAngsuran).value(),
         outstandingDueDate: numeral(outstandingDueDate).value(),
-        outstandingInitialPayment: parseInt(outstandingInitialPayment, 10),
+        outstandingInitialPayment: numeral(outstandingInitialPayment).value(),
         outstandingDetail: outstandingDetail.map(item => ({
           transaction_id: parseInt(item.id, 10),
           stock_id: item.bikeStockId,
-          otr: parseInt(item.bikeStockOTR, 10)
+          otr: numeral(item.bikeStockOTR).value()
         }))
       });
 

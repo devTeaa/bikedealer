@@ -322,8 +322,8 @@ class Payment extends Component {
         paymentId: parseInt(paymentId, 10),
         transactionId: parseInt(transactionHeader.transactionId, 10),
         transactionPaidValue: parseInt(transactionPaidValue, 10),
-        transactionDiscount: parseInt(transactionDiscount, 10),
-        transactionTambahHutang: parseInt(transactionTambahHutang, 10),
+        transactionDiscount: numeral(transactionDiscount).value(),
+        transactionTambahHutang: numeral(transactionTambahHutang).value(),
         transactionDurationPaid: parseInt(transactionDurationPaid, 10)
       });
 

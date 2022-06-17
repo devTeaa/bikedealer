@@ -76,7 +76,11 @@ const OutstandingBikeStockSelectedTable = props => {
                   <input
                     className="input"
                     type="text"
-                    value={item.bikeStockOTR}
+                    value={
+                      item.bikeStockOTR
+                        ? numeral(item.bikeStockOTR).format('0,0')
+                        : 0
+                    }
                     placeholder="Nilai OTR"
                     onChange={e => handleChangeStockBikeOTR(e, index)}
                   />
