@@ -1,0 +1,136 @@
+import React, { Component } from 'react';
+import { Link } from 'react-router-dom';
+
+import graphQLClient from '../../config';
+import { ShowSuccess, ShowError, ShowConfirm } from '../../components/Message';
+import { HandleError } from '../../components/Error';
+import { handlePaging } from '../../components/Table/TableFootPaging';
+import Loading from '../../components/Loading';
+import moment from 'moment';
+
+class TransactionsDue extends Component {
+  constructor() {
+    super();
+
+    this.state = {
+      // Base
+      isLoading: false,
+      transactionsDueList: [],
+    };
+  }
+
+  async componentDidMount() {
+    this.setState({ isLoading: true });
+
+    try {
+      await this.populateBikeStock();
+    } catch (ex) {
+      ShowError(HandleError(ex));
+    }
+
+    this.setState({ isLoading: false });
+  }
+
+  async populateBikeStock(pagingIndex = 0) {
+    return new Promise(async (resolve, reject) => {
+      try {
+        const query = `
+          query TransactionDueConnection {
+              transactionDueConnection {
+                transactionDue {
+                  id,
+                  customer_id,
+                  name,
+                  duration,
+                  due_day_date,
+                  created_date,
+                  payment_count,
+                  payment_left,
+                  next_pay_date,
+                  predict_end_date
+                },
+              }
+            }
+          `;
+
+        const {
+          transactionDueConnection: { transactionDue }
+        } = await graphQLClient.request(query);
+
+        const transactionsDueList = transactionDue.map(item => ({
+          id: item.id,
+          customerId: item.customer_id,
+          name: item.name,
+          duration: item.duration,
+          dueDayDate: item.due_day_date,
+          createdDate: item.created_date,
+          paymentCount: item.payment_count,
+          paymentLeft: item.payment_left,
+          nextPayDate: item.next_pay_date,
+          predictEndDate: item.predict_end_date
+        }));
+
+        this.setState({ transactionsDueList });
+
+        resolve('Completed');
+      } catch (ex) {
+        reject(ex);
+      }
+    });
+  }
+
+  render() {
+    const {
+      // Base
+      isLoading,
+      // ==========================================
+      // State
+      transactionsDueList,
+    } = this.state;
+    
+    return (
+      <div className="flex flex-as-column flex-g-1">
+        {isLoading ? (
+          <Loading />
+        ) : (
+          <table className="table is-fullwidth">
+            <thead>
+              <tr>
+                <th>Invoice Id</th>
+                <th>Nama</th>
+                <th>Durasi Angsuran</th>
+                <th>Tgl Jatuh Tempo</th>
+                <th>Tgl Mulai</th>
+                <th>Terbayar</th>
+                <th>Sisa Angsuran</th>
+                <th>Tanggal Berakhir</th>
+              </tr>
+            </thead>
+            <tbody>
+              {transactionsDueList.length > 0 ? (
+                transactionsDueList.map(item => (
+                  <tr key={item.id}>
+                    <td>{item.id}</td>
+                    <td>({item.customerId}) {item.name}</td>
+                    <td>{item.duration}</td>
+                    <td>{item.dueDayDate}</td>
+                    <td>{moment(parseInt(item.createdDate)).format('D MMM YYYY')}</td>
+                    <td>{item.paymentCount}</td>
+                    <td>{item.paymentLeft}</td>
+                    <td>{moment(parseInt(item.predictEndDate)).format('D MMM YYYY')}</td>
+                  </tr>
+                ))
+              ) : (
+                <tr>
+                  <td colSpan="5">No Data</td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        )}
+      </div>
+    );
+  }
+}
+
+export default TransactionsDue;

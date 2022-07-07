@@ -11,6 +11,7 @@ import Spending from '../views/Spending';
 import VendorBrand from '../views/VendorBrand';
 import OutstandingInvoice from '../views/Report/OutstandingInvoice';
 import PaymentInvoice from '../views/Report/PaymentInvoice';
+import TransactionsDue from '../views/TransactionsDue';
 
 const Master = 'Master';
 const Transaction = 'Transaction';
@@ -134,6 +135,15 @@ const routes = [
     component: PaymentInvoice,
     showOnHeader: false,
     menuLabel: false,
+    level: 2
+  },
+  {
+    url: '/transactions-due',
+    name: 'Due List',
+    component: TransactionsDue,
+    showOnHeader: true,
+    menuLabel: Transaction,
+    menuIcon: 'fal fa-calendar-exclamation',
     level: 2
   }
 ];
