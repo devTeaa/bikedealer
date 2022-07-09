@@ -1,7 +1,8 @@
 import { GraphQLClient } from 'graphql-request';
 import moment from 'moment';
 
-const endpoint = 'https://bikedealer-server.herokuapp.com/graphql';
+// const endpoint = 'https://bikedealer-server.herokuapp.com/graphql';
+const endpoint = 'https://minimalistdeveloper.site/bikedealer-server/graphql';
 const companyAbbr = 'SBM';
 
 // function getCookie(name) {
