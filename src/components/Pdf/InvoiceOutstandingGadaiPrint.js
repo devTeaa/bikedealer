@@ -45,13 +45,13 @@ const invoiceOutstandingPrint = props => {
 
   const invoiceCreatedDate = moment(parseInt(outstandingCreatedDate, 10));
 
-  doc.text(
-    `${prependNumbers(
-      outstandingId
-    )}/${companyAbbr}/${invoiceCreatedDate.format('MMM/YYYY')}`,
-    160,
-    10
-  );
+  // doc.text(
+  //   `${prependNumbers(
+  //     outstandingId
+  //   )}/${companyAbbr}/${invoiceCreatedDate.format('MMM/YYYY')}`,
+  //   160,
+  //   10
+  // );
 
   const totalOTR = outstandingDetail
     .map(item => item.bikeStockOTR)
