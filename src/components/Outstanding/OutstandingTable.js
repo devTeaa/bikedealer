@@ -49,12 +49,13 @@ const OutstandingTable = props => {
               outstandingAngsuran,
               outstandingDueDayDate,
               outstandingPaymentCount,
-              outstandingDuration
+              outstandingDuration,
+              outstandingInvoiceNumber
             } = item;
 
             return (
               <tr key={outstandingId}>
-                <td>{outstandingId}</td>
+                <td>{outstandingInvoiceNumber}</td>
 
                 <td>
                   <div className="flex flex-as-column">

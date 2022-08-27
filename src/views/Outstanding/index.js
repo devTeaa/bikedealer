@@ -1,13 +1,14 @@
 import React, { Component } from 'react';
 import { Link } from 'react-router-dom';
 
-import graphQLClient from '../../config';
+import graphQLClient, { companyAbbr, prependNumbers } from '../../config';
 import { ShowSuccess, ShowError, ShowConfirm } from '../../components/Message';
 import { HandleError } from '../../components/Error';
 // import * as Regex from '../../components/Regex';
 import OutstandingTable from '../../components/Outstanding/OutstandingTable';
 import { handlePaging } from '../../components/Table/TableFootPaging';
 import HorizontalInput from '../../components/Form/HorizontalForm';
+import moment from 'moment';
 
 class Outstanding extends Component {
   constructor() {
@@ -58,6 +59,7 @@ class Outstanding extends Component {
                 duration,
                 angsuran,
                 due_day_date,
+                created_date,
                 customer {
                   name,
                   phone
@@ -110,6 +112,7 @@ class Outstanding extends Component {
           outstandingDueDayDate: item.due_day_date,
           outstandingCustomerName: item.customer.name,
           outstandingCustomerPhone: item.customer.phone,
+          outstandingInvoiceNumber: `${prependNumbers(item.id)}/${companyAbbr}/${moment(parseInt(item.created_date, 10)).format('MMM/YYYY')}`,
           outstandingDetail: item.transaction_detail.map(child => ({
             bikeStockPlateNumber: child.stock.plate_number,
             bikeStockNoRangka: child.stock.no_rangka,
