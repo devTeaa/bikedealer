@@ -41,80 +41,85 @@ const invoiceOutstandingPrint = props => {
   // eslint-disable-next-line new-cap
   const doc = new jsPDF('l', 'mm', 'a5');
 
-  // const pageContent = data => {
-  //   // HEADER
+  for (let i = 0; i < 2; i++) {
+    if (i === 1) {
+      doc.addPage();
+    }
+    // const pageContent = data => {
+    //   // HEADER
 
-  //   // HEADER LOGO
-  //   // doc.addImage(TransactionLogo, 'png', data.settings.margin.left, 10, 10, 10);
-  //   // doc.text('Wishy Washy Laundry', data.settings.margin.left + 15, 15);
+    //   // HEADER LOGO
+    //   // doc.addImage(TransactionLogo, 'png', data.settings.margin.left, 10, 10, 10);
+    //   // doc.text('Wishy Washy Laundry', data.settings.margin.left + 15, 15);
 
-  //   doc.setFontSize(24);
-  //   doc.setTextColor('#000');
-  //   doc.setFontStyle('normal');
-  //   doc.text('Kwitansi', data.settings.margin.left + 60, 15);
-  //   // ================================================
-  // };
+    //   doc.setFontSize(24);
+    //   doc.setTextColor('#000');
+    //   doc.setFontStyle('normal');
+    //   doc.text('Kwitansi', data.settings.margin.left + 60, 15);
+    //   // ================================================
+    // };
 
-  doc.setFontSize(24);
-  doc.setTextColor('#000');
-  doc.setFontStyle('normal');
-  doc.setFont('courier');
-  doc.text('Kwitansi', 75, 15);
+    doc.setFontSize(24);
+    doc.setTextColor('#000');
+    doc.setFontStyle('normal');
+    doc.setFont('courier');
+    doc.text('Kwitansi', 75, 15);
 
-  doc.setFontSize(12);
+    doc.setFontSize(12);
 
-  const invoiceCreatedDate = moment(
-    parseInt(
-      completePaymentList.find(item => item.listId === paymentId).listInputDate,
+    const invoiceCreatedDate = moment(
+      parseInt(
+        completePaymentList.find(item => item.listId === paymentId).listInputDate,
+        10
+      )
+    );
+
+    doc.text(
+      `${prependNumbers(transactionId)}/${prependNumbers(
+        paymentId
+      )}/${companyAbbr}/${invoiceCreatedDate.format('MMM/YYYY')}`,
+      155,
       10
-    )
-  );
+    );
 
-  doc.text(
-    `${prependNumbers(transactionId)}/${prependNumbers(
-      paymentId
-    )}/${companyAbbr}/${invoiceCreatedDate.format('MMM/YYYY')}`,
-    155,
-    10
-  );
+    doc.text(`Sudah diterima dari: sdr. ${customerName}`, 12, 30);
+    // doc.text(`${customerIdentityNumber}`, 65, 36);
 
-  doc.text(`Sudah diterima dari: sdr. ${customerName}`, 12, 30);
-  // doc.text(`${customerIdentityNumber}`, 65, 36);
+    doc.text(`Uang sebanyak:`, 12, 45);
 
-  doc.text(`Uang sebanyak:`, 12, 45);
+    doc.text(`# ${angkaTerbilangJs(transactionPaidValue)} rupiah #`, 66, 45);
 
-  doc.text(`# ${angkaTerbilangJs(transactionPaidValue)} rupiah #`, 66, 45);
+    doc.text(`Untuk pembayaran:`, 12, 70);
 
-  doc.text(`Untuk pembayaran:`, 12, 70);
+    doc.text(
+      `Angsuran ke ${prependNumbers(angsuranKe, 2)} dari ${prependNumbers(
+        transactionDuration,
+        2
+      )} bulan`,
+      66,
+      70
+    );
 
-  doc.text(
-    `Angsuran ke ${prependNumbers(angsuranKe, 2)} dari ${prependNumbers(
-      transactionDuration,
-      2
-    )} bulan`,
-    66,
-    70
-  );
+    outstandingDetail.forEach((item, index) => {
+      doc.text(`atas 1 unit ${item.bikeStockBrand}`, 139, 70 + index * 18);
+      doc.text(`${item.bikeStockPlateNumber}`, 66, 76 + index * 18);
+      const JTO = (transactionDueDayDate + 5) % 30;
+      doc.text(`JTO. ${JTO}`, 140, 76 + index * 18);
+    });
 
-  outstandingDetail.forEach((item, index) => {
-    doc.text(`atas 1 unit ${item.bikeStockBrand}`, 139, 70 + index * 18);
-    doc.text(`${item.bikeStockPlateNumber}`, 66, 76 + index * 18);
-    const JTO = (transactionDueDayDate + 5) % 30;
-    doc.text(`JTO. ${JTO}`, 140, 76 + index * 18);
-  });
+    doc.text(`Jumlah:`, 12, 105);
+    doc.text(`Rp${numeral(transactionPaidValue).format('0,0')}`, 66, 105);
 
-  doc.text(`Jumlah:`, 12, 105);
-  doc.text(`Rp${numeral(transactionPaidValue).format('0,0')}`, 66, 105);
+    doc.text(
+      `Tanjungpinang, ${invoiceCreatedDate.format('D MMM YYYY')}`,
+      135,
+      115
+    );
 
-  doc.text(
-    `Tanjungpinang, ${invoiceCreatedDate.format('D MMM YYYY')}`,
-    135,
-    115
-  );
+    // window.open(doc.output('bloburl'));
 
-  // window.open(doc.output('bloburl'));
-
-  // doc.autoTable(jspdfStyle(pageContent));
+    // doc.autoTable(jspdfStyle(pageContent));
+  }
 
   return (
     <embed
