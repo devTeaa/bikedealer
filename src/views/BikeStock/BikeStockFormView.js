@@ -149,7 +149,6 @@ class BikeStockFormView extends Component {
         }));
 
         const sourceList = sources
-          .filter(item => item.id !== '3')
           .map(item => ({
             sourceId: item.id,
             sourceName: item.description

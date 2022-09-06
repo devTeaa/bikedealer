@@ -61,6 +61,10 @@ const OutstandingBikeStockTable = props => {
                         <span className="tag is-success">
                           {item.bikeStockSource}
                         </span>
+                      ) : item.bikeStockSourceId === '3' ? (
+                        <span className="tag is-danger">
+                          {item.bikeStockSource}
+                        </span>
                       ) : (
                         <span className="tag is-dark">
                           {item.bikeStockSource}

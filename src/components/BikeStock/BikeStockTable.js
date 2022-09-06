@@ -70,6 +70,10 @@ const BikeStockTable = props => {
                         <span className="tag is-success m-r-auto">
                           {item.bikeStockSource}
                         </span>
+                      ) : item.bikeStockSourceId === '3' ? (
+                        <span className="tag is-danger m-r-auto">
+                          {item.bikeStockSource}
+                        </span>
                       ) : (
                         <span className="tag is-dark m-r-auto">
                           {item.bikeStockSource}

@@ -99,6 +99,10 @@ const OutstandingTable = props => {
                               <span className="tag is-success">
                                 {bikeStockSource}
                               </span>
+                            ) : bikeStockSourceId === '3' ? (
+                              <span className="tag is-danger">
+                                {bikeStockSource}
+                              </span>
                             ) : (
                               <span className="tag is-dark">
                                 {bikeStockSource}
@@ -107,7 +111,7 @@ const OutstandingTable = props => {
                           </div>
                           <span>Rangka: {bikeStockNoRangka}</span>
                           <span>No Mesin: {bikeStockNoMesin}</span>
-                          {bikeStockSourceId === '2' && (
+                          {(bikeStockSourceId === '2' || bikeStockSourceId === '3') && (
                             <span>No Bpkp: {bikeStockBpkpId}</span>
                           )}
                         </div>

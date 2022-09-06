@@ -165,16 +165,10 @@ class OutstandingInvoice extends Component {
         });
 
         setTimeout(() => {
-          console.log(
-            transactionData.outstandingDetail
-              .map(item => item.bikeStockSourceId)
-              .some(value => value === '2')
-          );
-
           this.setState({
             outstandingHasBpkp: transactionData.outstandingDetail
               .map(item => item.bikeStockSourceId)
-              .some(value => value === '2')
+              .some(value => value === '2' || value === '3')
           });
         }, 2000);
 

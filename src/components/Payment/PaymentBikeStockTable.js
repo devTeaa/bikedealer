@@ -36,6 +36,8 @@ const PaymentBikeStockTable = props => {
                       <span className="tag is-warning">Seken</span>
                     ) : item.bikeStockSourceId === '2' ? (
                       <span className="tag is-success">Baru</span>
+                    ) : item.bikeStockSourceId === '3' ? (
+                      <span className="tag is-danger">Baru 2</span>
                     ) : (
                       <span className="tag is-dark">BPKP</span>
                     )}
