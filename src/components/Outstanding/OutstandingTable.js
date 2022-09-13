@@ -127,6 +127,9 @@ const OutstandingTable = props => {
                       Lunas:{' '}
                       {`${outstandingPaymentCount} dari ${outstandingDuration} bulan`}
                     </span>
+                    <span>
+                      Total sisa: Rp {numeral(outstandingAngsuran * (outstandingDuration - outstandingPaymentCount)).format('0,0')}
+                    </span>
                   </div>
                 </td>
 

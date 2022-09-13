@@ -9,6 +9,7 @@ import OutstandingTable from '../../components/Outstanding/OutstandingTable';
 import { handlePaging } from '../../components/Table/TableFootPaging';
 import HorizontalInput from '../../components/Form/HorizontalForm';
 import moment from 'moment';
+import numeral from 'numeral';
 
 class Outstanding extends Component {
   constructor() {
@@ -24,7 +25,8 @@ class Outstanding extends Component {
       // State
       transactionList: [],
       searchCustomer: '',
-      searchBikeStock: ''
+      searchBikeStock: '',
+      totalTransactionValue: 0
     };
 
     this.handleChange = this.handleChange.bind(this);
@@ -130,7 +132,31 @@ class Outstanding extends Component {
             .reduce((a, b) => a + b, 0)
         }));
 
-        this.setState({ totalCount, transactionList });
+        const totalQuery = `
+          query TransactionsConnection($first: Int!, $offset: Int!) {
+            transactionsConnection(first: $first, offset: $offset, isActive: true) {
+              transactions {
+                duration,
+                angsuran,
+                transaction_payment {
+                  duration_paid
+                }
+              }
+            }
+          }
+        `;
+
+        const { transactionsConnection } = await graphQLClient.request(totalQuery, {
+          first: 1000,
+          offset: 0,
+        });
+
+        const totalTransactionValue = transactionsConnection.transactions.map(item => {
+          const totalPaid = item.transaction_payment.map(subItem => subItem.duration_paid).reduce((a, b) => a + b, 0)
+          return item.angsuran * (item.duration - totalPaid)
+        }).reduce((a, b) => a + b)
+
+        this.setState({ totalCount, transactionList, totalTransactionValue });
 
         resolve('Completed');
       } catch (ex) {
@@ -219,7 +245,8 @@ class Outstanding extends Component {
       // State
       transactionList,
       searchCustomer,
-      searchBikeStock
+      searchBikeStock,
+      totalTransactionValue
     } = this.state;
 
     return (
@@ -228,6 +255,8 @@ class Outstanding extends Component {
           <Link className="button is-primary" to="/outstandingForm">
             Form Outstanding
           </Link>
+
+          <span className='m-l-auto'>Total piutang: Rp {numeral(totalTransactionValue).format('0,0')}</span>
         </div>
 
         <form onSubmit={e => this.handleSearch(e)} className="flex flex-g-1">
