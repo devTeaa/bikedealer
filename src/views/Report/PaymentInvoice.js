@@ -2,7 +2,7 @@ import React, { Component } from 'react';
 import moment from 'moment';
 // import _ from 'lodash';
 
-import graphQLClient, { formulaTransactionPaidValue } from '../../config';
+import graphQLClient from '../../config';
 import { ShowError } from '../../components/Message';
 import { HandleError } from '../../components/Error';
 

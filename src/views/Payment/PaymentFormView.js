@@ -36,7 +36,8 @@ class Payment extends Component {
       transactionDurationPaid: 1,
       transactionDetail: [],
       paymentId: 0,
-      completePaymentList: []
+      completePaymentList: [],
+      transactionCreatedDate: ''
     };
 
     this.handleChange = this.handleChange.bind(this);
@@ -122,8 +123,9 @@ class Payment extends Component {
                     paid_value,
                     discount,
                     tambah_hutang,
-                    duration_paid
-                  }
+                    duration_paid,
+                  },
+                  created_date
                 }
               }
             }
@@ -190,7 +192,8 @@ class Payment extends Component {
               listInputDate: moment(parseInt(child.listInputDate, 10)).format(
                 'D MMM YYYY'
               )
-            }))
+            })),
+          transactionCreatedDate: item.created_date
         }))[0];
 
         this.setState({
@@ -350,7 +353,8 @@ class Payment extends Component {
       transactionDiscount,
       transactionDurationPaid,
       transactionTambahHutang,
-      completePaymentList
+      completePaymentList,
+      transactionCreatedDate
     } = this.state;
 
     return (
@@ -364,6 +368,8 @@ class Payment extends Component {
           transactionDurationPaid={transactionDurationPaid}
           transactionTambahHutang={transactionTambahHutang}
           completePaymentList={completePaymentList}
+          transactionCreatedDate={transactionCreatedDate}
+          transactionDetail={transactionDetail}
           handleChange={this.handleChange}
           handleSubmit={this.handleSubmit}
         />

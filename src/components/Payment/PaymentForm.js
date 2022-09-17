@@ -25,6 +25,8 @@ const PaymentForm = props => {
     transactionDurationPaid,
     transactionTambahHutang,
     completePaymentList,
+    transactionCreatedDate,
+    transactionDetail,
     // ====================
     handleChange,
     handleSubmit
@@ -42,7 +44,9 @@ const PaymentForm = props => {
     transactionDueDayDate,
     transactionDurationPaid,
     transactionTambahHutang: numeral(transactionTambahHutang).value(),
-    completePaymentList
+    completePaymentList,
+    transactionCreatedDate,
+    transactionDetail
   });
 
   if (isLoading) {

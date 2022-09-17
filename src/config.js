@@ -38,9 +38,29 @@ const formulaTransactionPaidValue = ({
   transactionDueDayDate,
   transactionDurationPaid,
   transactionTambahHutang,
-  completePaymentList
+  completePaymentList,
+  transactionCreatedDate,
+  transactionDetail
 }) => {
-  const offsetDay = moment().format('DD') - transactionDueDayDate;
+  let bikeStockSourceId = 0
+  let totalPaid = completePaymentList.map(item => item.listDurationPaid).reduce((a, b) => a + b, 1)
+
+  if (transactionDetail && transactionDetail[0]) {
+    bikeStockSourceId = transactionDetail[0].bikeStockSourceId
+  }
+
+  if (bikeStockSourceId === '1') {
+    totalPaid += 1
+  }
+
+  const nextDueDate = moment(parseInt(transactionCreatedDate)).add(totalPaid, 'months')
+  const isFutureDueDate = nextDueDate >= moment()
+
+  let offsetDay = moment().format('DD') - transactionDueDayDate;
+
+  if (isFutureDueDate >= 1) {
+    offsetDay = 0
+  }
 
   let interestValue = 0;
 
