@@ -46,6 +46,7 @@ class Outstanding extends Component {
         const query = `
           query TransactionPaymentsConnection($first: Int!, $offset: Int!) {
             transactionPaymentsConnection(first: $first, offset: $offset, isActive: true) {
+              totalCount
               transactionPayments {
                 id,
                 paid_value,
@@ -175,7 +176,7 @@ class Outstanding extends Component {
         pagingIndex
       });
 
-      await this.populateOutstanding(pagingIndex);
+      await this.populatePayment(pagingIndex);
     } catch (ex) {
       ShowError(HandleError(ex));
     }

@@ -173,7 +173,7 @@ const PaymentTable = props => {
           </tbody>
           <tfoot>
             <tr>
-              <th colSpan="7">
+              <th colSpan="5">
                 <TableFootPaging
                   totalCount={totalCount}
                   pagingCount={pagingCount}
