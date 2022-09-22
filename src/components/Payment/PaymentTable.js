@@ -130,28 +130,28 @@ const PaymentTable = props => {
                     </div>
                   </td>
                   <td>
-                    {!disableEditDelete && (
-                      <React.Fragment>
-                        <Link
-                          type="button"
-                          className="button is-info"
-                          to={`/payment/${item.paymentTransactionId}/${
-                            item.paymentId
-                          }`}
-                        >
-                          <i className="fal fa-search" />
-                        </Link>
-                        <button
-                          type="button"
-                          className="button is-danger"
-                          onClick={() => handleDelete(item)}
-                        >
-                          <i className="fal fa-times" />
-                        </button>
-                      </React.Fragment>
-                    )}
-
                     <div className="flex flex-g-1">
+                      {!disableEditDelete && (
+                        <React.Fragment>
+                          <Link
+                            type="button"
+                            className="button is-info"
+                            to={`/payment/${item.paymentTransactionId}/${
+                              item.paymentId
+                            }`}
+                          >
+                            <i className="fal fa-search" />
+                          </Link>
+                          <button
+                            type="button"
+                            className="button is-danger"
+                            onClick={() => handleDelete(item)}
+                          >
+                            <i className="fal fa-times" />
+                          </button>
+
+                        </React.Fragment>
+                      )}
                       <Link
                         type="button"
                         className="button is-warning"

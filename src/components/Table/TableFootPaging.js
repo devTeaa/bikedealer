@@ -13,7 +13,7 @@ const TableFootPaging = props => {
       aria-label="pagination"
     >
       <a
-        className={pagingIndex === 0 ? 'hidden' : 'pagination-previous'}
+        className={pagingIndex === 0 ? 'hidden' : 'pagination-previous m-r-auto'}
         onClick={() => {
           handlePaging('prev');
         }}
@@ -24,7 +24,7 @@ const TableFootPaging = props => {
       <a
         className={
           (pagingIndex + 1) * pagingCount < totalCount
-            ? 'pagination-next'
+            ? 'pagination-next m-l-auto'
             : 'hidden'
         }
         onClick={() => {
