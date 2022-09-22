@@ -16,6 +16,10 @@ body {
   }
 }
 
+.scrollable-table-div {
+  overflow-x: auto;
+}
+
 /* Custom table header background color */
 .table > thead {
   background-color: #363636;
@@ -41,4 +45,10 @@ body {
 /* Disable resize textarea */
 .textarea {
   resize: none;
+}
+
+@media (min-width: 1200px) {
+  .container {
+    max-width: 100%;
+  }
 }

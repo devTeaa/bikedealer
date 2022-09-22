@@ -1,3 +1,15 @@
+@media (max-width: 600px) {
+  :root {
+    font-size: 12px;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 768px) {
+  :root {
+    font-size: 14px;
+  }
+}
+
 .none {
   display: none;
 }

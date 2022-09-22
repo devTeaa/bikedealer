@@ -29,11 +29,11 @@ function App() {
   return (
     <LoginProvider value={loginState}>
       <BrowserRouter>
-        <div className="App">
+        <>
           <Header routesProps={routes} />
-          <div className="base-container">
-            <SideBar routesProps={routes} />
-            <div className="container">
+          <div className="section">
+            <div className="container flex flex-as-row">
+              <SideBar routesProps={routes} />
               <Message />
               <Switch>
                 {routes.map(item => (
@@ -47,7 +47,7 @@ function App() {
               </Switch>
             </div>
           </div>
-        </div>
+        </>
       </BrowserRouter>
     </LoginProvider>
   );

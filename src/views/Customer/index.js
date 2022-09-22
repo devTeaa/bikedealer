@@ -319,7 +319,7 @@ class Customer extends Component {
     } = this.state;
 
     return (
-      <div className="flex flex-as-column flex-g-1">
+      <div className="flex flex-as-column flex-g-1 scrollable-table-div">
         <CustomerForm
           // Base
           isLoading={isLoading}

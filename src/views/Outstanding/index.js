@@ -1,6 +1,8 @@
 import React, { Component } from 'react';
 import { Link } from 'react-router-dom';
 
+import moment from 'moment';
+import numeral from 'numeral';
 import graphQLClient, { companyAbbr, prependNumbers } from '../../config';
 import { ShowSuccess, ShowError, ShowConfirm } from '../../components/Message';
 import { HandleError } from '../../components/Error';
@@ -8,8 +10,6 @@ import { HandleError } from '../../components/Error';
 import OutstandingTable from '../../components/Outstanding/OutstandingTable';
 import { handlePaging } from '../../components/Table/TableFootPaging';
 import HorizontalInput from '../../components/Form/HorizontalForm';
-import moment from 'moment';
-import numeral from 'numeral';
 
 class Outstanding extends Component {
   constructor() {
@@ -114,7 +114,11 @@ class Outstanding extends Component {
           outstandingDueDayDate: item.due_day_date,
           outstandingCustomerName: item.customer.name,
           outstandingCustomerPhone: item.customer.phone,
-          outstandingInvoiceNumber: `${prependNumbers(item.id)}/${companyAbbr}/${moment(parseInt(item.created_date, 10)).format('MMM/YYYY')}`,
+          outstandingInvoiceNumber: `${prependNumbers(
+            item.id
+          )}/${companyAbbr}/${moment(parseInt(item.created_date, 10)).format(
+            'MMM/YYYY'
+          )}`,
           outstandingDetail: item.transaction_detail.map(child => ({
             bikeStockPlateNumber: child.stock.plate_number,
             bikeStockNoRangka: child.stock.no_rangka,
@@ -146,15 +150,22 @@ class Outstanding extends Component {
           }
         `;
 
-        const { transactionsConnection } = await graphQLClient.request(totalQuery, {
-          first: 1000,
-          offset: 0,
-        });
+        const { transactionsConnection } = await graphQLClient.request(
+          totalQuery,
+          {
+            first: 1000,
+            offset: 0
+          }
+        );
 
-        const totalTransactionValue = transactionsConnection.transactions.map(item => {
-          const totalPaid = item.transaction_payment.map(subItem => subItem.duration_paid).reduce((a, b) => a + b, 0)
-          return item.angsuran * (item.duration - totalPaid)
-        }).reduce((a, b) => a + b)
+        const totalTransactionValue = transactionsConnection.transactions
+          .map(item => {
+            const totalPaid = item.transaction_payment
+              .map(subItem => subItem.duration_paid)
+              .reduce((a, b) => a + b, 0);
+            return item.angsuran * (item.duration - totalPaid);
+          })
+          .reduce((a, b) => a + b);
 
         this.setState({ totalCount, transactionList, totalTransactionValue });
 
@@ -250,13 +261,15 @@ class Outstanding extends Component {
     } = this.state;
 
     return (
-      <div className="flex flex-as-column flex-g-1">
+      <div className="flex flex-as-column flex-g-1 columns scrollable-table-div">
         <div className="flex">
           <Link className="button is-primary" to="/outstandingForm">
             Form Outstanding
           </Link>
 
-          <span className='m-l-auto'>Total piutang: Rp {numeral(totalTransactionValue).format('0,0')}</span>
+          <span className="m-l-auto">
+            Total piutang: Rp {numeral(totalTransactionValue).format('0,0')}
+          </span>
         </div>
 
         <form onSubmit={e => this.handleSearch(e)} className="flex flex-g-1">
@@ -299,20 +312,22 @@ class Outstanding extends Component {
           </button>
         </form>
 
-        <OutstandingTable
-          // Base
-          isLoading={isLoading}
-          totalCount={totalCount}
-          pagingCount={pagingCount}
-          pagingIndex={pagingIndex}
-          // ==========================================
-          // State
-          transactionList={transactionList}
-          // ==========================================
-          // Function
-          handleDelete={this.handleDelete}
-          handlePaging={this.handlePaging}
-        />
+        <div className="scrollable-table-div">
+          <OutstandingTable
+            // Base
+            isLoading={isLoading}
+            totalCount={totalCount}
+            pagingCount={pagingCount}
+            pagingIndex={pagingIndex}
+            // ==========================================
+            // State
+            transactionList={transactionList}
+            // ==========================================
+            // Function
+            handleDelete={this.handleDelete}
+            handlePaging={this.handlePaging}
+          />
+        </div>
       </div>
     );
   }

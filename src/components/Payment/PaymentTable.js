@@ -21,7 +21,7 @@ const PaymentTable = props => {
   const disableEditDelete = parseInt(getCookie('login-state'), 10) !== 1;
 
   return (
-    <div className="flex flex-as-column flex-g-1">
+    <>
       {isLoading ? (
         <Loading />
       ) : (
@@ -91,7 +91,8 @@ const PaymentTable = props => {
                             </div>
                             <span>Rangka: {bikeStockNoRangka}</span>
                             <span>No Mesin: {bikeStockNoMesin}</span>
-                            {(bikeStockSourceId === '2' || bikeStockSourceId === '3') && (
+                            {(bikeStockSourceId === '2' ||
+                              bikeStockSourceId === '3') && (
                               <span>No Bpkp: {bikeStockBpkpId}</span>
                             )}
                           </div>
@@ -149,7 +150,6 @@ const PaymentTable = props => {
                           >
                             <i className="fal fa-times" />
                           </button>
-
                         </React.Fragment>
                       )}
                       <Link
@@ -185,7 +185,7 @@ const PaymentTable = props => {
           </tfoot>
         </table>
       )}
-    </div>
+    </>
   );
 };
 

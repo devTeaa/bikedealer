@@ -1,12 +1,12 @@
 import React, { Component } from 'react';
 import { Link } from 'react-router-dom';
 
+import moment from 'moment';
 import graphQLClient from '../../config';
 import { ShowSuccess, ShowError, ShowConfirm } from '../../components/Message';
 import { HandleError } from '../../components/Error';
 import { handlePaging } from '../../components/Table/TableFootPaging';
 import Loading from '../../components/Loading';
-import moment from 'moment';
 
 class TransactionsDue extends Component {
   constructor() {
@@ -15,7 +15,7 @@ class TransactionsDue extends Component {
     this.state = {
       // Base
       isLoading: false,
-      transactionsDueList: [],
+      transactionsDueList: []
     };
   }
 
@@ -85,9 +85,9 @@ class TransactionsDue extends Component {
       isLoading,
       // ==========================================
       // State
-      transactionsDueList,
+      transactionsDueList
     } = this.state;
-    
+
     return (
       <div className="flex flex-as-column flex-g-1">
         {isLoading ? (
@@ -111,13 +111,21 @@ class TransactionsDue extends Component {
                 transactionsDueList.map(item => (
                   <tr key={item.id}>
                     <td>{item.id}</td>
-                    <td>({item.customerId}) {item.name}</td>
+                    <td>
+                      ({item.customerId}) {item.name}
+                    </td>
                     <td>{item.duration}</td>
                     <td>{item.dueDayDate}</td>
-                    <td>{moment(parseInt(item.createdDate)).format('D MMM YYYY')}</td>
+                    <td>
+                      {moment(parseInt(item.createdDate)).format('D MMM YYYY')}
+                    </td>
                     <td>{item.paymentCount}</td>
                     <td>{item.paymentLeft}</td>
-                    <td>{moment(parseInt(item.predictEndDate)).format('D MMM YYYY')}</td>
+                    <td>
+                      {moment(parseInt(item.predictEndDate)).format(
+                        'D MMM YYYY'
+                      )}
+                    </td>
                   </tr>
                 ))
               ) : (

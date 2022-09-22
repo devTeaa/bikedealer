@@ -197,7 +197,7 @@ class Outstanding extends Component {
     } = this.state;
 
     return (
-      <div className="flex flex-as-column flex-g-1">
+      <div className="flex flex-as-column flex-g-1 columns scrollable-table-div">
         <PaymentTable
           isLoading={isLoading}
           totalCount={totalCount}

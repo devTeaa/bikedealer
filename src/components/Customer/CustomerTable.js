@@ -44,77 +44,79 @@ const CustomerTable = props => {
       {isLoading ? (
         <Loading />
       ) : (
-        <table className="table table-with-action is-fullwidth">
-          <thead>
-            <tr>
-              <th>No KTP</th>
-              <th>Nama</th>
-              <th>Alamat</th>
-              <th>No Hp</th>
-              <th>KK</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-          <tbody>
-            {customerList.length > 0 ? (
-              customerList.map(item => (
-                <tr key={item.customerId}>
-                  <td>{item.customerIdentityNumber}</td>
-                  <td>
-                    <div className="flex flex-as-column">
-                      <span>{item.customerName}</span>
-                      {item.customerComment && (
-                        <span>({item.customerComment})</span>
-                      )}
-                    </div>
-                  </td>
-                  <td>{item.customerAddress}</td>
-                  <td>{item.customerPhone}</td>
-                  <td>{item.customerKK}</td>
-                  <td>
-                    <div className="flex flex-g-1">
-                      {!disableEdit && (
-                        <button
-                          type="button"
-                          className="button is-info"
-                          onClick={() => bindCustomer(item)}
-                        >
-                          <i className="fal fa-pencil-alt" />
-                        </button>
-                      )}
-
-                      {!disableDelete && (
-                        <button
-                          type="button"
-                          className="button is-danger"
-                          onClick={() => handleDelete(item)}
-                        >
-                          <i className="fal fa-times" />
-                        </button>
-                      )}
-                    </div>
-                  </td>
-                </tr>
-              ))
-            ) : (
+        <div className="scrollable-table-div">
+          <table className="table table-with-action is-fullwidth">
+            <thead>
               <tr>
-                <td colSpan="6">No Data</td>
+                <th>No KTP</th>
+                <th>Nama</th>
+                <th>Alamat</th>
+                <th>No Hp</th>
+                <th>KK</th>
+                <th>Action</th>
               </tr>
-            )}
-          </tbody>
-          <tfoot>
-            <tr>
-              <th colSpan="6">
-                <TableFootPaging
-                  totalCount={totalCount}
-                  pagingCount={pagingCount}
-                  pagingIndex={pagingIndex}
-                  handlePaging={handlePaging}
-                />
-              </th>
-            </tr>
-          </tfoot>
-        </table>
+            </thead>
+            <tbody>
+              {customerList.length > 0 ? (
+                customerList.map(item => (
+                  <tr key={item.customerId}>
+                    <td>{item.customerIdentityNumber}</td>
+                    <td>
+                      <div className="flex flex-as-column">
+                        <span>{item.customerName}</span>
+                        {item.customerComment && (
+                          <span>({item.customerComment})</span>
+                        )}
+                      </div>
+                    </td>
+                    <td>{item.customerAddress}</td>
+                    <td>{item.customerPhone}</td>
+                    <td>{item.customerKK}</td>
+                    <td>
+                      <div className="flex flex-g-1">
+                        {!disableEdit && (
+                          <button
+                            type="button"
+                            className="button is-info"
+                            onClick={() => bindCustomer(item)}
+                          >
+                            <i className="fal fa-pencil-alt" />
+                          </button>
+                        )}
+
+                        {!disableDelete && (
+                          <button
+                            type="button"
+                            className="button is-danger"
+                            onClick={() => handleDelete(item)}
+                          >
+                            <i className="fal fa-times" />
+                          </button>
+                        )}
+                      </div>
+                    </td>
+                  </tr>
+                ))
+              ) : (
+                <tr>
+                  <td colSpan="6">No Data</td>
+                </tr>
+              )}
+            </tbody>
+            <tfoot>
+              <tr>
+                <th colSpan="6">
+                  <TableFootPaging
+                    totalCount={totalCount}
+                    pagingCount={pagingCount}
+                    pagingIndex={pagingIndex}
+                    handlePaging={handlePaging}
+                  />
+                </th>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
       )}
     </React.Fragment>
   );
