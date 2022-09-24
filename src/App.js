@@ -32,19 +32,22 @@ function App() {
         <>
           <Header routesProps={routes} />
           <div className="section">
-            <div className="container flex flex-as-row">
+            <div className="container columns">
               <SideBar routesProps={routes} />
               <Message />
-              <Switch>
-                {routes.map(item => (
-                  <Route
-                    key={item.url}
-                    path={item.url}
-                    exact
-                    component={item.component}
-                  />
-                ))}
-              </Switch>
+              <div className='column'>
+                <Switch>
+                  {routes.map(item => (
+                  
+                      <Route
+                        key={item.url}
+                        path={item.url}
+                        exact
+                        component={item.component}
+                      />
+                  ))}
+                </Switch>
+              </div>
             </div>
           </div>
         </>

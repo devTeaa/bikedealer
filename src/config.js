@@ -93,9 +93,11 @@ const formulaTransactionPaidValue = ({
     .map((item, index) => [item, index + 1])
     .find(item => parseInt(item[0].listId, 10) === parseInt(paymentId, 10));
 
-  if (foundData) {
-    angsuranKe = foundData[1];
-  }
+  angsuranKe = completePaymentList.map(item => item.listDurationPaid).reduce((a, b) => a + b)
+
+  // if (foundData) {
+  //   angsuranKe = foundData[1];
+  // }
 
   return {
     offsetDay,
@@ -103,7 +105,7 @@ const formulaTransactionPaidValue = ({
     angsuranKe,
     transactionPaidValue,
     totalTambahHutang,
-    totalAngsuran
+    totalAngsuran,
   };
 };
 
