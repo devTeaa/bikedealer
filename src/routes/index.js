@@ -12,6 +12,7 @@ import VendorBrand from '../views/VendorBrand';
 import OutstandingInvoice from '../views/Report/OutstandingInvoice';
 import PaymentInvoice from '../views/Report/PaymentInvoice';
 import TransactionsDue from '../views/TransactionsDue';
+import MonthlyReport from '../views/Report/MonthlyReport';
 
 const Master = 'Master';
 const Transaction = 'Transaction';
@@ -145,7 +146,16 @@ const routes = [
     menuLabel: Transaction,
     menuIcon: 'fal fa-calendar-exclamation',
     level: 2
-  }
+  },
+  {
+    url: '/reports',
+    name: 'Reports',
+    component: MonthlyReport,
+    showOnHeader: true,
+    menuLabel: Transaction,
+    menuIcon: 'fal fa-table',
+    level: 1
+  },
 ];
 
 export default routes;
