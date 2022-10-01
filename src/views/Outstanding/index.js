@@ -58,6 +58,7 @@ class Outstanding extends Component {
               totalCount,
               transactions {
                 id,
+                invoice_id,
                 duration,
                 angsuran,
                 due_day_date,
@@ -109,13 +110,14 @@ class Outstanding extends Component {
 
         const transactionList = transactions.map(item => ({
           outstandingId: item.id,
+          outstandingInvoiceId: item.invoice_id,
           outstandingDuration: item.duration,
           outstandingAngsuran: item.angsuran,
           outstandingDueDayDate: item.due_day_date,
           outstandingCustomerName: item.customer.name,
           outstandingCustomerPhone: item.customer.phone,
           outstandingInvoiceNumber: `${prependNumbers(
-            item.id
+            item.invoice_id
           )}/${companyAbbr}/${moment(parseInt(item.created_date, 10)).format(
             'MMM/YYYY'
           )}`,

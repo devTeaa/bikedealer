@@ -75,6 +75,7 @@ class OutstandingInvoice extends Component {
               ) {
                 transactions {
                   id,
+                  invoice_id,
                   duration,
                   angsuran,
                   due_day_date,
@@ -137,6 +138,7 @@ class OutstandingInvoice extends Component {
 
         const transactionData = transactions.map(item => ({
           outstandingId: item.id,
+          outstandingInvoiceId: item.invoice_id,
           outstandingCustomer,
           outstandingDuration: item.duration,
           outstandingDueDate: item.due_day_date,
@@ -188,6 +190,7 @@ class OutstandingInvoice extends Component {
       outstandingCustomer,
       // ====================
       outstandingId,
+      outstandingInvoiceId,
       outstandingDetail,
       outstandingDuration,
       outstandingAngsuran,
@@ -203,6 +206,7 @@ class OutstandingInvoice extends Component {
           <InvoiceOutstandingPrint
             isLoading={isLoading}
             outstandingId={outstandingId}
+            outstandingInvoiceId={outstandingInvoiceId}
             outstandingCustomer={outstandingCustomer}
             outstandingDuration={outstandingDuration}
             outstandingAngsuran={outstandingAngsuran}

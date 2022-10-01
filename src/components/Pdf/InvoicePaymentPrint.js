@@ -16,11 +16,13 @@ const invoiceOutstandingPrint = props => {
     transactionCustomer: { customerName, customerIdentityNumber },
     transactionHeader: {
       transactionId,
+      transactionInvoiceId,
       transactionDuration,
       transactionAngsuran,
       transactionDueDayDate
     },
     outstandingDetail,
+    transactionPaymentInvoiceId,
     transactionDiscount,
     transactionDurationPaid,
     transactionTambahHutang,
@@ -77,8 +79,8 @@ const invoiceOutstandingPrint = props => {
     );
 
     doc.text(
-      `${prependNumbers(transactionId)}/${prependNumbers(
-        paymentId
+      `${prependNumbers(
+        transactionPaymentInvoiceId
       )}/${companyAbbr}/${invoiceCreatedDate.format('MMM/YYYY')}`,
       155,
       10

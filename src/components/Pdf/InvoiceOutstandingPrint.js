@@ -9,6 +9,7 @@ import { companyAbbr, prependNumbers } from '../../config';
 const invoiceOutstandingPrint = props => {
   const {
     outstandingId,
+    outstandingInvoiceId,
     outstandingCustomer,
     outstandingDuration,
     outstandingAngsuran,
@@ -51,7 +52,7 @@ const invoiceOutstandingPrint = props => {
 
     doc.text(
       `${prependNumbers(
-        outstandingId
+        outstandingInvoiceId
       )}/${companyAbbr}/${invoiceCreatedDate.format('MMM/YYYY')}`,
       160,
       10

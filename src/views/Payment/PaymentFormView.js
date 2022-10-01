@@ -31,6 +31,7 @@ class Payment extends Component {
         transactionInitialPayment: '',
         transactionDueDayDate: ''
       },
+      transactionPaymentInvoiceId: 0,
       transactionDiscount: 0,
       transactionTambahHutang: 0,
       transactionDurationPaid: 1,
@@ -84,6 +85,7 @@ class Payment extends Component {
               ) {
                 transactions {
                   id,
+                  invoice_id,
                   duration,
                   angsuran,
                   due_day_date,
@@ -159,6 +161,7 @@ class Payment extends Component {
           transactionCustomer,
           transactionHeader: {
             transactionId: item.id,
+            transactionInvoiceId: item.invoice_id,
             transactionDuration: item.duration,
             transactionAngsuran: item.angsuran,
             transactionInitialPayment: item.initial_payment,
@@ -215,6 +218,7 @@ class Payment extends Component {
             transactionPaymentsConnection(first: $first, offset: $offset, isActive: true) {
               transactionPayments {
                 id,
+                payment_invoice_id,
                 paid_value,
                 discount,
                 duration_paid,
@@ -235,6 +239,7 @@ class Payment extends Component {
         });
 
         this.setState({
+          transactionPaymentInvoiceId: transactionPayments[0].payment_invoice_id,
           transactionDiscount: transactionPayments[0].discount,
           transactionTambahHutang: transactionPayments[0].tambah_hutang,
           transactionDurationPaid: transactionPayments[0].duration_paid
