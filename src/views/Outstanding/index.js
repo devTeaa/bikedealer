@@ -121,6 +121,7 @@ class Outstanding extends Component {
           )}/${companyAbbr}/${moment(parseInt(item.created_date, 10)).format(
             'MMM/YYYY'
           )}`,
+          outstandingCreatedDate: `${moment(parseInt(item.created_date, 10)).format('DD/MMM/YYYY')}`,
           outstandingDetail: item.transaction_detail.map(child => ({
             bikeStockPlateNumber: child.stock.plate_number,
             bikeStockNoRangka: child.stock.no_rangka,
