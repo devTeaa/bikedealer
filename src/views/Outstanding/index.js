@@ -33,6 +33,7 @@ class Outstanding extends Component {
     this.handleDelete = this.handleDelete.bind(this);
     this.handlePaging = this.handlePaging.bind(this);
     this.handleSearch = this.handleSearch.bind(this);
+    this.handleCancel = this.handleCancel.bind(this);
   }
 
   async componentDidMount() {
@@ -61,15 +62,20 @@ class Outstanding extends Component {
                 invoice_id,
                 duration,
                 angsuran,
+                initial_payment,
                 due_day_date,
                 created_date,
+                status,
                 customer {
+                  id,
                   name,
                   phone
                 },
                 transaction_detail {
                   id,
+                  otr,
                   stock {
+                    id,
                     plate_number,
                     no_rangka,
                     no_mesin,
@@ -113,9 +119,12 @@ class Outstanding extends Component {
           outstandingInvoiceId: item.invoice_id,
           outstandingDuration: item.duration,
           outstandingAngsuran: item.angsuran,
+          outstandingInitialPayment: item.initial_payment,
           outstandingDueDayDate: item.due_day_date,
+          outstandingCustomerId: item.customer.id,
           outstandingCustomerName: item.customer.name,
           outstandingCustomerPhone: item.customer.phone,
+          outstandingStatus: item.status,
           outstandingInvoiceNumber: `${prependNumbers(
             item.invoice_id
           )}/${companyAbbr}/${moment(parseInt(item.created_date, 10)).format(
@@ -123,6 +132,8 @@ class Outstanding extends Component {
           )}`,
           outstandingCreatedDate: `${moment(parseInt(item.created_date, 10)).format('DD/MMM/YYYY')}`,
           outstandingDetail: item.transaction_detail.map(child => ({
+            bikeStockOTR: child.otr,
+            bikeStockId: child.stock.id,
             bikeStockPlateNumber: child.stock.plate_number,
             bikeStockNoRangka: child.stock.no_rangka,
             bikeStockNoMesin: child.stock.no_mesin,
@@ -201,6 +212,60 @@ class Outstanding extends Component {
 
         ShowSuccess('Berhasil menghapus data');
         this.setState({ ...data });
+      } catch (ex) {
+        ShowError(HandleError(ex));
+      }
+
+      this.setState({ isLoading: false });
+    }
+  }
+
+  async handleCancel(data) {
+    const isConfirm = await ShowConfirm('Apakah anda yakin ingin mengretur?');
+    if (isConfirm) {
+      this.setState({ isLoading: true });
+
+      try {
+        const query = `
+          mutation UpdateTransaction(
+            $outstandingId: ID!, 
+            $outstandingCustomerId: ID!, 
+            $outstandingDuration: Int!, 
+            $outstandingAngsuran: Int!, 
+            $outstandingDueDate: Int!, 
+            $outstandingInitialPayment: Int!, 
+            $outstandingDetail: [TransactionDetailInput!]
+          ) {
+            updateTransaction(
+              id: $outstandingId, 
+              customerId: $outstandingCustomerId,
+              duration: $outstandingDuration, 
+              angsuran: $outstandingAngsuran, 
+              dueDayDate: $outstandingDueDate,
+              initialPayment: $outstandingInitialPayment, 
+              transactionDetail: $outstandingDetail,
+              status: "CANCELED"
+            ) { id }
+          }
+        `;
+
+        await graphQLClient.request(query, {
+          outstandingId: parseInt(data.outstandingId), 
+          outstandingCustomerId: parseInt(data.outstandingCustomerId), 
+          outstandingDuration: data.outstandingDuration, 
+          outstandingAngsuran: data.outstandingAngsuran, 
+          outstandingDueDate: data.outstandingDueDayDate, 
+          outstandingInitialPayment: data.outstandingInitialPayment, 
+          outstandingDetail: data.outstandingDetail.map(item => ({
+            transaction_id: parseInt(data.outstandingId, 10),
+            stock_id: parseInt(item.bikeStockId, 10),
+            otr: numeral(item.bikeStockOTR).value()
+          }))
+        })
+
+        await this.populateOutstanding();
+
+        ShowSuccess('Berhasil mengretur data');
       } catch (ex) {
         ShowError(HandleError(ex));
       }
@@ -329,6 +394,7 @@ class Outstanding extends Component {
             // Function
             handleDelete={this.handleDelete}
             handlePaging={this.handlePaging}
+            handleCancel={this.handleCancel}
           />
         </div>
       </div>

@@ -19,7 +19,8 @@ const OutstandingTable = props => {
     // ==========================================
     // Function
     handlePaging,
-    handleDelete
+    handleDelete,
+    handleCancel
   } = props;
 
   if (isLoading) return <Loading />;
@@ -51,7 +52,8 @@ const OutstandingTable = props => {
               outstandingPaymentCount,
               outstandingDuration,
               outstandingInvoiceNumber,
-              outstandingCreatedDate
+              outstandingCreatedDate,
+              outstandingStatus
             } = item;
 
             return (
@@ -114,6 +116,11 @@ const OutstandingTable = props => {
                                 {bikeStockSource}
                               </span>
                             )}
+                            {
+                              outstandingStatus === "CANCELED" && <span className="tag is-info m-l-1">
+                                RETUR
+                              </span>
+                            }
                           </div>
                           <span>Rangka: {bikeStockNoRangka}</span>
                           <span>No Mesin: {bikeStockNoMesin}</span>
@@ -152,13 +159,16 @@ const OutstandingTable = props => {
                         <i className="fal fa-search" />
                       </Link>
                     )}
-                    <Link
-                      type="button"
-                      className="button is-success"
-                      to={`/payment/${outstandingId}`}
-                    >
-                      <i className="fal fa-comment-dollar" />
-                    </Link>
+                    {
+                      outstandingStatus !== "CANCELED" &&
+                      <Link
+                        type="button"
+                        className="button is-success"
+                        to={`/payment/${outstandingId}`}
+                      >
+                        <i className="fal fa-comment-dollar" />
+                      </Link>
+                    }
                     {!disableEditDelete && (
                       <button
                         type="button"
@@ -166,6 +176,15 @@ const OutstandingTable = props => {
                         onClick={() => handleDelete(item)}
                       >
                         <i className="fal fa-times" />
+                      </button>
+                    )}
+                    {!disableEditDelete && outstandingStatus !== "CANCELED" && (
+                      <button
+                        type="button"
+                        className="button is-link"
+                        onClick={() => handleCancel(item)}
+                      >
+                        <i className="fal fa-undo" />
                       </button>
                     )}
                     <Link
