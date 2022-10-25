@@ -32,7 +32,7 @@ const CompletePaymentListTable = props => {
             <tr key={item.listId}>
               <td>{item.listId}</td>
               <td>
-                {moment(parseInt(item.listInputDate, 10)).format('D MMM YYYY')}
+                {item.listInputDate}
               </td>
               <td>Rp{numeral(item.listTambahHutang).format('0,0')}</td>
             </tr>

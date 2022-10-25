@@ -88,7 +88,7 @@ const invoiceOutstandingPrint = props => {
 
       doc.text(`Untuk pembayaran:`, 12, 70 + index * 18);
       doc.text(
-        `Uang muka 1 unit motor Honda scoopy stylish`,
+        `Uang muka 1 unit motor ${item.bikeStockVendor} ${item.bikeStockBrand}`,
         66,
         70 + index * 18
       );
