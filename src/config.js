@@ -49,9 +49,9 @@ const formulaTransactionPaidValue = ({
     bikeStockSourceId = transactionDetail[0].bikeStockSourceId
   }
 
-  if (bikeStockSourceId === '1') {
-    totalPaid += 1
-  }
+  // if (bikeStockSourceId === '2') {
+  //   totalPaid += 1
+  // }
 
   const nextDueDate = moment(parseInt(transactionCreatedDate)).add(totalPaid, 'months')
   const isFutureDueDate = nextDueDate >= moment()

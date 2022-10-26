@@ -47,7 +47,9 @@ class TransactionsDue extends Component {
                   payment_count,
                   payment_left,
                   next_pay_date,
-                  predict_end_date
+                  predict_end_date,
+                  source_id,
+                  source_description
                 },
               }
             }
@@ -67,7 +69,9 @@ class TransactionsDue extends Component {
           paymentCount: item.payment_count,
           paymentLeft: item.payment_left,
           nextPayDate: item.next_pay_date,
-          predictEndDate: item.predict_end_date
+          predictEndDate: item.predict_end_date,
+          sourceId: item.source_id,
+          sourceDescription: item.source_description
         }));
 
         this.setState({ transactionsDueList });
@@ -112,7 +116,26 @@ class TransactionsDue extends Component {
                   <tr key={item.id}>
                     <td>{item.id}</td>
                     <td>
-                      ({item.customerId}) {item.name}
+                      <div>
+                        <span>({item.customerId}) {item.name}</span><br/>
+                        {item.sourceId === 1 ? (
+                          <span className="tag is-warning">
+                            {item.sourceDescription}
+                          </span>
+                        ) : item.sourceId === 2 ? (
+                          <span className="tag is-success">
+                            {item.sourceDescription}
+                          </span>
+                        ) : item.sourceId === 3 ? (
+                          <span className="tag is-danger">
+                            {item.sourceDescription}
+                          </span>
+                        ) : (
+                          <span className="tag is-dark">
+                            {item.sourceDescription}
+                          </span>
+                        )}
+                      </div>
                     </td>
                     <td>{item.duration}</td>
                     <td>{item.dueDayDate}</td>
