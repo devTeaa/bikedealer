@@ -28,6 +28,7 @@ const invoiceOutstandingPrint = props => {
     transactionTambahHutang,
     completePaymentList,
     transactionCreatedDate,
+    transactionPaymentDate
   } = props;
 
   const { transactionPaidValue, angsuranKe } = formulaTransactionPaidValue({
@@ -39,7 +40,8 @@ const invoiceOutstandingPrint = props => {
     transactionTambahHutang,
     completePaymentList,
     transactionCreatedDate,
-    transactionDetail: outstandingDetail
+    transactionDetail: outstandingDetail,
+    transactionPaymentDate
   });
 
   // eslint-disable-next-line new-cap

@@ -35,6 +35,7 @@ class Payment extends Component {
       transactionDiscount: 0,
       transactionTambahHutang: 0,
       transactionDurationPaid: 1,
+      transactionPaymentDate: 0,
       transactionDetail: [],
       paymentId: 0,
       completePaymentList: [],
@@ -223,6 +224,7 @@ class Payment extends Component {
                 discount,
                 duration_paid,
                 tambah_hutang,
+                created_date
               }
             }
           }
@@ -242,7 +244,8 @@ class Payment extends Component {
           transactionPaymentInvoiceId: transactionPayments[0].payment_invoice_id,
           transactionDiscount: transactionPayments[0].discount,
           transactionTambahHutang: transactionPayments[0].tambah_hutang,
-          transactionDurationPaid: transactionPayments[0].duration_paid
+          transactionDurationPaid: transactionPayments[0].duration_paid,
+          transactionPaymentDate: transactionPayments[0].created_date
         });
 
         resolve('Completed');
@@ -359,7 +362,8 @@ class Payment extends Component {
       transactionDurationPaid,
       transactionTambahHutang,
       completePaymentList,
-      transactionCreatedDate
+      transactionCreatedDate,
+      transactionPaymentDate
     } = this.state;
 
     return (
@@ -375,6 +379,7 @@ class Payment extends Component {
           completePaymentList={completePaymentList}
           transactionCreatedDate={transactionCreatedDate}
           transactionDetail={transactionDetail}
+          transactionPaymentDate={transactionPaymentDate}
           handleChange={this.handleChange}
           handleSubmit={this.handleSubmit}
         />

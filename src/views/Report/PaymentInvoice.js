@@ -35,7 +35,8 @@ class Payment extends Component {
       transactionDetail: [],
       paymentId: 0,
       completePaymentList: [],
-      transactionCreatedDate: 0
+      transactionCreatedDate: 0,
+      transactionPaymentDate: 0
     };
   }
 
@@ -203,6 +204,7 @@ class Payment extends Component {
                 discount,
                 duration_paid,
                 tambah_hutang,
+                created_date
               }
             }
           }
@@ -224,7 +226,8 @@ class Payment extends Component {
           transactionPaymentInvoiceId: transactionPayments[0].payment_invoice_id,
           transactionDiscount: transactionPayments[0].discount,
           transactionTambahHutang: transactionPayments[0].tambah_hutang,
-          transactionDurationPaid: transactionPayments[0].duration_paid
+          transactionDurationPaid: transactionPayments[0].duration_paid,
+          transactionPaymentDate: transactionPayments[0].created_date
         });
 
         // const {
@@ -263,7 +266,8 @@ class Payment extends Component {
       transactionDurationPaid,
       transactionTambahHutang,
       completePaymentList,
-      transactionCreatedDate
+      transactionCreatedDate,
+      transactionPaymentDate
     } = this.state;
 
     return (
@@ -281,6 +285,7 @@ class Payment extends Component {
             transactionTambahHutang={transactionTambahHutang}
             completePaymentList={completePaymentList}
             transactionCreatedDate={transactionCreatedDate}
+            transactionPaymentDate={transactionPaymentDate}
           />
         )}
       </React.Fragment>
