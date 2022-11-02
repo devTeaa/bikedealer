@@ -55,9 +55,19 @@ const formulaTransactionPaidValue = ({
   // }
 
   const nextDueDate = moment(parseInt(transactionCreatedDate)).add(totalPaid, 'months')
+
+  if (bikeStockSourceId === '2' || bikeStockSourceId === 2) {
+    nextDueDate.add('month', 1)
+  }
+
+  nextDueDate.date(transactionDueDayDate).set({hour:0,minute:0,second:0,millisecond:0})
+
   const isFutureDueDate = nextDueDate >= moment()
 
-  let offsetDay = moment(parseInt(transactionPaymentDate)).format('DD') - transactionDueDayDate;
+  // let offsetDay = moment(parseInt(transactionPaymentDate)).format('DD') - transactionDueDayDate;
+  const currentDate = moment().set({hour:0,minute:0,second:0,millisecond:0})
+
+  let offsetDay = moment.duration(currentDate.diff(nextDueDate)).asDays()
 
   if (isFutureDueDate >= 1) {
     offsetDay = 0
