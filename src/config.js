@@ -44,7 +44,7 @@ const formulaTransactionPaidValue = ({
   transactionPaymentDate
 }) => {
   let bikeStockSourceId = 0
-  let totalPaid = completePaymentList.map(item => item.listDurationPaid).reduce((a, b) => a + b, 1)
+  let totalPaid = completePaymentList.map(item => item.listDurationPaid).reduce((a, b) => a + b, 0)
 
   if (transactionDetail && transactionDetail[0]) {
     bikeStockSourceId = transactionDetail[0].bikeStockSourceId
