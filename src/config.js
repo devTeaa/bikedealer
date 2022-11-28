@@ -43,34 +43,45 @@ const formulaTransactionPaidValue = ({
   transactionDetail,
   transactionPaymentDate
 }) => {
-  let bikeStockSourceId = 0
-  let totalPaid = completePaymentList.map(item => item.listDurationPaid).reduce((a, b) => a + b, 0)
+  let bikeStockSourceId = 0;
+  const totalPaid = completePaymentList
+    .map(item => item.listDurationPaid)
+    .reduce((a, b) => a + b, 0);
 
   if (transactionDetail && transactionDetail[0]) {
-    bikeStockSourceId = transactionDetail[0].bikeStockSourceId
+    bikeStockSourceId = transactionDetail[0].bikeStockSourceId;
   }
 
   // if (bikeStockSourceId === '2') {
   //   totalPaid += 1
   // }
 
-  const nextDueDate = moment(parseInt(transactionCreatedDate)).add(totalPaid, 'months')
+  const nextDueDate = moment(parseInt(transactionCreatedDate))
+    .add(totalPaid, 'months')
+    .add(1, 'month');
 
   if (bikeStockSourceId === '2' || bikeStockSourceId === 2) {
-    nextDueDate.add('month', 1)
+    nextDueDate.add('month', 1);
   }
 
-  nextDueDate.date(transactionDueDayDate).set({hour:0,minute:0,second:0,millisecond:0})
+  nextDueDate
+    .date(transactionDueDayDate)
+    .set({ hour: 0, minute: 0, second: 0, millisecond: 0 });
 
-  const isFutureDueDate = nextDueDate >= moment()
+  const isFutureDueDate = nextDueDate >= moment();
 
   // let offsetDay = moment(parseInt(transactionPaymentDate)).format('DD') - transactionDueDayDate;
-  const currentDate = moment().set({hour:0,minute:0,second:0,millisecond:0})
+  const currentDate = moment().set({
+    hour: 0,
+    minute: 0,
+    second: 0,
+    millisecond: 0
+  });
 
-  let offsetDay = moment.duration(currentDate.diff(nextDueDate)).asDays()
+  let offsetDay = moment.duration(currentDate.diff(nextDueDate)).asDays();
 
   if (isFutureDueDate >= 1) {
-    offsetDay = 0
+    offsetDay = 0;
   }
 
   let interestValue = 0;
@@ -104,7 +115,9 @@ const formulaTransactionPaidValue = ({
     .map((item, index) => [item, index + 1])
     .find(item => parseInt(item[0].listId, 10) === parseInt(paymentId, 10));
 
-  angsuranKe = completePaymentList.map(item => item.listDurationPaid).reduce((a, b) => a + b, 0)
+  angsuranKe = completePaymentList
+    .map(item => item.listDurationPaid)
+    .reduce((a, b) => a + b, 0);
 
   // if (foundData) {
   //   angsuranKe = foundData[1];
@@ -116,7 +129,7 @@ const formulaTransactionPaidValue = ({
     angsuranKe,
     transactionPaidValue,
     totalTambahHutang,
-    totalAngsuran,
+    totalAngsuran
   };
 };
 
