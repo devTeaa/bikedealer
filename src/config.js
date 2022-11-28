@@ -60,9 +60,9 @@ const formulaTransactionPaidValue = ({
     .add(totalPaid, 'months')
     .add(1, 'month');
 
-  if (bikeStockSourceId === '2' || bikeStockSourceId === 2) {
-    nextDueDate.add('month', 1);
-  }
+  // if (bikeStockSourceId === '2' || bikeStockSourceId === 2) {
+  //   nextDueDate.add('month', 1);
+  // }
 
   nextDueDate
     .date(transactionDueDayDate)

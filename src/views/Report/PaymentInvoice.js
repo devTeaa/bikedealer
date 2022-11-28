@@ -195,8 +195,8 @@ class Payment extends Component {
     return new Promise(async (resolve, reject) => {
       try {
         const query = `
-          query TransactionPaymentsConnection($first: Int!, $offset: Int!) {
-            transactionPaymentsConnection(first: $first, offset: $offset, isActive: true) {
+          query TransactionPaymentsConnection($first: Int!, $offset: Int!, $filter: PaymentFilterInputType) {
+            transactionPaymentsConnection(first: $first, offset: $offset, isActive: true, filter: $filter) {
               transactionPayments {
                 id,
                 payment_invoice_id,
