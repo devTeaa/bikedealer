@@ -38,7 +38,9 @@ const invoiceOutstandingPrint = props => {
     transactionDueDayDate,
     transactionDurationPaid,
     transactionTambahHutang,
-    completePaymentList,
+    completePaymentList: completePaymentList.filter(
+      item => item.listId !== paymentId
+    ),
     transactionCreatedDate,
     transactionDetail: outstandingDetail,
     transactionPaymentDate
@@ -75,7 +77,8 @@ const invoiceOutstandingPrint = props => {
 
     const invoiceCreatedDate = moment(
       parseInt(
-        completePaymentList.find(item => item.listId === paymentId).listInputDate,
+        completePaymentList.find(item => item.listId === paymentId)
+          .listInputDate,
         10
       )
     );
