@@ -31,7 +31,7 @@ const invoiceOutstandingPrint = props => {
     transactionPaymentDate
   } = props;
 
-  const { transactionPaidValue, angsuranKe } = formulaTransactionPaidValue({
+  const { transactionPaidValue } = formulaTransactionPaidValue({
     paymentId,
     transactionAngsuran,
     transactionDiscount,
@@ -45,6 +45,10 @@ const invoiceOutstandingPrint = props => {
     transactionDetail: outstandingDetail,
     transactionPaymentDate
   });
+
+  const angsuranKe = completePaymentList
+    .map(item => item.listDurationPaid)
+    .reduce((a, b) => a + b, 0);
 
   // eslint-disable-next-line new-cap
   const doc = new jsPDF('l', 'mm', 'a5');
