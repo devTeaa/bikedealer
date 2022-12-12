@@ -123,6 +123,11 @@ const invoiceOutstandingPrint = props => {
     doc.text(`Jumlah:`, 12, 105);
     doc.text(`Rp${numeral(transactionPaidValue).format('0,0')}`, 66, 105);
 
+    if (transactionTambahHutang) {
+      doc.text(`Denda:`, 12, 111);
+      doc.text(`Rp${numeral(transactionTambahHutang).format('0,0')}`, 66, 111);
+    }
+
     doc.text(
       `Tanjungpinang, ${invoiceCreatedDate.format('D MMM YYYY')}`,
       135,

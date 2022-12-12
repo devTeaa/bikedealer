@@ -71,12 +71,21 @@ const formulaTransactionPaidValue = ({
   const isFutureDueDate = nextDueDate >= moment();
 
   // let offsetDay = moment(parseInt(transactionPaymentDate)).format('DD') - transactionDueDayDate;
-  const currentDate = moment().set({
+  let currentDate = moment().set({
     hour: 0,
     minute: 0,
     second: 0,
     millisecond: 0
   });
+
+  if (transactionPaymentDate) {
+    currentDate = moment(parseInt(transactionPaymentDate)).set({
+      hour: 0,
+      minute: 0,
+      second: 0,
+      millisecond: 0
+    });
+  }
 
   let offsetDay = moment.duration(currentDate.diff(nextDueDate)).asDays();
 
