@@ -47,6 +47,7 @@ const invoiceOutstandingPrint = props => {
   });
 
   const angsuranKe = completePaymentList
+    .filter(item => item.listId !== paymentId)
     .map(item => item.listDurationPaid)
     .reduce((a, b) => a + b, 0);
 
@@ -104,20 +105,28 @@ const invoiceOutstandingPrint = props => {
 
     doc.text(`Untuk pembayaran:`, 12, 70);
 
+    const currentAngsuranKe = completePaymentList.find(
+      item => item.listId === paymentId
+    ).listDurationPaid;
+
+    const angsuranText = Array.from(Array(currentAngsuranKe).keys())
+      .map(value => prependNumbers(angsuranKe + value + 1, 2))
+      .join(', ')
+      .replace(/, ([^,]*)$/, ', dan $1');
+
+    const JTO = (transactionDueDayDate + 5) % 30;
     doc.text(
-      `Angsuran ke ${prependNumbers(angsuranKe, 2)} dari ${prependNumbers(
+      `Angsuran ke ${angsuranText} dari ${prependNumbers(
         transactionDuration,
         2
-      )} bulan`,
+      )} bulan dengan JTO. ${JTO}`,
       66,
       70
     );
 
     outstandingDetail.forEach((item, index) => {
-      doc.text(`atas 1 unit ${item.bikeStockBrand}`, 139, 70 + index * 18);
-      doc.text(`${item.bikeStockPlateNumber}`, 66, 76 + index * 18);
-      const JTO = (transactionDueDayDate + 5) % 30;
-      doc.text(`JTO. ${JTO}`, 140, 76 + index * 18);
+      doc.text(`atas 1 unit ${item.bikeStockBrand}`, 66, 76 + index * 18);
+      doc.text(`${item.bikeStockPlateNumber}`, 66, 82 + index * 18);
     });
 
     doc.text(`Jumlah:`, 12, 105);
