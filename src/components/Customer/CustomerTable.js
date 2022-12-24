@@ -65,7 +65,7 @@ const CustomerTable = props => {
                       <div className="flex flex-as-column">
                         <span>{item.customerName}</span>
                         {item.customerComment && (
-                          <span>({item.customerComment})</span>
+                          <em>{item.customerComment}</em>
                         )}
                       </div>
                     </td>

@@ -48,7 +48,13 @@ const CustomerSearchTable = props => {
               customerList.map(item => (
                 <tr key={item.customerId}>
                   <td>{item.customerIdentityNumber}</td>
-                  <td>{item.customerName}</td>
+                  <td>
+                    <div>
+                      {item.customerName}
+                      <br />
+                      <em>{item.customerComment}</em>
+                    </div>
+                  </td>
                   <td>{item.customerAddress}</td>
                   <td>{item.customerPhone}</td>
                   <td>

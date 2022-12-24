@@ -106,7 +106,8 @@ class OutstandingFormView extends Component {
               customerName: name,
               customerAddress: address,
               customerPhone: phone,
-              customerIdentityNumber: identity_number
+              customerIdentityNumber: identity_number,
+              customerComment: comment
             }
           }
         }
