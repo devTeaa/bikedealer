@@ -31,7 +31,11 @@ const invoiceOutstandingPrint = props => {
     transactionPaymentDate
   } = props;
 
-  const { transactionPaidValue } = formulaTransactionPaidValue({
+  const {
+    transactionPaidValue,
+    transactionPaidAngsuran,
+    interestValue
+  } = formulaTransactionPaidValue({
     paymentId,
     transactionAngsuran,
     transactionDiscount,
@@ -129,12 +133,18 @@ const invoiceOutstandingPrint = props => {
       doc.text(`${item.bikeStockPlateNumber}`, 66, 82 + index * 18);
     });
 
-    doc.text(`Jumlah:`, 12, 105);
-    doc.text(`Rp${numeral(transactionPaidValue).format('0,0')}`, 66, 105);
+    doc.text(`Angsuran:`, 12, 105);
+    doc.text(`Rp${numeral(transactionPaidAngsuran).format('0,0')}`, 66, 105);
+
+    doc.text(`Bunga:`, 12, 111);
+    doc.text(`Rp${numeral(interestValue).format('0,0')}`, 66, 111);
+
+    doc.text(`Total:`, 12, 117);
+    doc.text(`Rp${numeral(transactionPaidValue).format('0,0')}`, 66, 117);
 
     if (transactionTambahHutang) {
-      doc.text(`Denda:`, 12, 111);
-      doc.text(`Rp${numeral(transactionTambahHutang).format('0,0')}`, 66, 111);
+      doc.text(`Denda:`, 12, 123);
+      doc.text(`Rp${numeral(transactionTambahHutang).format('0,0')}`, 66, 123);
     }
 
     doc.text(

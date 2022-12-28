@@ -138,7 +138,8 @@ const formulaTransactionPaidValue = ({
     angsuranKe,
     transactionPaidValue,
     totalTambahHutang,
-    totalAngsuran
+    totalAngsuran,
+    transactionPaidAngsuran: transactionAngsuran * transactionDurationPaid
   };
 };
 
