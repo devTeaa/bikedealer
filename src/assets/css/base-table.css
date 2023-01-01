@@ -1,3 +1,7 @@
 .table-with-action > thead > tr > th:last-child {
   width: 1%;
 }
+
+.td-vertical-align-middle {
+  vertical-align: middle !important;
+}

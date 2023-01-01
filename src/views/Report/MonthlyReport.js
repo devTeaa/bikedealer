@@ -3,12 +3,9 @@ import moment from 'moment';
 // import _ from 'lodash';
 
 import numeral from 'numeral';
-import graphQLClient from '../../config';
+import graphQLClient, { baseEndpoint } from '../../config';
 import { ShowError } from '../../components/Message';
 import { HandleError } from '../../components/Error';
-
-import InvoiceOutstandingPrint from '../../components/Pdf/InvoiceOutstandingPrint';
-import InvoiceOutstandingGadaiPrint from '../../components/Pdf/InvoiceOutstandingGadaiPrint';
 
 class MonthlyReport extends Component {
   constructor() {
@@ -20,6 +17,18 @@ class MonthlyReport extends Component {
       // State
       reportTransactionsList: []
     };
+
+    this.generateExcelLink = this.generateExcelLink.bind(this);
+  }
+
+  generateExcelLink(monthTimestamp) {
+    const startDate = moment(monthTimestamp).toISOString();
+    const endDate = moment(monthTimestamp)
+      .clone()
+      .endOf('year')
+      .toISOString();
+
+    return `${baseEndpoint}/report?startDate=${startDate}&endDate=${endDate}`;
   }
 
   async populateReports() {
@@ -76,6 +85,33 @@ class MonthlyReport extends Component {
           reportPaymentsConnection: { reports: reportsPayment }
         } = await graphQLClient.request(reportPaymentsQuery);
 
+        // console.log(Array.from(new Set(reportsTransaction.map(item => parseInt(item.month)))).sort((a, b) => a - b).map(value => [
+        //   moment(parseInt(value)),
+        //   moment(parseInt(value)),
+        // ]))
+
+        const monthList = Array.from(
+          new Set(reportsTransaction.map(item => parseInt(item.month)))
+        ).sort((a, b) => a - b);
+        const yearList = Array.from(
+          new Set(
+            reportsTransaction
+              .map(item => parseInt(item.month))
+              .sort((a, b) => a - b)
+              .map(value => moment(value).format('YYYY'))
+          )
+        ).map(value => ({
+          timestamp: [
+            moment(value)
+              .startOf('month')
+              .valueOf(),
+            moment(value)
+              .clone()
+              .endOf('year')
+              .valueOf()
+          ]
+        }));
+
         const reportTransactionsList = reportsTransaction
           .map(item => ({
             ...item,
@@ -110,6 +146,7 @@ class MonthlyReport extends Component {
               .reduce((a, b) => a + b);
 
             return {
+              timestamp: item.month,
               monthName: moment(parseInt(item.month, 0)).format('MMM YYYY'),
               sourceDescription: item.source.description,
               transactionTotalAngsuran: numeral(
@@ -124,8 +161,32 @@ class MonthlyReport extends Component {
             };
           });
 
+        const reportByMonthly = monthList.map(value => ({
+          timestamp: value,
+          monthName: moment(parseInt(value), 0).format('MMM YYYY'),
+          list: reportPaymentList.filter(
+            item => parseInt(item.timestamp) === value
+          )
+        }));
+
+        const reportByYearly = yearList
+          .map(yearItem => ({
+            timestamp: yearItem.timestamp[0],
+            list: reportByMonthly.filter(
+              monthItem =>
+                yearItem.timestamp[0] <= monthItem.timestamp &&
+                monthItem.timestamp <= yearItem.timestamp[1]
+            )
+          }))
+          .map(yearItem => ({
+            ...yearItem,
+            listLength: yearItem.list
+              .map(item => item.list.length)
+              .reduce((a, b) => a + b)
+          }));
+
         this.setState({
-          reportPaymentList
+          reportPaymentList: reportByYearly
         });
 
         resolve('Completed');
@@ -168,18 +229,41 @@ class MonthlyReport extends Component {
                   <th>Total Angsuran</th>
                   <th>Total Uang muka</th>
                   <th>Total Pembayaran</th>
+                  <th>Action</th>
                 </tr>
               </thead>
               <tbody>
-                {reportPaymentList.map(item => (
-                  <tr key={item.monthName + item.sourceDescription}>
-                    <td>{item.monthName}</td>
-                    <td>{item.sourceDescription}</td>
-                    <td>Rp {item.transactionTotalAngsuran}</td>
-                    <td>Rp {item.transactionTotalInitialPayment}</td>
-                    <td>Rp {item.transactionTotalPayment}</td>
-                  </tr>
-                ))}
+                {reportPaymentList.map(row =>
+                  row.list.map((item, itemIndex) => {
+                    return item.list.map(childItem => (
+                      <tr
+                        key={childItem.monthName + childItem.sourceDescription}
+                      >
+                        <td>{childItem.monthName}</td>
+                        <td>{childItem.sourceDescription}</td>
+                        <td>Rp {childItem.transactionTotalAngsuran}</td>
+                        <td>Rp {childItem.transactionTotalInitialPayment}</td>
+                        <td>Rp {childItem.transactionTotalPayment}</td>
+                        {itemIndex === 0 && (
+                          <td
+                            rowSpan={row.listLength}
+                            className="td-vertical-align-middle"
+                          >
+                            <div className="flex flex-1">
+                              <a
+                                className="button is-success"
+                                href={this.generateExcelLink(item.timestamp)}
+                                download
+                              >
+                                <i className="far fa-file-excel" />
+                              </a>
+                            </div>
+                          </td>
+                        )}
+                      </tr>
+                    ));
+                  })
+                )}
               </tbody>
             </table>
           </>
