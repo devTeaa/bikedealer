@@ -22,7 +22,8 @@ class MonthlyReport extends Component {
   }
 
   generateExcelLink(monthTimestamp) {
-    const startDate = moment(monthTimestamp).toISOString();
+    // https://minimalistdeveloper.site/bikedealer-server/report?startDate=2022-08-01T00:00:00.000Z&endDate=2022-12-31T16:59:59.999Z
+    const startDate = '2022-08-01T00:00:00.000Z';
     const endDate = moment(monthTimestamp)
       .clone()
       .endOf('year')
@@ -235,7 +236,7 @@ class MonthlyReport extends Component {
               <tbody>
                 {reportPaymentList.map(row =>
                   row.list.map((item, itemIndex) => {
-                    return item.list.map(childItem => (
+                    return item.list.map((childItem, childIndex) => (
                       <tr
                         key={childItem.monthName + childItem.sourceDescription}
                       >
@@ -244,7 +245,7 @@ class MonthlyReport extends Component {
                         <td>Rp {childItem.transactionTotalAngsuran}</td>
                         <td>Rp {childItem.transactionTotalInitialPayment}</td>
                         <td>Rp {childItem.transactionTotalPayment}</td>
-                        {itemIndex === 0 && (
+                        {itemIndex === 0 && childIndex === 0 && (
                           <td
                             rowSpan={row.listLength}
                             className="td-vertical-align-middle"
