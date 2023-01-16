@@ -43,7 +43,13 @@ const PaymentTable = props => {
                   <td>
                     <div className="flex flex-as-column">
                       <span>{item.paymentCustomer.customerName}</span>
-
+                      <em
+                        style={{
+                          color: '#DC0000'
+                        }}
+                      >
+                        {item.paymentCustomer.customerComment}
+                      </em>
                       <span>{item.paymentCustomer.customerPhone}</span>
                     </div>
                     <div className="flex flex-as-column flex-g-1">

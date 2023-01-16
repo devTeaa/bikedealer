@@ -47,6 +47,7 @@ const OutstandingTable = props => {
               outstandingId,
               outstandingCustomerName,
               outstandingCustomerPhone,
+              outstandingCustomerComment,
               outstandingAngsuran,
               outstandingDueDayDate,
               outstandingPaymentCount,
@@ -68,6 +69,13 @@ const OutstandingTable = props => {
                 <td>
                   <div className="flex flex-as-column">
                     <span>{outstandingCustomerName}</span>
+                    <em
+                      style={{
+                        color: '#DC0000'
+                      }}
+                    >
+                      {outstandingCustomerComment}
+                    </em>
 
                     <span>{outstandingCustomerPhone}</span>
                   </div>
@@ -116,15 +124,14 @@ const OutstandingTable = props => {
                                 {bikeStockSource}
                               </span>
                             )}
-                            {
-                              outstandingStatus === "CANCELED" && <span className="tag is-info m-l-1">
-                                RETUR
-                              </span>
-                            }
+                            {outstandingStatus === 'CANCELED' && (
+                              <span className="tag is-info m-l-1">RETUR</span>
+                            )}
                           </div>
                           <span>Rangka: {bikeStockNoRangka}</span>
                           <span>No Mesin: {bikeStockNoMesin}</span>
-                          {(bikeStockSourceId === '2' || bikeStockSourceId === '3') && (
+                          {(bikeStockSourceId === '2' ||
+                            bikeStockSourceId === '3') && (
                             <span>No Bpkp: {bikeStockBpkpId}</span>
                           )}
                         </div>
@@ -141,7 +148,11 @@ const OutstandingTable = props => {
                       {`${outstandingPaymentCount} dari ${outstandingDuration} bulan`}
                     </span>
                     <span>
-                      Total sisa: Rp {numeral(outstandingAngsuran * (outstandingDuration - outstandingPaymentCount)).format('0,0')}
+                      Total sisa: Rp{' '}
+                      {numeral(
+                        outstandingAngsuran *
+                          (outstandingDuration - outstandingPaymentCount)
+                      ).format('0,0')}
                     </span>
                   </div>
                 </td>
@@ -159,8 +170,7 @@ const OutstandingTable = props => {
                         <i className="fal fa-search" />
                       </Link>
                     )}
-                    {
-                      outstandingStatus !== "CANCELED" &&
+                    {outstandingStatus !== 'CANCELED' && (
                       <Link
                         type="button"
                         className="button is-success"
@@ -168,7 +178,7 @@ const OutstandingTable = props => {
                       >
                         <i className="fal fa-comment-dollar" />
                       </Link>
-                    }
+                    )}
                     {!disableEditDelete && (
                       <button
                         type="button"
@@ -178,7 +188,7 @@ const OutstandingTable = props => {
                         <i className="fal fa-times" />
                       </button>
                     )}
-                    {!disableEditDelete && outstandingStatus !== "CANCELED" && (
+                    {!disableEditDelete && outstandingStatus !== 'CANCELED' && (
                       <button
                         type="button"
                         className="button is-link"

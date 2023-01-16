@@ -69,7 +69,8 @@ class Outstanding extends Component {
                 customer {
                   id,
                   name,
-                  phone
+                  phone,
+                  comment
                 },
                 transaction_detail {
                   id,
@@ -124,13 +125,16 @@ class Outstanding extends Component {
           outstandingCustomerId: item.customer.id,
           outstandingCustomerName: item.customer.name,
           outstandingCustomerPhone: item.customer.phone,
+          outstandingCustomerComment: item.customer.comment,
           outstandingStatus: item.status,
           outstandingInvoiceNumber: `${prependNumbers(
             item.invoice_id
           )}/${companyAbbr}/${moment(parseInt(item.created_date, 10)).format(
             'MMM/YYYY'
           )}`,
-          outstandingCreatedDate: `${moment(parseInt(item.created_date, 10)).format('DD/MMM/YYYY')}`,
+          outstandingCreatedDate: `${moment(
+            parseInt(item.created_date, 10)
+          ).format('DD/MMM/YYYY')}`,
           outstandingDetail: item.transaction_detail.map(child => ({
             bikeStockOTR: child.otr,
             bikeStockId: child.stock.id,
@@ -250,18 +254,18 @@ class Outstanding extends Component {
         `;
 
         await graphQLClient.request(query, {
-          outstandingId: parseInt(data.outstandingId), 
-          outstandingCustomerId: parseInt(data.outstandingCustomerId), 
-          outstandingDuration: data.outstandingDuration, 
-          outstandingAngsuran: data.outstandingAngsuran, 
-          outstandingDueDate: data.outstandingDueDayDate, 
-          outstandingInitialPayment: data.outstandingInitialPayment, 
+          outstandingId: parseInt(data.outstandingId),
+          outstandingCustomerId: parseInt(data.outstandingCustomerId),
+          outstandingDuration: data.outstandingDuration,
+          outstandingAngsuran: data.outstandingAngsuran,
+          outstandingDueDate: data.outstandingDueDayDate,
+          outstandingInitialPayment: data.outstandingInitialPayment,
           outstandingDetail: data.outstandingDetail.map(item => ({
             transaction_id: parseInt(data.outstandingId, 10),
             stock_id: parseInt(item.bikeStockId, 10),
             otr: numeral(item.bikeStockOTR).value()
           }))
-        })
+        });
 
         await this.populateOutstanding();
 

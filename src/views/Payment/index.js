@@ -60,7 +60,8 @@ class Outstanding extends Component {
                   due_day_date,
                   customer {
                     name,
-                    phone
+                    phone,
+                    comment
                   }
                   transaction_detail {
                     stock {
@@ -108,7 +109,8 @@ class Outstanding extends Component {
           paymentDueDayDate: item.transaction.due_day_date,
           paymentCustomer: {
             customerName: item.transaction.customer.name,
-            customerPhone: item.transaction.customer.phone
+            customerPhone: item.transaction.customer.phone,
+            customerComment: item.transaction.customer.comment
           },
           paymentDetail: item.transaction.transaction_detail.map(child => ({
             bikeStockPlateNumber: child.stock.plate_number,

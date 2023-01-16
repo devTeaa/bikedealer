@@ -52,7 +52,13 @@ const CustomerSearchTable = props => {
                     <div>
                       {item.customerName}
                       <br />
-                      <em>{item.customerComment}</em>
+                      <em
+                        style={{
+                          color: '#DC0000'
+                        }}
+                      >
+                        {item.customerComment}
+                      </em>
                     </div>
                   </td>
                   <td>{item.customerAddress}</td>

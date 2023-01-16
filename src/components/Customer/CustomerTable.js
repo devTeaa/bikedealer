@@ -65,7 +65,13 @@ const CustomerTable = props => {
                       <div className="flex flex-as-column">
                         <span>{item.customerName}</span>
                         {item.customerComment && (
-                          <em>{item.customerComment}</em>
+                          <em
+                            style={{
+                              color: '#DC0000'
+                            }}
+                          >
+                            {item.customerComment}
+                          </em>
                         )}
                       </div>
                     </td>
