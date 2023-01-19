@@ -38,18 +38,17 @@ const PaymentTable = props => {
           <tbody>
             {paymentList.length > 0 ? (
               paymentList.map(item => (
-                <tr key={item.paymentId}>
+                <tr
+                  key={item.paymentId}
+                  className={
+                    item.paymentCustomer.customerComment && 'tr-bg-red-light'
+                  }
+                >
                   <td>{item.paymentId}</td>
                   <td>
                     <div className="flex flex-as-column">
                       <span>{item.paymentCustomer.customerName}</span>
-                      <em
-                        style={{
-                          color: '#DC0000'
-                        }}
-                      >
-                        {item.paymentCustomer.customerComment}
-                      </em>
+                      <em>{item.paymentCustomer.customerComment}</em>
                       <span>{item.paymentCustomer.customerPhone}</span>
                     </div>
                     <div className="flex flex-as-column flex-g-1">

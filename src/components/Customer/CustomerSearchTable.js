@@ -46,19 +46,16 @@ const CustomerSearchTable = props => {
           <tbody>
             {customerList.length > 0 ? (
               customerList.map(item => (
-                <tr key={item.customerId}>
+                <tr
+                  key={item.customerId}
+                  className={item.customerComment && 'tr-bg-red-light'}
+                >
                   <td>{item.customerIdentityNumber}</td>
                   <td>
                     <div>
                       {item.customerName}
                       <br />
-                      <em
-                        style={{
-                          color: '#DC0000'
-                        }}
-                      >
-                        {item.customerComment}
-                      </em>
+                      <em>{item.customerComment}</em>
                     </div>
                   </td>
                   <td>{item.customerAddress}</td>

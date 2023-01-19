@@ -58,7 +58,10 @@ const OutstandingTable = props => {
             } = item;
 
             return (
-              <tr key={outstandingId}>
+              <tr
+                key={outstandingId}
+                className={outstandingCustomerComment && 'tr-bg-red-light'}
+              >
                 <td>
                   <div className="flex flex-as-column">
                     <span>{outstandingInvoiceNumber}</span>
@@ -69,13 +72,7 @@ const OutstandingTable = props => {
                 <td>
                   <div className="flex flex-as-column">
                     <span>{outstandingCustomerName}</span>
-                    <em
-                      style={{
-                        color: '#DC0000'
-                      }}
-                    >
-                      {outstandingCustomerComment}
-                    </em>
+                    <em>{outstandingCustomerComment}</em>
 
                     <span>{outstandingCustomerPhone}</span>
                   </div>

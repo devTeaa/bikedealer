@@ -5,3 +5,7 @@
 .td-vertical-align-middle {
   vertical-align: middle !important;
 }
+
+.tr-bg-red-light {
+  background-color: rgba(255, 56, 96, 0.25);
+}

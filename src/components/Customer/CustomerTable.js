@@ -59,19 +59,16 @@ const CustomerTable = props => {
             <tbody>
               {customerList.length > 0 ? (
                 customerList.map(item => (
-                  <tr key={item.customerId}>
+                  <tr
+                    key={item.customerId}
+                    className={item.customerComment && 'tr-bg-red-light'}
+                  >
                     <td>{item.customerIdentityNumber}</td>
                     <td>
                       <div className="flex flex-as-column">
                         <span>{item.customerName}</span>
                         {item.customerComment && (
-                          <em
-                            style={{
-                              color: '#DC0000'
-                            }}
-                          >
-                            {item.customerComment}
-                          </em>
+                          <em>{item.customerComment}</em>
                         )}
                       </div>
                     </td>
