@@ -9,3 +9,7 @@
 .tr-bg-red-light {
   background-color: rgba(255, 56, 96, 0.25);
 }
+
+.tr-bg-yellow-light {
+  background-color: rgba(255, 221, 87, 0.25);
+}

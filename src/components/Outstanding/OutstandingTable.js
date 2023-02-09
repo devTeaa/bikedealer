@@ -60,7 +60,7 @@ const OutstandingTable = props => {
             return (
               <tr
                 key={outstandingId}
-                className={outstandingCustomerComment && 'tr-bg-red-light'}
+                className={outstandingCustomerComment && 'tr-bg-yellow-light'}
               >
                 <td>
                   <div className="flex flex-as-column">

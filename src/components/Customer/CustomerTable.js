@@ -61,7 +61,7 @@ const CustomerTable = props => {
                 customerList.map(item => (
                   <tr
                     key={item.customerId}
-                    className={item.customerComment && 'tr-bg-red-light'}
+                    className={item.customerComment && 'tr-bg-yellow-light'}
                   >
                     <td>{item.customerIdentityNumber}</td>
                     <td>
