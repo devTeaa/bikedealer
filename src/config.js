@@ -53,25 +53,6 @@ const formulaTransactionPaidValue = ({
     bikeStockSourceId = transactionDetail[0].bikeStockSourceId;
   }
 
-  // if (bikeStockSourceId === '2') {
-  //   totalPaid += 1
-  // }
-
-  const nextDueDate = moment(parseInt(transactionCreatedDate))
-    .add(totalPaid, 'months')
-    .add(1, 'month');
-
-  // if (bikeStockSourceId === '2' || bikeStockSourceId === 2) {
-  //   nextDueDate.add('month', 1);
-  // }
-
-  nextDueDate
-    .date(transactionDueDayDate)
-    .set({ hour: 0, minute: 0, second: 0, millisecond: 0 });
-
-  const isFutureDueDate = nextDueDate >= moment();
-
-  // let offsetDay = moment(parseInt(transactionPaymentDate)).format('DD') - transactionDueDayDate;
   let currentDate = moment().set({
     hour: 0,
     minute: 0,
@@ -88,17 +69,36 @@ const formulaTransactionPaidValue = ({
     });
   }
 
-  let offsetDay = moment.duration(currentDate.diff(nextDueDate)).asDays();
-
-  if (isFutureDueDate >= 1) {
-    offsetDay = 0;
-  }
+  const arrayDurationPaid = Array.from(Array(transactionDurationPaid).keys());
+  const nextDueDate = arrayDurationPaid
+    .map(value =>
+      moment(parseInt(transactionCreatedDate))
+        .add(totalPaid + value, 'months')
+        .add(1, 'month')
+        .date(transactionDueDayDate)
+        .set({ hour: 0, minute: 0, second: 0, millisecond: 0 })
+    )
+    .map(dateValue => [dateValue, dateValue >= moment()]);
 
   let interestValue = 0;
 
-  if (offsetDay > 5) {
-    interestValue = ((1 * 0.5) / 100) * offsetDay * transactionAngsuran;
-  }
+  nextDueDate.map(dateMap => {
+    let offsetDay = moment.duration(currentDate.diff(dateMap[0])).asDays();
+
+    if (dateMap[1]) {
+      offsetDay = 0;
+    }
+
+    if (offsetDay > 5) {
+      interestValue =
+        interestValue + ((1 * 0.5) / 100) * offsetDay * transactionAngsuran;
+    }
+
+    // console.log('===============================================================')
+    // console.log(offsetDay)
+    // console.log(((1 * 0.5) / 100) * offsetDay * transactionAngsuran)
+    // console.log('===============================================================')
+  });
 
   const transactionPaidValue =
     interestValue +
@@ -134,7 +134,6 @@ const formulaTransactionPaidValue = ({
   // }
 
   return {
-    offsetDay,
     interestValue,
     angsuranKe,
     transactionPaidValue,
