@@ -317,11 +317,6 @@ class Payment extends Component {
       if (Regex.ValidateNumberAllowZero(numeral(transactionDiscount).value()))
         errorList.push('Discount harus valid');
 
-      if (
-        Regex.ValidateNumberAllowZero(numeral(transactionTambahHutang).value())
-      )
-        errorList.push('Tambah hutang harus valid');
-
       if (Regex.ValidateNumber(numeral(transactionDurationPaid).value()))
         errorList.push('Durasi bayar harus valid');
 
