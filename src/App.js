@@ -32,9 +32,9 @@ function App() {
         <>
           <Header routesProps={routes} />
           <div className="section">
+            <Message />
             <div className="container columns">
               <SideBar routesProps={routes} />
-              <Message />
               <div className='column'>
                 <Switch>
                   {routes.map(item => (
