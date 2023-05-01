@@ -119,25 +119,47 @@ const invoiceOutstandingPrint = props => {
       .replace(/, ([^,]*)$/, ', dan $1');
 
     const JTO = (transactionDueDayDate + 5) % 30;
-    doc.text(
-      `Angsuran ke ${angsuranText} dari ${prependNumbers(
-        transactionDuration,
-        2
-      )} bulan dengan JTO. ${JTO}`,
-      66,
-      70
-    );
+
+    if (transactionDuration === 1) {
+      doc.text(
+        `Penjualan cash ${angsuranText}`,
+        66,
+        70
+      );
+    } else {
+      doc.text(
+        `Angsuran ke ${angsuranText} dari ${prependNumbers(
+          transactionDuration,
+          2
+        )} bulan dengan JTO. ${JTO}`,
+        66,
+        70
+      );
+    }
+
+    
+    const totalNoRangka = outstandingDetail
+      .map(item => item.bikeStockNoRangka)
+      .join(', ');
+    const totalNoMesin = outstandingDetail
+      .map(item => item.bikeStockNoMesin)
+      .join(', ');
 
     outstandingDetail.forEach((item, index) => {
-      doc.text(`atas 1 unit ${item.bikeStockBrand}`, 66, 76 + index * 18);
+      doc.text(`atas 1 unit ${item.bikeStockBrand} ${item.bikeStockPlateNumber}`, 66, 76 + index * 18);
       doc.text(`${item.bikeStockPlateNumber}`, 66, 82 + index * 18);
     });
 
-    doc.text(`Angsuran:`, 12, 105);
-    doc.text(`Rp${numeral(transactionPaidAngsuran).format('0,0')}`, 66, 105);
+    doc.text(`No Rangka ${totalNoRangka}`, 66, 88);
+    doc.text(`No Mesin ${totalNoMesin}`, 66, 94);
 
-    doc.text(`Denda:`, 12, 111);
-    doc.text(`Rp${numeral(interestValue).format('0,0')}`, 66, 111);
+    if (transactionDuration > 1) {
+      doc.text(`Angsuran:`, 12, 105);
+      doc.text(`Rp${numeral(transactionPaidAngsuran).format('0,0')}`, 66, 105);
+
+      doc.text(`Denda:`, 12, 111);
+      doc.text(`Rp${numeral(interestValue).format('0,0')}`, 66, 111);
+    }
 
     doc.text(`Total:`, 12, 117);
     doc.text(`Rp${numeral(transactionPaidValue).format('0,0')}`, 66, 117);
