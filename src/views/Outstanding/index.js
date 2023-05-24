@@ -159,6 +159,7 @@ class Outstanding extends Component {
             transactionsConnection(first: $first, offset: $offset, isActive: true) {
               transactions {
                 duration,
+                status,
                 angsuran,
                 transaction_payment {
                   duration_paid
@@ -177,6 +178,7 @@ class Outstanding extends Component {
         );
 
         const totalTransactionValue = transactionsConnection.transactions
+          .filter(item => item.status !== 'CANCELED')
           .map(item => {
             const totalPaid = item.transaction_payment
               .map(subItem => subItem.duration_paid)
