@@ -52,6 +52,7 @@ const invoiceOutstandingPrint = props => {
 
   const angsuranKe = completePaymentList
     .filter(item => item.listId !== paymentId)
+    .filter(item => Number(paymentId) > Number(item.listId))
     .map(item => item.listDurationPaid)
     .reduce((a, b) => a + b, 0);
 
