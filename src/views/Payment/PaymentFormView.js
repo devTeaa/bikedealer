@@ -184,15 +184,16 @@ class Payment extends Component {
           completePaymentList: item.transaction_payment
             .map(child => ({
               listId: child.id,
-              listInputDate: child.modified_date || child.created_date,
+              listInputDate: child.created_date,
               listPaidValue: child.paid_value,
               listDiscount: child.discount,
               listTambahHutang: child.tambah_hutang,
-              listDurationPaid: child.duration_paid
+              listDurationPaid: child.duration_paid,
             }))
             .filter(child => child.listId !== payId)
             .map(child => ({
               ...child,
+              originalInputDate: child.listInputDate,
               listInputDate: moment(parseInt(child.listInputDate, 10)).format(
                 'D MMM YYYY'
               )
@@ -240,13 +241,18 @@ class Payment extends Component {
           }
         });
 
+        const { completePaymentList } = this.state
+
         this.setState({
           transactionPaymentInvoiceId:
             transactionPayments[0].payment_invoice_id,
           transactionDiscount: transactionPayments[0].discount,
           transactionTambahHutang: transactionPayments[0].tambah_hutang,
           transactionDurationPaid: transactionPayments[0].duration_paid,
-          transactionPaymentDate: transactionPayments[0].created_date
+          transactionPaymentDate: transactionPayments[0].created_date,
+          completePaymentList: completePaymentList.filter(item => {
+            return Number(transactionPayments[0].created_date) > Number(item.originalInputDate)
+          })
         });
 
         resolve('Completed');

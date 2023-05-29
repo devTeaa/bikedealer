@@ -44,7 +44,7 @@ const invoiceOutstandingPrint = props => {
     transactionTambahHutang,
     completePaymentList: completePaymentList.filter(
       item => item.listId !== paymentId
-    ),
+    ).filter(item => Number(paymentId) > Number(item.listId)),
     transactionCreatedDate,
     transactionDetail: outstandingDetail,
     transactionPaymentDate
