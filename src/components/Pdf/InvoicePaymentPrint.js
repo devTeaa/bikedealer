@@ -40,7 +40,7 @@ const invoiceOutstandingPrint = props => {
     transactionAngsuran,
     transactionDiscount,
     transactionDueDayDate,
-    transactionDurationPaid,
+    transactionDurationPaid: numeral(transactionDurationPaid).value(),
     transactionTambahHutang,
     completePaymentList: completePaymentList.filter(
       item => item.listId !== paymentId

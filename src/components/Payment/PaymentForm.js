@@ -43,7 +43,7 @@ const PaymentForm = props => {
     transactionAngsuran,
     transactionDiscount: numeral(transactionDiscount).value(),
     transactionDueDayDate,
-    transactionDurationPaid,
+    transactionDurationPaid: numeral(transactionDurationPaid).value(),
     transactionTambahHutang: numeral(transactionTambahHutang).value(),
     completePaymentList,
     transactionCreatedDate,
