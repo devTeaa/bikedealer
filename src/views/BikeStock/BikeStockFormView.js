@@ -100,7 +100,7 @@ class BikeStockFormView extends Component {
           query StocksConnection(
             $first: Int!, 
             $offset: Int!,
-            $filter: StockFilterInputType
+            $filter: StockLogicalInputType
             ) {
             stocksConnection(first: $first, offset: $offset, isActive: true, filter: $filter) {
               stocks {
@@ -171,7 +171,9 @@ class BikeStockFormView extends Component {
             first: 1,
             offset: 0,
             filter: {
-              id: { equal: routeId }
+              and: {
+                id: { equal: routeId }
+              }
             }
           });
 

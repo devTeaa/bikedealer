@@ -2,7 +2,7 @@ import { GraphQLClient } from 'graphql-request';
 import moment from 'moment';
 
 // const endpoint = 'https://bikedealer-server.herokuapp.com/graphql';
-const baseEndpoint = 'https://minimalistdeveloper.site/bikedealer-server';
+const baseEndpoint = 'https://minimalistdeveloper.cloud/bikedealer-server';
 const endpoint = `${baseEndpoint}/graphql`;
 const companyAbbr = 'SBM';
 

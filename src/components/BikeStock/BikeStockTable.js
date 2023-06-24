@@ -13,8 +13,10 @@ const BikeStockTable = props => {
     pagingIndex,
     // ==========================================
     // State
+    sourceList,
     bikeStockList,
     bikeStockSearch,
+    bikeStockFilterSource,
     // ==========================================
     // Function
     handleChange,
@@ -34,6 +36,23 @@ const BikeStockTable = props => {
           value={bikeStockSearch}
           onChange={handleChange}
         />
+
+        <span className="select m-l-1">
+          <select
+            name="bikeStockFilterSource"
+            value={bikeStockFilterSource}
+            onChange={handleChange}
+          >
+            <option value="">Jenis stock</option>
+            {sourceList.map(item => (
+              <option key={item.sourceId} value={item.sourceId}>
+                {item.sourceName}
+              </option>
+            ))}
+          </select>
+        </span>
+
+        <button className="button is-primary m-l-1" type="submit">Cari</button>
       </form>
       {isLoading ? (
         <Loading />

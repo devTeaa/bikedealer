@@ -20,14 +20,17 @@ class BikeStock extends Component {
       pagingIndex: 0,
       // ==========================================
       // State
+      sourceList: [],
       bikeStockList: [],
-      bikeStockSearch: ''
+      bikeStockSearch: '',
+      bikeStockFilterSource: ''
     };
 
     this.handleChange = this.handleChange.bind(this);
 
     this.bindBikeStock = this.bindBikeStock.bind(this);
     this.handleDelete = this.handleDelete.bind(this);
+    this.handlePaging = this.handlePaging.bind(this);
     this.handleSearchBikeStock = this.handleSearchBikeStock.bind(this);
   }
 
@@ -36,11 +39,45 @@ class BikeStock extends Component {
 
     try {
       await this.populateBikeStock();
+      await this.populateSource();
     } catch (ex) {
       ShowError(HandleError(ex));
     }
 
     this.setState({ isLoading: false });
+  }
+
+  async populateSource() {
+    return new Promise(async (resolve, reject) => {
+      try {
+        const querySource = `
+          query SourceConnection {
+            sourcesConnection {
+              sources {
+                id,
+                description
+              }
+            }
+          }
+        `;
+
+        const {
+          sourcesConnection: { sources }
+        } = await graphQLClient.request(querySource);
+
+        const sourceList = sources
+          .map(item => ({
+            sourceId: item.id,
+            sourceName: item.description
+          }));
+
+        this.setState({ sourceList });
+
+        resolve('Completed');
+      } catch (ex) {
+        reject(ex);
+      }
+    });
   }
 
   async populateBikeStock(pagingIndex = 0) {
@@ -50,27 +87,28 @@ class BikeStock extends Component {
           query StocksConnection(
             $first: Int!, 
             $offset: Int!,
-            $filter: StockFilterInputType
+            $filter: StockLogicalInputType
             ) {
             stocksConnection(first: $first, offset: $offset, isActive: true, filter: $filter) {
+              totalCount
               stocks {
-                  id,
-                  plate_number,
-                  no_rangka,
-                  no_mesin,
-                  manuf_date,
-                  no_bpkp,
-                  warna,
+                  id
+                  plate_number
+                  no_rangka
+                  no_mesin
+                  manuf_date
+                  no_bpkp
+                  warna
                   brand {
-                    id,
-                    name,
+                    id
+                    name
                     vendor {
-                      id,
+                      id
                       name
                     }
                   },
                   source {
-                    id,
+                    id
                     description
                   }
                 }
@@ -78,20 +116,29 @@ class BikeStock extends Component {
             }
           `;
 
-        const { pagingCount, bikeStockSearch } = this.state;
+        const { pagingCount, bikeStockSearch, bikeStockFilterSource } = this.state;
+
+        const filterBikeStock = {
+          and: {
+            brand_name: { ilike: `%${bikeStockSearch}%` },
+            vendor_name: { ilike: `%${bikeStockSearch}%` },
+            plate_number: { ilike: `%${bikeStockSearch}%` },
+            no_rangka: { ilike: `%${bikeStockSearch}%` },
+            no_mesin: { ilike: `%${bikeStockSearch}%` },
+          }
+        }
+
+        if (bikeStockFilterSource) {
+          filterBikeStock.and.source_id = { equal: `${bikeStockFilterSource}` }
+        }
 
         const {
           stocksConnection: { totalCount, stocks }
         } = await graphQLClient.request(query, {
           first: pagingCount,
           offset: pagingIndex * pagingCount,
-          filter: {
-            brand_name: { ilike: `%${bikeStockSearch}%` },
-            vendor_name: { ilike: `%${bikeStockSearch}%` },
-            plate_number: { ilike: `%${bikeStockSearch}%` },
-            no_rangka: { ilike: `%${bikeStockSearch}%` },
-            no_mesin: { ilike: `%${bikeStockSearch}%` }
-          }
+          isActive: true,
+          filter: filterBikeStock
         });
 
         const bikeStockList = stocks.map(item => ({
@@ -165,7 +212,7 @@ class BikeStock extends Component {
         pagingIndex
       });
 
-      await this.populateCustomers(pagingIndex);
+      await this.populateBikeStock(pagingIndex);
     } catch (ex) {
       ShowError(HandleError(ex));
     }
@@ -196,8 +243,10 @@ class BikeStock extends Component {
       pagingIndex,
       // ==========================================
       // State
+      sourceList,
       bikeStockList,
-      bikeStockSearch
+      bikeStockSearch,
+      bikeStockFilterSource
     } = this.state;
 
     return (
@@ -206,6 +255,10 @@ class BikeStock extends Component {
           <Link className="button is-primary" to="/bikestock/new">
             Form Bike Stock
           </Link>
+
+          <span className='flex-el-1 m-l-1 align-self-center'>
+            Total: { totalCount }
+          </span>
         </div>
 
         <BikeStockTable
@@ -216,8 +269,10 @@ class BikeStock extends Component {
           pagingIndex={pagingIndex}
           // ==========================================
           // State
+          sourceList={sourceList}
           bikeStockList={bikeStockList}
           bikeStockSearch={bikeStockSearch}
+          bikeStockFilterSource={bikeStockFilterSource}
           // ==========================================
           // Function
           bindBikeStock={this.bindBikeStock}

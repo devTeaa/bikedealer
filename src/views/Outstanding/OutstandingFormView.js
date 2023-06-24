@@ -144,7 +144,7 @@ class OutstandingFormView extends Component {
          query StocksConnection(
            $first: Int!, 
            $offset: Int!,
-           $filter: StockFilterInputType
+           $filter: StockLogicalInputType
            ) {
             stocksConnection(
               first: $first, 
@@ -181,11 +181,13 @@ class OutstandingFormView extends Component {
           first: 10,
           offset: 0,
           filter: {
-            brand_name: { ilike: `%${bikeStockSearch}%` },
-            vendor_name: { ilike: `%${bikeStockSearch}%` },
-            plate_number: { ilike: `%${bikeStockSearch}%` },
-            no_rangka: { ilike: `%${bikeStockSearch}%` },
-            no_mesin: { ilike: `%${bikeStockSearch}%` }
+            and: {
+              brand_name: { ilike: `%${bikeStockSearch}%` },
+              vendor_name: { ilike: `%${bikeStockSearch}%` },
+              plate_number: { ilike: `%${bikeStockSearch}%` },
+              no_rangka: { ilike: `%${bikeStockSearch}%` },
+              no_mesin: { ilike: `%${bikeStockSearch}%` }
+            }
           }
         });
 
