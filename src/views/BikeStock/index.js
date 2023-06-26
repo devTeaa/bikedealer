@@ -120,10 +120,6 @@ class BikeStock extends Component {
 
         const filterBikeStock = {
           and: {
-            brand_name: { ilike: `%${bikeStockSearch}%` },
-            vendor_name: { ilike: `%${bikeStockSearch}%` },
-            plate_number: { ilike: `%${bikeStockSearch}%` },
-            no_rangka: { ilike: `%${bikeStockSearch}%` },
             no_mesin: { ilike: `%${bikeStockSearch}%` },
           }
         }
