@@ -33,6 +33,7 @@ class BikeStockFormView extends Component {
       bikeManufDate: '',
       bikeBpkpId: '',
       bikeWarna: '',
+      bikeHargaBeli: '',
       // Customer
       pagingIndex: 0,
       pagingCount: 3,
@@ -111,6 +112,7 @@ class BikeStockFormView extends Component {
                   manuf_date,
                   no_bpkp,
                   warna,
+                  harga_beli,
                   brand {
                     id,
                     name,
@@ -189,7 +191,8 @@ class BikeStockFormView extends Component {
             bikeNoMesin: stock.no_mesin,
             bikeManufDate: stock.manuf_date,
             bikeBpkpId: stock.no_bpkp,
-            bikeWarna: stock.warna
+            bikeWarna: stock.warna,
+            bikeHargaBeli: stock.harga_beli
           });
         }
 
@@ -250,7 +253,8 @@ class BikeStockFormView extends Component {
         bikeNoMesin,
         bikeManufDate,
         bikeBpkpId,
-        bikeWarna
+        bikeWarna,
+        bikeHargaBeli
       } = this.state;
 
       const query = bikeStockId
@@ -264,7 +268,8 @@ class BikeStockFormView extends Component {
             $bikeNoMesin: String!,
             $bikeManufDate: String!,
             $bikeBpkpId: String!,
-            $bikeWarna: String!
+            $bikeWarna: String!,
+            $bikeHargaBeli: Int!
             ) 
             {
             updateStock(
@@ -277,6 +282,7 @@ class BikeStockFormView extends Component {
               manufDate: $bikeManufDate,
               noBpkp: $bikeBpkpId,
               warna: $bikeWarna,
+              hargaBeli: $bikeHargaBeli
             ) { id }
           }
         `
@@ -289,7 +295,8 @@ class BikeStockFormView extends Component {
            $bikeNoMesin: String!,
            $bikeManufDate: String!,
            $bikeBpkpId: String!,
-           $bikeWarna: String!
+           $bikeWarna: String!,
+           $bikeHargaBeli: Int!
            ) {
             createStock(
               sourceId: $bikeStockSourceId, 
@@ -300,6 +307,7 @@ class BikeStockFormView extends Component {
               manufDate: $bikeManufDate,
               noBpkp: $bikeBpkpId,
               warna: $bikeWarna,
+              hargaBeli: $bikeHargaBeli
             ) { id }
           }
         `;
@@ -323,6 +331,9 @@ class BikeStockFormView extends Component {
 
       if (Regex.ValidateString(bikeManufDate))
         errorList.push('Tahun perakitan tidak boleh kosong');
+        
+      if (Regex.ValidateNumber(bikeHargaBeli))
+        errorList.push('Harga beli tidak boleh kosong');
 
       if (errorList.length > 0) throw new ValidationError(errorList);
 
@@ -336,7 +347,8 @@ class BikeStockFormView extends Component {
         bikeNoMesin,
         bikeManufDate,
         bikeBpkpId,
-        bikeWarna
+        bikeWarna,
+        bikeHargaBeli: parseInt(bikeHargaBeli, 10)
       });
 
       this.handleClear();
@@ -361,7 +373,8 @@ class BikeStockFormView extends Component {
       bikeNoMesin: '',
       bikeManufDate: '',
       bikeBpkpId: '',
-      bikeWarna: ''
+      bikeWarna: '',
+      bikeHargaBeli: 0
     });
   }
 
@@ -521,6 +534,7 @@ class BikeStockFormView extends Component {
       bikeManufDate,
       bikeBpkpId,
       bikeWarna,
+      bikeHargaBeli,
       // Customer
       pagingIndex,
       pagingCount,
@@ -568,6 +582,7 @@ class BikeStockFormView extends Component {
           bikeManufDate={bikeManufDate}
           bikeBpkpId={bikeBpkpId}
           bikeWarna={bikeWarna}
+          bikeHargaBeli={bikeHargaBeli}
           // ==========================================
           // Function
           handleChange={this.handleChange}

@@ -23,6 +23,7 @@ const BikeStockForm = props => {
     bikeManufDate,
     bikeBpkpId,
     bikeWarna,
+    bikeHargaBeli,
     // ==========================================
     // Function
     handleChange,
@@ -153,6 +154,18 @@ const BikeStockForm = props => {
           placeholder=""
           disabled={isLoading}
           value={bikeWarna}
+          onChange={handleChange}
+        />
+      </HorizontalInput>
+
+      <HorizontalInput labelText="Harga Beli" htmlForText="bikeHargaBeli">
+        <input
+          name="bikeHargaBeli"
+          className="input"
+          type="number"
+          placeholder=""
+          disabled={isLoading}
+          value={bikeHargaBeli}
           onChange={handleChange}
         />
       </HorizontalInput>
