@@ -3,6 +3,7 @@ import React from 'react';
 import Loading from '../Loading';
 import TableFootPaging from '../Table/TableFootPaging';
 import { getCookie } from '../_prototype';
+import numeral from 'numeral';
 
 const CustomerTable = props => {
   const {
@@ -27,19 +28,25 @@ const CustomerTable = props => {
   const disableDelete =
     parseInt(getCookie('login-state'), 10) !== 1 || !handleDelete;
   const disableEdit = !bindCustomer;
+  const hideTotalSisaPiutang = parseInt(getCookie('login-state'), 10) !== 1;
 
   return (
     <React.Fragment>
-      <form onSubmit={e => handleSearch(e)}>
-        <input
-          name="customerSearch"
-          className="input"
-          type="text"
-          placeholder="Cari berdasarkan no ktp, nama, no telpon"
-          value={customerSearch}
-          onChange={handleChange}
-        />
-      </form>
+      <div style={{ display: 'flex' }}>
+        <form onSubmit={e => handleSearch(e)} style={{ flex: 1, marginRight: '12px' }}>
+          <input
+            name="customerSearch"
+            className="input"
+            type="text"
+            placeholder="Cari berdasarkan no ktp, nama, no telpon"
+            value={customerSearch}
+            onChange={handleChange}
+          />
+        </form>
+        <div style={{ display: 'flex', alignItems: 'center' }}>
+          <span>Total customer: { totalCount }</span>
+        </div>
+      </div>
 
       {isLoading ? (
         <Loading />
@@ -51,6 +58,9 @@ const CustomerTable = props => {
                 <th>No KTP</th>
                 <th>Nama</th>
                 <th>Alamat</th>
+                { !hideTotalSisaPiutang &&
+                  <th>Total sisa piutang</th>
+                }
                 <th>No Hp</th>
                 <th>KK</th>
                 <th>Action</th>
@@ -73,6 +83,9 @@ const CustomerTable = props => {
                       </div>
                     </td>
                     <td>{item.customerAddress}</td>
+                    { !hideTotalSisaPiutang &&
+                      <td>Rp {numeral(item.customerTotalSisaPiutang).format('0,0')}</td>
+                    }
                     <td>{item.customerPhone}</td>
                     <td>{item.customerKK}</td>
                     <td>

@@ -75,6 +75,7 @@ class Customer extends Component {
                   id,
                   name,
                   address,
+                  total_sisa_piutang,
                   identity_number,
                   phone,
                   kk_id,
@@ -104,6 +105,7 @@ class Customer extends Component {
           customerName: item.name,
           customerAddress: item.address,
           customerIdentityNumber: item.identity_number,
+          customerTotalSisaPiutang: item.total_sisa_piutang,
           customerPhone: item.phone,
           customerKK: item.kk_id,
           customerComment: item.comment || ''
