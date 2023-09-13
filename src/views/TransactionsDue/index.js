@@ -31,6 +31,23 @@ class TransactionsDue extends Component {
     this.setState({ isLoading: false });
   }
 
+  getMonthDifference(date1, date2) {
+    // Parse the input dates
+    const d1 = new Date(date1);
+    const d2 = new Date(date2);
+  
+    // Calculate the difference in years and months
+    const yearDiff = d2.getFullYear() - d1.getFullYear();
+    const monthDiff = d2.getMonth() - d1.getMonth();
+  
+    // Calculate the total difference in months
+    const totalMonthsDiff = yearDiff * 12 + monthDiff;
+
+    console.log(date1, date2)
+  
+    return totalMonthsDiff;
+  }
+
   async populateBikeStock(pagingIndex = 0) {
     return new Promise(async (resolve, reject) => {
       try {
@@ -71,7 +88,8 @@ class TransactionsDue extends Component {
           nextPayDate: item.next_pay_date,
           predictEndDate: item.predict_end_date,
           sourceId: item.source_id,
-          sourceDescription: item.source_description
+          sourceDescription: item.source_description,
+          lateInMonth: this.getMonthDifference(Number(item.next_pay_date), new Date())
         }));
 
         this.setState({ transactionsDueList });
@@ -100,21 +118,19 @@ class TransactionsDue extends Component {
           <table className="table is-fullwidth">
             <thead>
               <tr>
-                <th>Invoice Id</th>
                 <th>Nama</th>
                 <th>Durasi Angsuran</th>
-                <th>Tgl Jatuh Tempo</th>
                 <th>Tgl Mulai</th>
-                <th>Terbayar</th>
                 <th>Sisa Angsuran</th>
                 <th>Tanggal Berakhir</th>
+                <th>Tanggal pembayaran berikutnya</th>
+                <th>Telat</th>
               </tr>
             </thead>
             <tbody>
               {transactionsDueList.length > 0 ? (
                 transactionsDueList.map(item => (
                   <tr key={item.id}>
-                    <td>{item.id}</td>
                     <td>
                       <div>
                         <span>({item.customerId}) {item.name}</span><br/>
@@ -138,16 +154,20 @@ class TransactionsDue extends Component {
                       </div>
                     </td>
                     <td>{item.duration}</td>
-                    <td>{item.dueDayDate}</td>
                     <td>
                       {moment(parseInt(item.createdDate)).format('D MMM YYYY')}
                     </td>
-                    <td>{item.paymentCount}</td>
                     <td>{item.paymentLeft}</td>
                     <td>
                       {moment(parseInt(item.predictEndDate)).format(
                         'D MMM YYYY'
                       )}
+                    </td>
+                    <td>
+                      {moment(Number(item.nextPayDate)).format('D MMM YYYY')}
+                    </td>
+                    <td>
+                      {item.lateInMonth}
                     </td>
                   </tr>
                 ))
