@@ -55,6 +55,7 @@ const CustomerTable = props => {
           <table className="table table-with-action is-fullwidth">
             <thead>
               <tr>
+                <th>No</th>
                 <th>No KTP</th>
                 <th>Nama</th>
                 <th>Alamat</th>
@@ -73,6 +74,7 @@ const CustomerTable = props => {
                     key={item.customerId}
                     className={item.customerComment && 'tr-bg-yellow-light'}
                   >
+                    <td>{item.customerRowNumber}</td>
                     <td>{item.customerIdentityNumber}</td>
                     <td>
                       <div className="flex flex-as-column">
@@ -115,13 +117,13 @@ const CustomerTable = props => {
                 ))
               ) : (
                 <tr>
-                  <td colSpan="6">No Data</td>
+                  <td colSpan="8">No Data</td>
                 </tr>
               )}
             </tbody>
             <tfoot>
               <tr>
-                <th colSpan="6">
+                <th colSpan="8">
                   <TableFootPaging
                     totalCount={totalCount}
                     pagingCount={pagingCount}

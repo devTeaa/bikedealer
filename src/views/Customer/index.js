@@ -72,6 +72,7 @@ class Customer extends Component {
               ) {
                 totalCount,
                 customers {
+                  row_number,
                   id,
                   name,
                   address,
@@ -101,6 +102,7 @@ class Customer extends Component {
         });
 
         const customerList = customers.map(item => ({
+          customerRowNumber: item.row_number,
           customerId: item.id,
           customerName: item.name,
           customerAddress: item.address,
