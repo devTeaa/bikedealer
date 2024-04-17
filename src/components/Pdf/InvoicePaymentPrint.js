@@ -87,7 +87,8 @@ const invoiceOutstandingPrint = props => {
 
     const invoiceCreatedDate = moment(
       parseInt(
-        (completePaymentList.find(item => item.listId === paymentId) || {}).listInputDate,
+        completePaymentList.find(item => item.listId === paymentId)
+          .listInputDate,
         10
       )
     );
@@ -109,9 +110,9 @@ const invoiceOutstandingPrint = props => {
 
     doc.text(`Untuk pembayaran:`, 12, 70);
 
-    const currentAngsuranKe = (completePaymentList.find(
+    const currentAngsuranKe = completePaymentList.find(
       item => item.listId === paymentId
-    ) || {}).listDurationPaid;
+    ).listDurationPaid;
 
     const angsuranText = Array.from(Array(currentAngsuranKe).keys())
       .map(value => prependNumbers(angsuranKe + value + 1, 2))
