@@ -152,6 +152,10 @@ const invoiceOutstandingPrint = props => {
     doc.text(`Total:`, 12, 117);
     doc.text(`Rp${numeral(transactionPaidValue).format('0,0')}`, 66, 117);
 
+
+    doc.text(`Hutang Berjalan:`, 12, 123);
+    doc.text(`Rp${numeral(completePaymentList.map(item => item.listTambahHutang).reduce((a, b) => a + b)).format('0,0')}`, 66, 123);
+
     // if (transactionTambahHutang) {
     //   doc.text(`Denda:`, 12, 123);
     //   doc.text(`Rp${numeral(transactionTambahHutang).format('0,0')}`, 66, 123);

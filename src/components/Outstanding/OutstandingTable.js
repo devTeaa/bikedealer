@@ -196,6 +196,13 @@ const OutstandingTable = props => {
                     )}
                     <Link
                       type="button"
+                      className="button is-black"
+                      to={`/payloan/${outstandingId}`}
+                    >
+                        <i className="fal fa-file-invoice-dollar" />
+                    </Link>
+                    <Link
+                      type="button"
                       className="button is-warning"
                       to={`/outstanding/print/${outstandingId}`}
                     >
