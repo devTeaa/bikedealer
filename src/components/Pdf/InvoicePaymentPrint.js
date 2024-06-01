@@ -63,19 +63,6 @@ const invoiceOutstandingPrint = props => {
     if (i === 1) {
       doc.addPage();
     }
-    // const pageContent = data => {
-    //   // HEADER
-
-    //   // HEADER LOGO
-    //   // doc.addImage(TransactionLogo, 'png', data.settings.margin.left, 10, 10, 10);
-    //   // doc.text('Wishy Washy Laundry', data.settings.margin.left + 15, 15);
-
-    //   doc.setFontSize(24);
-    //   doc.setTextColor('#000');
-    //   doc.setFontStyle('normal');
-    //   doc.text('Kwitansi', data.settings.margin.left + 60, 15);
-    //   // ================================================
-    // };
 
     doc.setFontSize(24);
     doc.setTextColor('#000');

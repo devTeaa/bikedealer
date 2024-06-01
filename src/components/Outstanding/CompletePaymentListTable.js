@@ -37,6 +37,10 @@ const CompletePaymentListTable = props => {
               <td>Rp{numeral(item.listTambahHutang).format('0,0')}</td>
             </tr>
           ))}
+          <tr>
+            <td colSpan={2} style={{ textAlign: 'center' }}>Total</td>
+            <td>Rp{numeral(completePaymentList.map((item) => item.listTambahHutang).reduce((a, b) => a + b)).format('0,0')}</td>
+          </tr>
         </tbody>
       </table>
     </React.Fragment>
