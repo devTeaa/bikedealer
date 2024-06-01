@@ -146,6 +146,20 @@ const PayLoanForm = props => {
           />
         </HorizontalInput>
 
+        <HorizontalInput labelText="Diskon" htmlForText="transactionDiscount">
+          <input
+            name="transactionDiscount"
+            className="input"
+            type="text"
+            value={
+              transactionDiscount
+                ? numeral(transactionDiscount).format('0,0')
+                : 0
+            }
+            onChange={handleChange}
+          />
+        </HorizontalInput>
+
         <HorizontalButton
           isLoading={isLoading}
           stateId={paymentId}
