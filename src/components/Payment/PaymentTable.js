@@ -41,7 +41,7 @@ const PaymentTable = props => {
                 <tr
                   key={item.paymentId}
                   className={
-                    item.paymentCustomer.customerComment && 'tr-bg-yellow-light'
+                    (item.paymentCustomer.customerComment || (item.paymentDurationPaid === 0)) && 'tr-bg-yellow-light'
                   }
                 >
                   <td>{item.paymentId}</td>
