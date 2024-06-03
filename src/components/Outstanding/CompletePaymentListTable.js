@@ -17,6 +17,9 @@ const CompletePaymentListTable = props => {
 
   if (completePaymentList.length === 0) return <React.Fragment />;
 
+  const totalListTambahHutang = completePaymentList.map((item) => item.listTambahHutang).reduce((a, b) => a + b)
+  const totalListDiscount = completePaymentList.map((item) => item.listDiscount).reduce((a, b) => a + b)
+
   return (
     <React.Fragment>
       <table className="table is-fullwidth">
@@ -25,21 +28,25 @@ const CompletePaymentListTable = props => {
             <th>ID</th>
             <th>Tanggal pembayaran</th>
             <th>Tambah Hutang</th>
+            <th>Discount</th>
           </tr>
         </thead>
         <tbody>
           {completePaymentList.map(item => (
-            <tr key={item.listId}>
-              <td>{item.listId}</td>
-              <td>
+            <tr
+              key={item.listId}
+            >
+              <td className={item.listDurationPaid === 0 && 'is-warning'}>{item.listId}</td>
+              <td className={item.listDurationPaid === 0 && 'is-warning'}>
                 {item.listInputDate}
               </td>
-              <td>Rp{numeral(item.listTambahHutang).format('0,0')}</td>
+              <td className={item.listDurationPaid === 0 && 'is-warning'}>Rp{numeral(item.listTambahHutang).format('0,0')}</td>
+              <td className={item.listDurationPaid === 0 && 'is-warning'}>Rp{numeral(item.listDiscount).format('0,0')}</td>
             </tr>
           ))}
           <tr>
             <td colSpan={2} style={{ textAlign: 'center' }}>Total</td>
-            <td>Rp{numeral(completePaymentList.map((item) => item.listTambahHutang).reduce((a, b) => a + b)).format('0,0')}</td>
+            <td colSpan={2}>Rp{numeral(totalListTambahHutang - totalListDiscount).format('0,0')}</td>
           </tr>
         </tbody>
       </table>
