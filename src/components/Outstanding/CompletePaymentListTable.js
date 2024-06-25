@@ -46,7 +46,7 @@ const CompletePaymentListTable = props => {
           ))}
           <tr>
             <td colSpan={2} style={{ textAlign: 'center' }}>Total</td>
-            <td colSpan={2}>Rp{numeral(totalListTambahHutang - totalListDiscount).format('0,0')}</td>
+            <td colSpan={2}>Rp{numeral(totalListTambahHutang).format('0,0')}</td>
           </tr>
         </tbody>
       </table>
