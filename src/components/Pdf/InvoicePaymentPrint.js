@@ -114,7 +114,7 @@ const invoiceOutstandingPrint = props => {
         66,
         70
       );
-    } else {
+    } else if (angsuranText !== '') {
       doc.text(
         `Angsuran ke ${angsuranText} dari ${prependNumbers(
           transactionDuration,
@@ -123,8 +123,13 @@ const invoiceOutstandingPrint = props => {
         66,
         70
       );
+    } else {
+      doc.text(
+        `Denda angsuran`,
+        66,
+        70
+      );
     }
-
     
     const totalNoRangka = outstandingDetail
       .map(item => item.bikeStockNoRangka)
