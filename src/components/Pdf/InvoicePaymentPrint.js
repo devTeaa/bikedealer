@@ -146,20 +146,31 @@ const invoiceOutstandingPrint = props => {
     doc.text(`No Rangka ${totalNoRangka}`, 66, 88);
     doc.text(`No Mesin ${totalNoMesin}`, 66, 94);
 
-    if (transactionDuration > 1) {
+    if (transactionDurationPaid > 1) {
       doc.text(`Angsuran:`, 12, 105);
       doc.text(`Rp${numeral(transactionPaidAngsuran).format('0,0')}`, 66, 105);
 
       doc.text(`Denda:`, 12, 111);
       doc.text(`Rp${numeral(interestValue).format('0,0')}`, 66, 111);
+    } else if (transactionDiscount) {
+      doc.text(`Discount:`, 12, 111);
+      doc.text(`Rp${numeral(transactionDiscount).format('0,0')}`, 66, 111);
     }
 
     doc.text(`Total:`, 12, 117);
     doc.text(`Rp${numeral(transactionPaidValue).format('0,0')}`, 66, 117);
 
+    console.log(completePaymentList)
 
     doc.text(`Hutang Berjalan:`, 12, 123);
-    doc.text(`Rp${numeral(completePaymentList.map(item => item.listTambahHutang).reduce((a, b) => a + b)).format('0,0')}`, 66, 123);
+
+    let totalHutangBerjalan = completePaymentList.map(item => item.listTambahHutang).reduce((a, b) => a + b)
+
+    if (transactionDurationPaid === 0 && transactionDiscount) {
+      totalHutangBerjalan = totalHutangBerjalan - transactionDiscount
+    }
+
+    doc.text(`Rp${numeral(totalHutangBerjalan).format('0,0')}`, 66, 123);
 
     // if (transactionTambahHutang) {
     //   doc.text(`Denda:`, 12, 123);

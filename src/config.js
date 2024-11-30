@@ -2,7 +2,7 @@ import { GraphQLClient } from 'graphql-request';
 import moment from 'moment';
 
 // const endpoint = 'https://bikedealer-server.herokuapp.com/graphql';
-const baseEndpoint = 'https://minimalistdeveloper.cloud/bikedealer-server';
+const baseEndpoint = 'https://minimalistdeveloper.site/bikedealer-server';
 const endpoint = `${baseEndpoint}/graphql`;
 const companyAbbr = 'SBM';
 
@@ -48,6 +48,19 @@ const formulaTransactionPaidValue = ({
   const totalPaid = completePaymentList
     .map(item => item.listDurationPaid)
     .reduce((a, b) => a + b, 0);
+
+  if (transactionDurationPaid === 0) {
+    return {
+      interestValue: 0,
+      angsuranKe: 0,
+      transactionPaidValue: transactionTambahHutang * -1,
+      totalTambahHutang: 0,
+      totalAngsuran: 0,
+      transactionPaidAngsuran: 0
+    };
+  }
+
+
 
   if (transactionDetail && transactionDetail[0]) {
     bikeStockSourceId = transactionDetail[0].bikeStockSourceId;
