@@ -146,7 +146,7 @@ const invoiceOutstandingPrint = props => {
     doc.text(`No Rangka ${totalNoRangka}`, 66, 88);
     doc.text(`No Mesin ${totalNoMesin}`, 66, 94);
 
-    if (transactionDurationPaid > 1) {
+    if (transactionDurationPaid > 0) {
       doc.text(`Angsuran:`, 12, 105);
       doc.text(`Rp${numeral(transactionPaidAngsuran).format('0,0')}`, 66, 105);
 
@@ -157,22 +157,28 @@ const invoiceOutstandingPrint = props => {
       doc.text(`Rp${numeral(transactionDiscount).format('0,0')}`, 66, 111);
     }
 
-    doc.text(`Total:`, 12, 117);
-    doc.text(`Rp${numeral(transactionPaidValue).format('0,0')}`, 66, 117);
+    if (transactionDurationPaid !== 0 && interestValue && false) {
+      doc.text(`Denda:`, 12, 111);
+      doc.text(`Rp${numeral(interestValue).format('0,0')}`, 66, 111);
+    }
+
+    // doc.text(`Total:`, 12, 123);
+    // doc.text(`Rp${numeral(transactionPaidValue + interestValue).format('0,0')}`, 66, 123);
+    // doc.text(`Rp${numeral(transactionPaidValue - interestValue).format('0,0')} (Denda: ${numeral(interestValue).format('0,0')})`, 66, 117);
 
     console.log(completePaymentList)
 
-    doc.text(`Total`, 12, 123);
-    doc.text(`Discount`, 12, 123);
+    // doc.text(`Total`, 12, 115);
+    doc.text(`Total:`, 12, 129);
 
     let totalHutangBerjalan = completePaymentList.map(item => item.listTambahHutang).reduce((a, b) => a + b)
 
-    // if (transactionDurationPaid === 0 && transactionDiscount) {
-    //   totalHutangBerjalan = totalHutangBerjalan - transactionDiscount
-    // }
+    if (transactionDurationPaid === 0 && transactionDiscount) {
+      totalHutangBerjalan = totalHutangBerjalan - transactionDiscount
+    }
 
-    doc.text(`Rp${numeral(totalHutangBerjalan).format('0,0')}`, 66, 115);
-    doc.text(`Rp${numeral(transactionDiscount).format('0,0')}`, 66, 123);
+    // doc.text(`Rp${numeral(totalHutangBerjalan).format('0,0')}`, 66, 115);
+    doc.text(`Rp${numeral(transactionPaidValue - transactionDiscount).format('0,0')}`, 66, 129);
 
     // if (transactionTambahHutang) {
     //   doc.text(`Denda:`, 12, 123);
