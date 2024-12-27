@@ -168,16 +168,16 @@ const invoiceOutstandingPrint = props => {
 
     console.log(completePaymentList)
 
-    // doc.text(`Total`, 12, 115);
-    doc.text(`Total:`, 12, 129);
-
     let totalHutangBerjalan = completePaymentList.map(item => item.listTambahHutang).reduce((a, b) => a + b)
 
     if (transactionDurationPaid === 0 && transactionDiscount) {
       totalHutangBerjalan = totalHutangBerjalan - transactionDiscount
+
+      doc.text(`Total Hutang:`, 12, 117);
+      doc.text(`Rp${numeral(transactionPaidValue).format('0,0')}`, 66, 117);
     }
 
-    // doc.text(`Rp${numeral(totalHutangBerjalan).format('0,0')}`, 66, 115);
+    doc.text(`Total:`, 12, 129);
     doc.text(`Rp${numeral(transactionPaidValue - transactionDiscount).format('0,0')}`, 66, 129);
 
     // if (transactionTambahHutang) {
