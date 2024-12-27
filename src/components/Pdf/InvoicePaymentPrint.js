@@ -162,15 +162,17 @@ const invoiceOutstandingPrint = props => {
 
     console.log(completePaymentList)
 
-    doc.text(`Hutang Berjalan:`, 12, 123);
+    doc.text(`Total`, 12, 123);
+    doc.text(`Discount`, 12, 123);
 
     let totalHutangBerjalan = completePaymentList.map(item => item.listTambahHutang).reduce((a, b) => a + b)
 
-    if (transactionDurationPaid === 0 && transactionDiscount) {
-      totalHutangBerjalan = totalHutangBerjalan - transactionDiscount
-    }
+    // if (transactionDurationPaid === 0 && transactionDiscount) {
+    //   totalHutangBerjalan = totalHutangBerjalan - transactionDiscount
+    // }
 
-    doc.text(`Rp${numeral(totalHutangBerjalan).format('0,0')}`, 66, 123);
+    doc.text(`Rp${numeral(totalHutangBerjalan).format('0,0')}`, 66, 115);
+    doc.text(`Rp${numeral(transactionDiscount).format('0,0')}`, 66, 123);
 
     // if (transactionTambahHutang) {
     //   doc.text(`Denda:`, 12, 123);
