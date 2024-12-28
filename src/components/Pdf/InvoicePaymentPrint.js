@@ -152,9 +152,11 @@ const invoiceOutstandingPrint = props => {
 
       doc.text(`Denda:`, 12, 111);
       doc.text(`Rp${numeral(interestValue).format('0,0')}`, 66, 111);
-    } else if (transactionDiscount) {
-      doc.text(`Discount:`, 12, 111);
-      doc.text(`Rp${numeral(transactionDiscount).format('0,0')}`, 66, 111);
+    }
+
+    if (transactionDiscount) {
+      doc.text(`Discount:`, 12, 117);
+      doc.text(`Rp${numeral(transactionDiscount).format('0,0')}`, 66, 117);
     }
 
     if (transactionDurationPaid !== 0 && interestValue && false) {
@@ -168,22 +170,8 @@ const invoiceOutstandingPrint = props => {
 
     console.log(completePaymentList)
 
-    let totalHutangBerjalan = completePaymentList.map(item => item.listTambahHutang).reduce((a, b) => a + b)
-
-    if (transactionDurationPaid === 0 && transactionDiscount) {
-      totalHutangBerjalan = totalHutangBerjalan - transactionDiscount
-
-      doc.text(`Total Hutang:`, 12, 117);
-      doc.text(`Rp${numeral(transactionPaidValue).format('0,0')}`, 66, 117);
-    }
-
     doc.text(`Total:`, 12, 129);
-    doc.text(`Rp${numeral(transactionPaidValue - transactionDiscount).format('0,0')}`, 66, 129);
-
-    // if (transactionTambahHutang) {
-    //   doc.text(`Denda:`, 12, 123);
-    //   doc.text(`Rp${numeral(transactionTambahHutang).format('0,0')}`, 66, 123);
-    // }
+    doc.text(`Rp${numeral(transactionPaidValue).format('0,0')}`, 66, 129);
 
     doc.text(
       `Tanjungpinang, ${invoiceCreatedDate.format('D MMM YYYY')}`,

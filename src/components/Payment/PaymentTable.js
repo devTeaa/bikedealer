@@ -160,7 +160,7 @@ const PaymentTable = props => {
                       <Link
                         type="button"
                         className="button is-warning"
-                        to={`/payment/print/${item.paymentTransactionId}/${
+                        to={`/${item.paymentDurationPaid === 0 ? 'payloan' : 'payment'}/print/${item.paymentTransactionId}/${
                           item.paymentId
                         }`}
                       >

@@ -1,0 +1,159 @@
+import React from 'react';
+import moment from 'moment';
+import numeral from 'numeral';
+import jsPDF from 'jspdf';
+import angkaTerbilangJs from '@develoka/angka-terbilang-js';
+import 'jspdf-autotable';
+import {
+  companyAbbr,
+  formulaTransactionPaidValue,
+  prependNumbers
+} from '../../config';
+
+const invoiceOutstandingPrint = props => {
+  const {
+    paymentId,
+    transactionCustomer: { customerName, customerIdentityNumber },
+    transactionHeader: {
+      transactionId,
+      transactionInvoiceId,
+      transactionDuration,
+      transactionAngsuran,
+      transactionDueDayDate
+    },
+    outstandingDetail,
+    transactionPaymentInvoiceId,
+    transactionDiscount,
+    transactionDurationPaid,
+    transactionTambahHutang,
+    completePaymentList,
+    transactionCreatedDate,
+    transactionPaymentDate
+  } = props;
+
+  const {
+    transactionPaidValue,
+    transactionPaidAngsuran,
+    interestValue
+  } = formulaTransactionPaidValue({
+    paymentId,
+    transactionAngsuran,
+    transactionDiscount,
+    transactionDueDayDate,
+    transactionDurationPaid: numeral(transactionDurationPaid).value(),
+    transactionTambahHutang,
+    completePaymentList: completePaymentList.filter(
+      item => item.listId !== paymentId
+    ).filter(item => Number(paymentId) > Number(item.listId)),
+    transactionCreatedDate,
+    transactionDetail: outstandingDetail,
+    transactionPaymentDate
+  });
+
+  const payLoanValue = transactionPaidValue - transactionDiscount
+  const totalHutangBerjalan = completePaymentList
+    .filter(item => item.listId !== paymentId)
+    .filter(item => Number(paymentId) > Number(item.listId))
+    .map(item => item.listTambahHutang).reduce((a, b) => a + b)
+
+  // const angsuranKe = completePaymentList
+  //   .filter(item => item.listId !== paymentId)
+  //   .filter(item => Number(paymentId) > Number(item.listId))
+  //   .map(item => item.listDurationPaid)
+  //   .reduce((a, b) => a + b, 0);
+
+  // eslint-disable-next-line new-cap
+  const doc = new jsPDF('l', 'mm', 'a5');
+
+  for (let i = 0; i < 2; i++) {
+    if (i === 1) {
+      doc.addPage();
+    }
+
+    doc.setFontSize(24);
+    doc.setTextColor('#000');
+    doc.setFontStyle('normal');
+    doc.setFont('courier');
+    doc.text('Kwitansi', 75, 15);
+
+    doc.setFontSize(12);
+
+    const invoiceCreatedDate = moment(
+      parseInt(
+        completePaymentList.find(item => item.listId === paymentId)
+          .listInputDate,
+        10
+      )
+    );
+
+    doc.text(
+      `${prependNumbers(
+        transactionPaymentInvoiceId
+      )}/${companyAbbr}/${invoiceCreatedDate.format('MMM/YYYY')}`,
+      155,
+      10
+    );
+
+    doc.text(`Sudah diterima dari: sdr. ${customerName}`, 12, 30);
+    // doc.text(`${customerIdentityNumber}`, 65, 36);
+
+    doc.text(`Uang sebanyak:`, 12, 45);
+
+    doc.text(`# ${angkaTerbilangJs(payLoanValue)} rupiah #`, 66, 45);
+
+    doc.text(`Untuk pembayaran:`, 12, 70);
+
+    doc.text(`Denda angsuran`, 66, 70);
+    
+    const totalNoRangka = outstandingDetail
+      .map(item => item.bikeStockNoRangka)
+      .join(', ');
+
+    const totalNoMesin = outstandingDetail
+      .map(item => item.bikeStockNoMesin)
+      .join(', ');
+
+    outstandingDetail.forEach((item, index) => {
+      doc.text(`atas 1 unit ${item.bikeStockBrand} ${item.bikeStockPlateNumber}`, 66, 76 + index * 18);
+      doc.text(`${item.bikeStockPlateNumber}`, 66, 82 + index * 18);
+    });
+
+    doc.text(`No Rangka ${totalNoRangka}`, 66, 88);
+    doc.text(`No Mesin ${totalNoMesin}`, 66, 94);
+
+    doc.text(`Total Hutang:`, 12, 117);
+    doc.text(`Rp${numeral(totalHutangBerjalan).format('0,0')}`, 66, 117);
+    
+    if (transactionDiscount) {
+      doc.text(`Discount:`, 12, 123);
+      doc.text(`Rp${numeral(transactionDiscount).format('0,0')}`, 66, 123);
+    }
+
+    doc.text(`Total:`, 12, 129);
+    doc.text(`Rp${numeral(payLoanValue).format('0,0')}`, 66, 129);
+
+    doc.text(
+      `Tanjungpinang, ${invoiceCreatedDate.format('D MMM YYYY')}`,
+      135,
+      115
+    );
+
+    // window.open(doc.output('bloburl'));
+
+    // doc.autoTable(jspdfStyle(pageContent));
+  }
+
+  return (
+    <embed
+      id="output"
+      type="application/pdf"
+      style={{
+        width: '100%',
+        height: '800px'
+      }}
+      src={doc.output('datauristring')}
+    />
+  );
+};
+
+export default invoiceOutstandingPrint;

@@ -12,6 +12,7 @@ import Spending from '../views/Spending';
 import VendorBrand from '../views/VendorBrand';
 import OutstandingInvoice from '../views/Report/OutstandingInvoice';
 import PaymentInvoice from '../views/Report/PaymentInvoice';
+import PayLoanInvoice from '../views/Report/PayLoanInvoice';
 import TransactionsDue from '../views/TransactionsDue';
 import MonthlyReport from '../views/Report/MonthlyReport';
 
@@ -151,6 +152,14 @@ const routes = [
     url: '/payment/print/:id/:payId',
     name: 'PaymentInvoice',
     component: PaymentInvoice,
+    showOnHeader: false,
+    menuLabel: false,
+    level: 2
+  },
+  {
+    url: '/payloan/print/:id/:payId',
+    name: 'PayLoanInvoice',
+    component: PayLoanInvoice,
     showOnHeader: false,
     menuLabel: false,
     level: 2
