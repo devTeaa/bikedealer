@@ -56,6 +56,12 @@ const invoiceOutstandingPrint = props => {
     .map(item => item.listDurationPaid)
     .reduce((a, b) => a + b, 0);
 
+  const totalHutangBerjalan = completePaymentList
+    .filter(item => Number(paymentId) >= Number(item.listId))
+    .map(item => item.listTambahHutang)
+    .reduce((a, b) => a + b, 0)
+
+
   // eslint-disable-next-line new-cap
   const doc = new jsPDF('l', 'mm', 'a5');
 
@@ -172,6 +178,9 @@ const invoiceOutstandingPrint = props => {
 
     doc.text(`Total:`, 12, 129);
     doc.text(`Rp${numeral(transactionPaidValue).format('0,0')}`, 66, 129);
+
+    doc.text(`Hutang Berjalan:`, 12, 135);
+    doc.text(`Rp${numeral(totalHutangBerjalan).format('0,0')}`, 66, 135);
 
     doc.text(
       `Tanjungpinang, ${invoiceCreatedDate.format('D MMM YYYY')}`,
