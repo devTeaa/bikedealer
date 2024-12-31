@@ -50,11 +50,19 @@ const invoiceOutstandingPrint = props => {
     transactionPaymentDate
   });
 
-  const payLoanValue = transactionPaidValue - transactionDiscount
+  console.log({
+    paymentId,
+    completePaymentList,
+    total: completePaymentList
+      .filter(item => Number(paymentId) >= Number(item.listId))
+      .map(item => item.listTambahHutang - item.listDiscount).reduce((a, b) => a + b)
+  })
+
+  const payLoanValue = transactionTambahHutang * -1
   const totalHutangBerjalan = completePaymentList
-    .filter(item => item.listId !== paymentId)
-    .filter(item => Number(paymentId) > Number(item.listId))
-    .map(item => item.listTambahHutang).reduce((a, b) => a + b)
+    // .filter(item => item.listId !== paymentId)
+    .filter(item => Number(paymentId) >= Number(item.listId))
+    .map(item => item.listTambahHutang - item.listDiscount).reduce((a, b) => a + b)
 
   // const angsuranKe = completePaymentList
   //   .filter(item => item.listId !== paymentId)
