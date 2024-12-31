@@ -129,7 +129,7 @@ const invoiceOutstandingPrint = props => {
     doc.text(`No Rangka ${totalNoRangka}`, 66, 88);
     doc.text(`No Mesin ${totalNoMesin}`, 66, 94);
 
-    doc.text(`Total Hutang:`, 12, 117);
+    doc.text(`Sisa Hutang:`, 12, 117);
     doc.text(`Rp${numeral(totalHutangBerjalan).format('0,0')}`, 66, 117);
     
     if (transactionDiscount) {
