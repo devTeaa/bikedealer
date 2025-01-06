@@ -18,7 +18,7 @@ const CompletePaymentListTable = props => {
   if (completePaymentList.length === 0) return <React.Fragment />;
 
   const totalListTambahHutang = completePaymentList.map((item) => item.listTambahHutang).reduce((a, b) => a + b)
-  const totalListDiscount = completePaymentList.map((item) => item.listDiscount).reduce((a, b) => a + b)
+  const totalListDiscount = completePaymentList.filter((item) => item.listDurationPaid === 0).map((item) => item.listDiscount).reduce((a, b) => a + b, 0)
 
   return (
     <React.Fragment>
