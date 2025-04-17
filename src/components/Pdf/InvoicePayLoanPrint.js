@@ -60,10 +60,15 @@ const invoiceOutstandingPrint = props => {
   })
 
   const payLoanValue = transactionTambahHutang * -1
-  const totalHutangBerjalan = completePaymentList
-    .filter(item => item.listId !== paymentId)
+
+  const payLoadDiscount = completePaymentList
     .filter(item => Number(paymentId) >= Number(item.listId))
-    .map(item => item.listTambahHutang).reduce((a, b) => a + b)
+    .filter(item => item.listDurationPaid === 0)
+    .map(item => item.listDiscount).reduce((a, b) => a + b)
+
+  const totalHutangBerjalan = completePaymentList
+    .filter(item => Number(paymentId) >= Number(item.listId))
+    .map(item => item.listTambahHutang).reduce((a, b) => a + b) - payLoadDiscount
 
   // eslint-disable-next-line new-cap
   const doc = new jsPDF('l', 'mm', 'a5');
