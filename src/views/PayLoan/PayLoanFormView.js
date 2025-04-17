@@ -326,8 +326,8 @@ class Payment extends Component {
       if (Regex.ValidateNumber(numeral(transactionDurationPaid).value()))
         errorList.push('Durasi bayar harus valid');
 
-      if (Regex.ValidateNumber(numeral(transactionPaidValue).value()))
-        errorList.push('Total pembayaran harus valid');
+      // if (Regex.ValidateNumber(numeral(transactionPaidValue).value()))
+      //   errorList.push('Total pembayaran harus valid');
 
       if (errorList.length > 0) throw new ValidationError(errorList);
 
