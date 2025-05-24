@@ -55,6 +55,11 @@ const PayLoanForm = props => {
     return <React.Fragment />;
   }
 
+  const totalListTambahHutang = completePaymentList.map((item) => item.listTambahHutang).reduce((a, b) => a + b)
+  const totalListDiscount = completePaymentList.filter((item) => item.listDurationPaid === 0).map((item) => item.listDiscount).reduce((a, b) => a + b, 0)
+
+  const previewSisaHutang = (numeral(totalListTambahHutang).value() - numeral(totalListDiscount).value()) + numeral(transactionTambahHutang).value() - numeral(transactionDiscount).value()
+
   return (
     <div className="columns is-tablet">
       <form className="column" autoComplete="off">
@@ -157,6 +162,17 @@ const PayLoanForm = props => {
                 : 0
             }
             onChange={handleChange}
+          />
+        </HorizontalInput>
+
+        <HorizontalInput labelText="Hasil Sisa Hutang" htmlForText="transactionDiscount">
+          <input
+            name="transactionDiscount"
+            className="input"
+            type="text"
+            readOnly
+            disabled
+            value={numeral(previewSisaHutang).format('0,0')}
           />
         </HorizontalInput>
 
